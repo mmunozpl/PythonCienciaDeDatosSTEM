@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Misión 3. Interroga el catálogo – Ciencia de Datos para futuros científicos</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./mis04.html" rel="next">
+<link href="./mis02.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-c51ee271f6426d8ddbbd81f2fce6c0c5.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./mis03.html">Misión 3. Interroga el catálogo</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Ciencia de Datos para futuros científicos</a> 
+        <div class="sidebar-tools-main">
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Alternar modo lector">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Buscar"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Inicio</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mis01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Misión 1. Enciende la máquina</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mis02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Misión 2. Trae la música</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mis03.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Misión 3. Interroga el catálogo</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mis04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Misión 4. Caza lo roto</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mis05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Misión 5. Dibuja el sonido</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mis06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Misión 6. Mide sin engañarte</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mis07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Misión 7. Enseña a predecir</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mis08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Misión 8. Protege tu huella</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mis09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Misión 9. Tu propio análisis</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">En esta misión</h2>
+   
+  <ul>
+  <li><a href="#el-encargo" id="toc-el-encargo" class="nav-link active" data-scroll-target="#el-encargo">El encargo</a></li>
+  <li><a href="#la-herramienta" id="toc-la-herramienta" class="nav-link" data-scroll-target="#la-herramienta">La herramienta</a>
+  <ul class="collapse">
+  <li><a href="#el-dataframe-una-hoja-de-cálculo-con-superpoderes" id="toc-el-dataframe-una-hoja-de-cálculo-con-superpoderes" class="nav-link" data-scroll-target="#el-dataframe-una-hoja-de-cálculo-con-superpoderes">El DataFrame: una hoja de cálculo con superpoderes</a></li>
+  <li><a href="#mirar-la-tabla-por-dentro-los-tipos-de-cada-columna" id="toc-mirar-la-tabla-por-dentro-los-tipos-de-cada-columna" class="nav-link" data-scroll-target="#mirar-la-tabla-por-dentro-los-tipos-de-cada-columna">Mirar la tabla por dentro: los tipos de cada columna</a></li>
+  <li><a href="#la-ficha-completa-de-la-tabla-info" id="toc-la-ficha-completa-de-la-tabla-info" class="nav-link" data-scroll-target="#la-ficha-completa-de-la-tabla-info">La ficha completa de la tabla: <code>info</code></a></li>
+  <li><a href="#una-columna-es-una-series" id="toc-una-columna-es-una-series" class="nav-link" data-scroll-target="#una-columna-es-una-series">Una columna es una Series</a></li>
+  <li><a href="#contar-valores-y-poner-etiquetas-legibles" id="toc-contar-valores-y-poner-etiquetas-legibles" class="nav-link" data-scroll-target="#contar-valores-y-poner-etiquetas-legibles">Contar valores y poner etiquetas legibles</a></li>
+  <li><a href="#seleccionar-llegar-a-una-fila-a-una-columna-a-una-celda" id="toc-seleccionar-llegar-a-una-fila-a-una-columna-a-una-celda" class="nav-link" data-scroll-target="#seleccionar-llegar-a-una-fila-a-una-columna-a-una-celda">Seleccionar: llegar a una fila, a una columna, a una celda</a></li>
+  <li><a href="#encontrar-la-canción-más-popular-del-catálogo" id="toc-encontrar-la-canción-más-popular-del-catálogo" class="nav-link" data-scroll-target="#encontrar-la-canción-más-popular-del-catálogo">Encontrar la canción más popular del catálogo</a></li>
+  <li><a href="#filtrar-quedarte-solo-con-lo-importante" id="toc-filtrar-quedarte-solo-con-lo-importante" class="nav-link" data-scroll-target="#filtrar-quedarte-solo-con-lo-importante">Filtrar: quedarte solo con lo importante</a></li>
+  <li><a href="#contar-bien-del-número-crudo-al-porcentaje" id="toc-contar-bien-del-número-crudo-al-porcentaje" class="nav-link" data-scroll-target="#contar-bien-del-número-crudo-al-porcentaje">Contar bien: del número crudo al porcentaje</a></li>
+  <li><a href="#cruzar-dos-condiciones" id="toc-cruzar-dos-condiciones" class="nav-link" data-scroll-target="#cruzar-dos-condiciones">Cruzar dos condiciones</a></li>
+  <li><a href="#ordenar-para-ver-los-éxitos" id="toc-ordenar-para-ver-los-éxitos" class="nav-link" data-scroll-target="#ordenar-para-ver-los-éxitos">Ordenar para ver los éxitos</a></li>
+  <li><a href="#la-joya-agrupar-y-resumir-con-groupby" id="toc-la-joya-agrupar-y-resumir-con-groupby" class="nav-link" data-scroll-target="#la-joya-agrupar-y-resumir-con-groupby">La joya: agrupar y resumir con <code>groupby</code></a></li>
+  <li><a href="#del-resumen-a-la-respuesta" id="toc-del-resumen-a-la-respuesta" class="nav-link" data-scroll-target="#del-resumen-a-la-respuesta">Del resumen a la respuesta</a></li>
+  </ul></li>
+  <li><a href="#la-victoria" id="toc-la-victoria" class="nav-link" data-scroll-target="#la-victoria">La victoria</a>
+  <ul class="collapse">
+  <li><a href="#lo-lograste" id="toc-lo-lograste" class="nav-link" data-scroll-target="#lo-lograste">¿Lo lograste?</a></li>
+  <li><a href="#la-bitácora-del-analista" id="toc-la-bitácora-del-analista" class="nav-link" data-scroll-target="#la-bitácora-del-analista">La bitácora del analista</a></li>
+  </ul></li>
+  <li><a href="#sube-de-nivel-más-preguntas-al-catálogo" id="toc-sube-de-nivel-más-preguntas-al-catálogo" class="nav-link" data-scroll-target="#sube-de-nivel-más-preguntas-al-catálogo">Sube de nivel: más preguntas al catálogo</a>
+  <ul class="collapse">
+  <li><a href="#bajo-el-capó-groupby-es-un-bucle-que-no-escribes" id="toc-bajo-el-capó-groupby-es-un-bucle-que-no-escribes" class="nav-link" data-scroll-target="#bajo-el-capó-groupby-es-un-bucle-que-no-escribes">Bajo el capó: <code>groupby</code> es un bucle que no escribes</a></li>
+  <li><a href="#qué-género-es-el-más-bailable" id="toc-qué-género-es-el-más-bailable" class="nav-link" data-scroll-target="#qué-género-es-el-más-bailable">¿Qué género es el más bailable?</a></li>
+  <li><a href="#el-podio-del-baile-dibujado" id="toc-el-podio-del-baile-dibujado" class="nav-link" data-scroll-target="#el-podio-del-baile-dibujado">El podio del baile, dibujado</a></li>
+  <li><a href="#qué-género-pega-más-fuerte" id="toc-qué-género-pega-más-fuerte" class="nav-link" data-scroll-target="#qué-género-pega-más-fuerte">¿Qué género pega más fuerte?</a></li>
+  <li><a href="#de-verdad-el-reggaeton-es-el-más-bailable" id="toc-de-verdad-el-reggaeton-es-el-más-bailable" class="nav-link" data-scroll-target="#de-verdad-el-reggaeton-es-el-más-bailable">¿De verdad el reggaeton es el más bailable?</a></li>
+  <li><a href="#importa-la-etiqueta-explícita" id="toc-importa-la-etiqueta-explícita" class="nav-link" data-scroll-target="#importa-la-etiqueta-explícita">¿Importa la etiqueta explícita?</a></li>
+  <li><a href="#cuántos-megaéxitos-tiene-cada-género" id="toc-cuántos-megaéxitos-tiene-cada-género" class="nav-link" data-scroll-target="#cuántos-megaéxitos-tiene-cada-género">¿Cuántos megaéxitos tiene cada género?</a></li>
+  <li><a href="#un-resumen-con-varias-cifras-a-la-vez" id="toc-un-resumen-con-varias-cifras-a-la-vez" class="nav-link" data-scroll-target="#un-resumen-con-varias-cifras-a-la-vez">Un resumen con varias cifras a la vez</a></li>
+  <li><a href="#empaqueta-tu-respuesta-un-titular-y-un-fichero" id="toc-empaqueta-tu-respuesta-un-titular-y-un-fichero" class="nav-link" data-scroll-target="#empaqueta-tu-respuesta-un-titular-y-un-fichero">Empaqueta tu respuesta: un titular y un fichero</a></li>
+  </ul></li>
+  <li><a href="#el-jefe-de-parte-un-ranking-que-funciona-con-cualquier-dato" id="toc-el-jefe-de-parte-un-ranking-que-funciona-con-cualquier-dato" class="nav-link" data-scroll-target="#el-jefe-de-parte-un-ranking-que-funciona-con-cualquier-dato">El jefe de parte: un ranking que funciona con cualquier dato</a>
+  <ul class="collapse">
+  <li><a href="#lo-lograste-nivel-jefe" id="toc-lo-lograste-nivel-jefe" class="nav-link" data-scroll-target="#lo-lograste-nivel-jefe">¿Lo lograste? (nivel jefe)</a></li>
+  <li><a href="#nivel-dos-un-parte-de-una-sola-orden" id="toc-nivel-dos-un-parte-de-una-sola-orden" class="nav-link" data-scroll-target="#nivel-dos-un-parte-de-una-sola-orden">Nivel dos: un parte de una sola orden</a></li>
+  </ul></li>
+  <li><a href="#retos-elige-tu-nivel" id="toc-retos-elige-tu-nivel" class="nav-link" data-scroll-target="#retos-elige-tu-nivel">Retos: elige tu nivel</a></li>
+  <li><a href="#tu-caja-de-herramientas" id="toc-tu-caja-de-herramientas" class="nav-link" data-scroll-target="#tu-caja-de-herramientas">Tu caja de herramientas</a></li>
+  <li><a href="#cuando-quieras-ir-en-serio" id="toc-cuando-quieras-ir-en-serio" class="nav-link" data-scroll-target="#cuando-quieras-ir-en-serio">Cuando quieras ir en serio</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Misión 3. Interroga el catálogo</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><a href="https://colab.research.google.com/github/mmunozpl/PythonCienciaDeDatosSTEM/blob/main/cuadernos/mision03.ipynb" class="btn btn-primary btn-sm" role="button">▶ Abrir en Colab</a> <a href="https://mybinder.org/v2/gh/mmunozpl/PythonCienciaDeDatosSTEM/main?labpath=cuadernos%2Fmision03.ipynb" class="btn btn-secondary btn-sm" role="button">▶ Ejecutar en Binder</a></p>
+<div class="callout callout-style-default callout-note callout-titled" title="El primer arranque de Binder tarda unos minutos">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>El primer arranque de Binder tarda unos minutos
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Colab abre en segundos. Binder, la primera vez, construye el entorno en la nube (10-20 min) y luego queda en caché.</p>
+</div>
+</div>
+</div>
+<blockquote class="blockquote">
+<p><em>Misión 3. Encargo: «¿qué género tiene las canciones más populares (o más bailables)?».<br>
+Victoria: una respuesta con nombre y cifra.<br>
+Insignia en juego: <strong>domador de pandas</strong>.</em></p>
+</blockquote>
+<section id="el-encargo" class="level2">
+<h2 class="anchored" data-anchor-id="el-encargo">El encargo</h2>
+<p>En la Misión 2 conseguiste algo grande: bajaste a tu cuaderno el catálogo <em>real</em> de la música —miles de canciones de Spotify, cada una con su género y sus rasgos de sonido—. Ya no son cinco números inventados: son <strong>miles de canciones de verdad</strong>, con su popularidad, su nivel de baile, su energía. Abres el fichero, y ahí está: una tabla enorme, con más filas de las que podrías escuchar en toda una tarde. Y ahora llega la pregunta incómoda: <em>¿y qué hago yo con esto?</em>.</p>
+<p>Porque una tabla gigante, por sí sola, no te dice nada. Es como una discoteca sin catálogo: toda la música está ahí dentro, pero encontrar el hilo a mano es imposible. El jefe de esta misión te hace una pregunta concreta, de esas que discutís en el patio: <strong>¿qué género tiene las canciones más populares?</strong> —y, ya puestos, ¿el más bailable?—. Parece fácil. No lo es —al menos, no a ojo—. Tienes ciento catorce géneros y más de tres mil canciones repartidas entre ellos. Nadie mira tres mil canciones y dice «este género». Hay que <strong>interrogar</strong> la tabla: hacerle preguntas precisas y obligarla a contestar con un nombre y una cifra.</p>
+<p>Para eso existe una herramienta que los analistas usan más que ninguna otra, tanto que muchos pasan con ella la mayor parte del día. Se llama <strong>pandas</strong>, y su pieza central es el <code>DataFrame</code>: piénsalo, por ahora, como una <strong>hoja de cálculo con superpoderes</strong>. Una hoja de cálculo la conoces —filas, columnas, celdas—; los superpoderes son que, en vez de ratón y clics, la mandas con órdenes, y que no se despeina con cinco filas ni con cinco millones. Cuando termines esta misión sabrás seleccionar, filtrar, ordenar y —la joya de la corona— <strong>agrupar y resumir</strong>: convertir tres mil canciones en una tabla de unas pocas cifras que responde la pregunta de golpe. Y te llevarás la insignia <strong>domador de pandas</strong>.</p>
+<section id="el-mapa-de-la-misión." class="level5">
+<h5 class="anchored" data-anchor-id="el-mapa-de-la-misión.">El mapa de la misión.</h5>
+<p>No vamos a saltar a la respuesta; vamos a ganárnosla paso a paso, y cada paso es una micro-victoria —una columna, un filtro, un conteo que puedes enseñar—. El recorrido:</p>
+<ol type="1">
+<li><p>Cargar el catálogo en un <strong>DataFrame</strong> y mirarlo por dentro.</p></li>
+<li><p>Sacar una <strong>columna</strong> (la popularidad) y pedirle su resumen.</p></li>
+<li><p>Ponerle una <strong>etiqueta legible</strong> a la marca de contenido explícito.</p></li>
+<li><p><strong>Seleccionar</strong> filas y columnas concretas.</p></li>
+<li><p><strong>Filtrar</strong>: quedarte solo con los pelotazos.</p></li>
+<li><p><strong>Ordenar</strong> para ver los éxitos de arriba.</p></li>
+<li><p><strong>Agrupar</strong> por género y <strong>resumir</strong> con <code>groupby</code>.</p></li>
+<li><p>Sacar la respuesta con nombre y cifra, y superar al <strong>jefe de parte</strong>.</p></li>
+</ol>
+<p>Cada paso desbloquea el siguiente. Como en la Misión 1, la regla de oro sigue en pie —<strong>predice antes de ejecutar</strong>—: antes de pulsar el botón, di en voz alta qué crees que va a salir. Vamos allá.</p>
+</section>
+</section>
+<section id="la-herramienta" class="level2">
+<h2 class="anchored" data-anchor-id="la-herramienta">La herramienta</h2>
+<section id="el-dataframe-una-hoja-de-cálculo-con-superpoderes" class="level3">
+<h3 class="anchored" data-anchor-id="el-dataframe-una-hoja-de-cálculo-con-superpoderes">El DataFrame: una hoja de cálculo con superpoderes</h3>
+<p>Todo empieza importando la herramienta. Como en la Misión 2, escribimos <code>import pandas as pd</code>: eso trae la biblioteca y le pone el apodo corto <code>pd</code>, que usaremos mil veces. Después cargamos el fichero que dejaste preparado en la misión anterior —un CSV, texto separado por comas— y le preguntamos, lo primero, por su <strong>tamaño</strong>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>musica <span class="op">=</span> pd.read_csv(<span class="st">"musica.csv"</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(musica.shape)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>(3351, 10)</code></pre>
+<p>Esos dos números son lo primero que mira un analista al abrir unos datos nuevos. <code>shape</code> («forma») te dice <strong>filas y columnas</strong>, en ese orden: 3 351 filas y 10 columnas. Cada fila es <strong>una canción</strong>, con su género y sus rasgos de sonido. Tres mil y pico de ellas. Ya ves por qué mirarlas a ojo no es un plan.</p>
+<p>Ver solo la forma es como saber que un disco tiene doce temas sin haberlo escuchado. Ábrelo: <code>head</code> («cabeza») te enseña las primeras filas —por defecto cinco; aquí le pedimos tres— para que veas la pinta de la tabla.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(musica.head(<span class="dv">3</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>  track_name           artists track_genre  ...    tempo  duration_ms  explicit
+0    Hold On  Chord Overstreet    acoustic  ...  119.949       198853     False
+1  I'm Yours        Jason Mraz    acoustic  ...  150.960       242946     False
+2       Pano      Zack Tabudlo    acoustic  ...  174.839       254400     False
+
+[3 rows x 10 columns]</code></pre>
+<p>Ahí tienes tu primera foto —y una sorpresa útil—. La tabla es <strong>tan ancha</strong> que no cabe en la pantalla: pandas te enseña las columnas de los extremos, esconde las del medio detrás de esos puntos suspensivos (<code>...</code>) y avisa al final —<code>[3 rows x 10 columns]</code>—. Fíjate en la trampa: <code>popularity</code>, justo la columna que nos importa, ¡ni se ve! Se ha quedado en el montón oculto. Para verlas todas por su nombre, más abajo se lo pediremos aparte; de momento, quédate con que una tabla real trae muchas más columnas de las que caben de un vistazo.</p>
+<p>Para leerla cómoda, pídele solo un puñado de columnas —pasando sus nombres en una <em>lista</em> entre corchetes; enseguida vemos ese gesto con calma—:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(musica[[<span class="st">"track_name"</span>, <span class="st">"artists"</span>, <span class="st">"track_genre"</span>,</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>              <span class="st">"popularity"</span>]].head(<span class="dv">3</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>  track_name           artists track_genre  popularity
+0    Hold On  Chord Overstreet    acoustic          82
+1  I'm Yours        Jason Mraz    acoustic          80
+2       Pano      Zack Tabudlo    acoustic          75</code></pre>
+<p>Ahora sí. Cada fila es una canción: su título (<code>track_name</code>), quién la firma (<code>artists</code>), su género (<code>track_genre</code>) y su <code>popularity</code>, un número de 0 a 100 que mide cuánto se escucha —nuestro objetivo de hoy—. A la izquierda del todo, esa columna sin nombre con 0, 1, 2…&nbsp;es el <strong>índice</strong>: el número de fila, que pandas pone solo, igual que las listas empezaban a contar desde cero.</p>
+<p>Fíjate en la primera fila: «Hold On», de Chord Overstreet, del género <code>acoustic</code>, con una popularidad de 82. Nada mal. Pero una canción no es un género, y para eso hemos venido: no queremos saber qué tema suena, sino qué <em>familia</em> de música trae los éxitos más gordos.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Para saber más: pandas por dentro es una tabla de listas">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Para saber más: pandas por dentro es una tabla de listas
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Un <code>DataFrame</code> no es magia: por debajo, cada columna es como una de aquellas listas de la Misión 1, solo que todas alineadas y con etiqueta. La columna <code>popularity</code> es una fila de 3 351 números; la columna <code>track_genre</code>, una fila de 3 351 textos. pandas las guarda de forma muy eficiente (usa por dentro otra herramienta, NumPy) para poder sumar, contar o comparar la columna entera de un tirón, sin escribir tú el bucle <code>for</code>. Esa es la diferencia con la hoja de cálculo del móvil: la misma idea de tabla, pero pensada para que quepan millones de filas y las cuentas vuelen. La creó Wes McKinney en 2008, y hoy es la herramienta con la que empieza casi cualquier análisis de datos serio.</p>
+</div>
+</div>
+</section>
+<section id="mirar-la-tabla-por-dentro-los-tipos-de-cada-columna" class="level3">
+<h3 class="anchored" data-anchor-id="mirar-la-tabla-por-dentro-los-tipos-de-cada-columna">Mirar la tabla por dentro: los tipos de cada columna</h3>
+<p>En la Misión 1 aprendiste que cada dato tiene un <strong>tipo</strong>: texto (<code>str</code>), entero (<code>int</code>), decimal (<code>float</code>). En una tabla, cada <strong>columna</strong> tiene su tipo, y conviene saberlo antes de operar —no vaya a ser que intentes sumar textos—. La orden es <code>dtypes</code> («tipos de dato», en plural, uno por columna):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(musica.dtypes)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>track_name       object
+artists          object
+track_genre      object
+popularity        int64
+danceability    float64
+energy          float64
+valence         float64
+tempo           float64
+duration_ms       int64
+explicit           bool
+dtype: object</code></pre>
+<p>Léelo de arriba abajo. <code>popularity</code> y <code>duration_ms</code> (la duración en milisegundos) son <code>int64</code>: enteros (el 64 es un detalle técnico de cuánta memoria ocupan, no te preocupa hoy). <code>danceability</code>, <code>energy</code>, <code>valence</code> y <code>tempo</code> son <code>float64</code>: decimales, los rasgos de sonido —cuánto invita a bailar, cuánta caña tiene, cuánta alegría transmite, a qué velocidad va—. <code>track_name</code>, <code>artists</code> y <code>track_genre</code> son <code>object</code>: el comodín de pandas para el <strong>texto</strong>. Y abajo del todo, <code>explicit</code> es <code>bool</code>: un sí/no —¿la canción lleva aviso de contenido explícito?—.</p>
+<p>Si algún día solo quieres la <strong>lista de nombres</strong> de las columnas, sin los tipos, pídela con <code>columns</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(musica.columns)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>Index(['track_name', 'artists', 'track_genre', 'popularity', 'danceability',
+       'energy', 'valence', 'tempo', 'duration_ms', 'explicit'],
+      dtype='object')</code></pre>
+<p><code>columns</code> te devuelve un <code>Index</code>: la lista de los diez nombres de columna, primo cercano de la lista de la Misión 1. Ahí están todos —incluida la <code>popularity</code> que se escondía en la foto de antes—. Esa es la buena noticia de todo este libro: las piezas nuevas se montan siempre sobre las que ya tienes.</p>
+</section>
+<section id="la-ficha-completa-de-la-tabla-info" class="level3">
+<h3 class="anchored" data-anchor-id="la-ficha-completa-de-la-tabla-info">La ficha completa de la tabla: <code>info</code></h3>
+<p><code>dtypes</code> te da los tipos; <code>info</code> te da la <strong>ficha entera</strong> de un vistazo: cuántas filas, qué columnas, de qué tipo y —clave para lo que viene en la Misión 4— si falta algún dato. Es la primera parada de un analista nada más abrir unos datos que no conoce.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>musica.info()</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>&lt;class 'pandas.core.frame.DataFrame'&gt;
+RangeIndex: 3351 entries, 0 to 3350
+Data columns (total 10 columns):
+ #   Column        Non-Null Count  Dtype
+---  ------        --------------  -----
+ 0   track_name    3351 non-null   object
+ 1   artists       3351 non-null   object
+ 2   track_genre   3351 non-null   object
+ 3   popularity    3351 non-null   int64
+ 4   danceability  3351 non-null   float64
+ 5   energy        3351 non-null   float64
+ 6   valence       3351 non-null   float64
+ 7   tempo         3351 non-null   float64
+ 8   duration_ms   3351 non-null   int64
+ 9   explicit      3351 non-null   bool
+dtypes: bool(1), float64(4), int64(2), object(3)
+memory usage: 239.0+ KB</code></pre>
+<p>Léela con calma, porque dice mucho. La columna <code>Non-Null Count</code> pone <code>3351 non-null</code> en todas las filas: eso significa que <strong>no falta ni un solo dato</strong> —ningún hueco, ninguna casilla vacía—. Es una noticia excelente, y no siempre pasa: los datos de verdad suelen venir con agujeros, y aprenderás a taparlos en la Misión 4. Abajo del todo, <code>memory usage</code> te dice que toda esta tabla ocupa apenas 239 kilobytes en la memoria del ordenador: por eso pandas la maneja sin despeinarse.</p>
+</section>
+<section id="una-columna-es-una-series" class="level3">
+<h3 class="anchored" data-anchor-id="una-columna-es-una-series">Una columna es una Series</h3>
+<p>La tabla entera es el <code>DataFrame</code>. Pero muchas veces solo te interesa <strong>una columna</strong>: la popularidad, y nada más. Para sacar una columna, escribes su nombre entre corchetes, igual que pedías un elemento de un diccionario por su clave:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(musica[<span class="st">"popularity"</span>].head(<span class="dv">3</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>0    82
+1    80
+2    75
+Name: popularity, dtype: int64</code></pre>
+<p>Una columna suelta tiene su propio nombre en pandas: se llama <code>Series</code>. Es una fila de valores con su índice a la izquierda (0, 1, 2…) y una etiqueta abajo (<code>Name: popularity</code>) que recuerda de qué columna salió. Piénsala como una lista con superpoderes: porque, a diferencia de una lista normal, a una <code>Series</code> entera le puedes pedir su resumen de una sola orden. Mira <code>describe</code> («descríbeme esta columna»):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(musica[<span class="st">"popularity"</span>].describe().<span class="bu">round</span>(<span class="dv">1</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>count    3351.0
+mean       67.8
+std        14.3
+min        12.0
+25%        58.0
+50%        70.0
+75%        78.0
+max       100.0
+Name: popularity, dtype: float64</code></pre>
+<p>Ocho cifras que resumen tres mil. <code>count</code> es cuántas hay (3 351, ninguna se perdió). <code>mean</code> es la <strong>media</strong> —la misma que calculaste a mano en la Misión 1, ahora de un tirón—: 67,8 de popularidad media en todo el catálogo. <code>min</code> y <code>max</code> son el suelo y el techo: hay canciones casi ignoradas (12) y alguna que roza el máximo posible (100). El <code>std</code> es una medida de cuánto varían los datos (ya la verás en la Misión 6). Y ese <code>50%</code>, 70,0, es la <strong>mediana</strong>: el valor central. Que la media (67,8) y la mediana (70,0) anden cerca es una buena señal —el catálogo no está dominado por cuatro superéxitos sueltos—; ahora verás por qué eso importa.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Para saber más: la media que engaña y la mediana que no">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Para saber más: la media que engaña y la mediana que no
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La <strong>media</strong> suma todo y divide entre cuántos hay; la <strong>mediana</strong> es el valor que queda justo en el medio si ordenas los datos. Casi siempre se parecen, pero no siempre. Imagina cinco canciones con popularidad <code>[40, 41, 42, 43, 99]</code>. La media es 53 —alta—, pero cuatro de las cinco estaban por debajo de 45. Ese 99 (un pelotazo suelto) ha «tirado» de la media él solito. La mediana, en cambio, es 42: ni se inmuta, porque solo mira quién está en el centro, no cuánto valen los extremos. Regla de analista: cuando sospeches que hay valores sueltos disparados, mira también la mediana; si media y mediana se separan mucho, algo raro pasa. En nuestro catálogo se parecen, así que la media es de fiar —la usaremos para responder el encargo—.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Para saber más: una columna es Series, dos son DataFrame">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Para saber más: una columna es Series, dos son DataFrame
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Un detalle sutil que despista a todo el mundo al empezar. Con un corchete y un nombre suelto obtienes una <code>Series</code> (una columna); con un corchete doble —una <em>lista</em> de nombres, aunque sea de uno solo— obtienes un <code>DataFrame</code> (una tabla, aunque tenga una columna). Manda la clave, no cuántas columnas pidas:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">type</span>(musica[<span class="st">"popularity"</span>]).<span class="va">__name__</span>)</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">type</span>(musica[[<span class="st">"popularity"</span>]]).<span class="va">__name__</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>Series
+DataFrame</code></pre>
+<p>No es una manía: algunas órdenes quieren una <code>Series</code> y otras un <code>DataFrame</code>, y saber cuál te devuelve cada corchete te ahorra más de un susto. Regla: nombre suelto, columna; lista de nombres, tabla.</p>
+</div>
+</div>
+</section>
+<section id="contar-valores-y-poner-etiquetas-legibles" class="level3">
+<h3 class="anchored" data-anchor-id="contar-valores-y-poner-etiquetas-legibles">Contar valores y poner etiquetas legibles</h3>
+<p>Antes de seguir, un par de obstáculos de datos de verdad, de esos que no salen en los ejemplos de juguete. Primero: ¿cuántos géneros distintos hay, y cuántas canciones tiene cada uno? Para contar cuántas veces aparece cada valor de una columna está <code>value_counts</code> («cuenta los valores»). Como son muchísimos géneros, le pedimos solo la cabeza con <code>head</code>, y de paso cuántos géneros distintos hay con <code>nunique</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Generos distintos:"</span>, musica[<span class="st">"track_genre"</span>].nunique())</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(musica[<span class="st">"track_genre"</span>].value_counts().head())</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>Generos distintos: 114
+track_genre
+afrobeat       30
+alt-rock       30
+classical      30
+alternative    30
+ambient        30
+Name: count, dtype: int64</code></pre>
+<p><strong>Ciento catorce géneros</strong>, la mayoría con 30 canciones o con 29 —sus más populares, que es el recorte que trajiste—. (Alguno trae unas pocas menos, ya lo verás.) Ahí está la escala del encargo: 114 familias de música para comparar. A ojo, imposible; con <code>groupby</code>, en una línea.</p>
+<p>Segundo obstáculo: hay una columna que viene en un formato incómodo. La marca <code>explicit</code> es un sí/no —<code>True</code> o <code>False</code>—, y a nadie le apetece leer «True». Veamos cuántas hay de cada, y démosle una etiqueta legible.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(musica[<span class="st">"explicit"</span>].value_counts())</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>explicit
+False    2929
+True      422
+Name: count, dtype: int64</code></pre>
+<p>La gran mayoría (2 929) son aptas; 422 llevan aviso. Para no andar con <code>True</code> y <code>False</code>, guardamos una correspondencia en un <strong>diccionario</strong> —clave: valor, como en la Misión 1— y con <code>map</code> («traduce») creamos una columna nueva con la etiqueta:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>etiqueta <span class="op">=</span> {<span class="va">True</span>: <span class="st">"explícita"</span>, <span class="va">False</span>: <span class="st">"apta"</span>}</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>musica[<span class="st">"aviso"</span>] <span class="op">=</span> musica[<span class="st">"explicit"</span>].<span class="bu">map</span>(etiqueta)</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(musica[[<span class="st">"track_name"</span>, <span class="st">"track_genre"</span>, <span class="st">"popularity"</span>,</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>              <span class="st">"aviso"</span>]].head(<span class="dv">3</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>  track_name track_genre  popularity aviso
+0    Hold On    acoustic          82  apta
+1  I'm Yours    acoustic          80  apta
+2       Pano    acoustic          75  apta</code></pre>
+<p>Acabas de hacer dos cosas nuevas y muy útiles. Con <code>musica["aviso"] = …</code> has <strong>creado una columna</strong> que no existía: pandas la añade a la tabla al vuelo, igual que añadías una clave a un diccionario. Y <code>map</code> ha recorrido las 3 351 filas y le ha puesto a cada <code>True</code> su «explícita» y a cada <code>False</code> su «apta», mirándolo en el diccionario —sin que tú escribieras el bucle—. Además, fíjate en el corchete doble de la última línea: <code>musica[["track_name", …]]</code> pide <strong>varias columnas a la vez</strong>, pasando una <em>lista</em> de nombres. Ese es tu primer gesto de selección; vamos a por él en serio.</p>
+</section>
+<section id="seleccionar-llegar-a-una-fila-a-una-columna-a-una-celda" class="level3">
+<h3 class="anchored" data-anchor-id="seleccionar-llegar-a-una-fila-a-una-columna-a-una-celda">Seleccionar: llegar a una fila, a una columna, a una celda</h3>
+<p>Ya sabes sacar columnas con corchetes. Para llegar a una <strong>fila</strong> concreta —o a una <strong>celda</strong>, el cruce de una fila y una columna— pandas tiene un accesor con nombre propio: <code>loc</code> («por etiqueta»). Se usa <code>musica.loc[fila, columna]</code>. Por ejemplo, la popularidad de la fila 0, y luego la fila 0 entera:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(musica.loc[<span class="dv">0</span>, <span class="st">"popularity"</span>])</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(musica.loc[<span class="dv">0</span>])</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>82
+track_name               Hold On
+artists         Chord Overstreet
+track_genre             acoustic
+popularity                    82
+danceability               0.618
+energy                     0.443
+valence                    0.167
+tempo                    119.949
+duration_ms               198853
+explicit                   False
+aviso                       apta
+Name: 0, dtype: object</code></pre>
+<p><code>musica.loc[0, "popularity"]</code> apunta a una <strong>celda</strong> exacta y devuelve un solo número, 82. Y <code>musica.loc[0]</code> devuelve la <strong>fila entera</strong>, otra vez como <code>Series</code>: a la izquierda los nombres de las columnas, a la derecha sus valores para esa canción (mira, ya sale <code>aviso</code>, la columna que acabas de crear). Fíjate en su <code>dtype</code>: <code>object</code>. ¿Por qué, si antes había enteros y decimales? Porque una fila mezcla tipos —texto y números juntos—, y pandas usa el comodín para que quepan todos. Al revés que una columna, que es siempre de un solo tipo.</p>
+<p><code>loc</code> también sirve para pedir <strong>un trozo rectangular</strong>: varias filas y varias columnas a la vez. Le das un rango de filas y una lista de columnas —y ojo a una sorpresa: con <code>loc</code>, el rango <code>0:2</code> incluye <em>las dos puntas</em>, así que trae tres filas, no dos—:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(musica.loc[<span class="dv">0</span>:<span class="dv">2</span>, [<span class="st">"track_name"</span>, <span class="st">"track_genre"</span>, <span class="st">"popularity"</span>]])</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>  track_name track_genre  popularity
+0    Hold On    acoustic          82
+1  I'm Yours    acoustic          80
+2       Pano    acoustic          75</code></pre>
+<p>Filas de la 0 a la 2 —las tres— y solo las tres columnas que pedimos. Ese <code>loc[filas, columnas]</code> es la navaja suiza de la selección: apuntas a cualquier rincón de la tabla nombrando qué filas y qué columnas quieres, y te llevas justo ese recorte.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Para saber más: loc por etiqueta, iloc por posición">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Para saber más: loc por etiqueta, iloc por posición
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Hay un primo de <code>loc</code> llamado <code>iloc</code>, y la diferencia es sutil pero importante. <code>loc</code> usa la <strong>etiqueta</strong> del índice; <code>iloc</code>, la <strong>posición</strong> (0, 1, 2…), como en las listas. Con la tabla recién cargada coinciden —la etiqueta 0 está en la posición 0—, pero en cuanto filtres y reordenes dejarán de coincidir: la primera fila que te quede (posición 0) puede tener la etiqueta 589. Entonces <code>iloc[0]</code> te da «la primera que hay» y <code>loc[589]</code> «la de etiqueta 589». Regla para no liarte: si piensas en <em>posición</em> («la primera», «la última»), <code>iloc</code>; si piensas en <em>identidad</em> («la fila número tal»), <code>loc</code>. Hoy nos basta con <code>loc</code>.</p>
+</div>
+</div>
+</section>
+<section id="encontrar-la-canción-más-popular-del-catálogo" class="level3">
+<h3 class="anchored" data-anchor-id="encontrar-la-canción-más-popular-del-catálogo">Encontrar la canción más popular del catálogo</h3>
+<p>Juntemos lo de las columnas con lo de las filas para una micro-victoria con gancho: <em>¿cuál es, de las 3 351, la canción más popular de todas?</em>. A una columna le puedes pedir su máximo directamente —<code>musica["popularity"].max()</code>—, pero eso te dice <em>cuánto</em>, no <em>cuál</em>. Para saber <em>qué fila</em> lo tiene está <code>idxmax</code> («el índice del máximo»): te da la etiqueta de la fila donde la columna alcanza su valor más alto. Y con esa etiqueta, <code>loc</code> te saca la fila entera.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"El pico mas alto:"</span>, musica[<span class="st">"popularity"</span>].<span class="bu">max</span>())</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>fila <span class="op">=</span> musica.loc[musica[<span class="st">"popularity"</span>].idxmax()]</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(fila)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>El pico mas alto: 100
+track_name      Unholy (feat. Kim Petras)
+artists              Sam Smith;Kim Petras
+track_genre                         dance
+popularity                            100
+danceability                        0.714
+energy                              0.472
+valence                             0.238
+tempo                             131.121
+duration_ms                        156943
+explicit                            False
+aviso                                apta
+Name: 589, dtype: object</code></pre>
+<p>Ahí está el récord, con su ficha completa: la canción más popular del catálogo es <strong>«Unholy»</strong>, de Sam Smith y Kim Petras, del género <code>dance</code>, con un 100 clavado —el máximo posible—. Fíjate bien en <code>idxmax</code>, porque es la orden que rematará la misión: ahora la usamos sobre una columna de 3 351 valores; al final la usaremos sobre un resumen de géneros, para señalar al ganador sin levantar un dedo.</p>
+</section>
+<section id="filtrar-quedarte-solo-con-lo-importante" class="level3">
+<h3 class="anchored" data-anchor-id="filtrar-quedarte-solo-con-lo-importante">Filtrar: quedarte solo con lo importante</h3>
+<p>Aquí está, probablemente, la orden que más vas a usar en tu vida de analista. En la Misión 1 filtrabas una lista con un bucle y un <code>if</code>: recorrías y te quedabas solo con los valores altos. pandas hace eso mismo con la tabla entera, de un tirón, y se llama <strong>máscara booleana</strong>. Suena raro; es sencillísimo. Digamos que un <strong>pelotazo</strong> es una canción con popularidad por encima de 80. Primero, una comparación sobre la columna entera:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>((musica[<span class="st">"popularity"</span>] <span class="op">&gt;</span> <span class="dv">80</span>).head(<span class="dv">5</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>0     True
+1    False
+2    False
+3    False
+4    False
+Name: popularity, dtype: bool</code></pre>
+<p><code>musica["popularity"] &gt; 80</code> no devuelve un número: devuelve una <code>Series</code> de <strong>verdaderos y falsos</strong>, uno por fila —<code>True</code> donde la popularidad pasa de 80, <code>False</code> donde no—. De estas cinco, solo la primera (82) es un pelotazo; las otras se quedan cerca (80, 75…) pero no pasan del listón. Eso es la «máscara»: una lista de síes y noes tan larga como la tabla. Y ahora el truco: si metes esa máscara entre corchetes, pandas se queda <strong>solo con las filas marcadas <code>True</code></strong>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>pelotazos <span class="op">=</span> musica[musica[<span class="st">"popularity"</span>] <span class="op">&gt;</span> <span class="dv">80</span>]</span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pelotazos.shape)</span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Pelotazos:"</span>, <span class="bu">len</span>(pelotazos))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>(623, 11)
+Pelotazos: 623</code></pre>
+<p>De 3 351 canciones te quedas con 623: las que pasan de 80. (Y son 11 columnas, no 10: las diez originales más la <code>aviso</code> que creaste; el filtro se lleva la fila entera, con todo cuanto tenga.) En una línea —<code>musica[musica["popularity"] &gt; 80]</code>— has hecho lo que en la Misión 1 te costaba un bucle entero. Se lee casi como español: «de la música, dame las filas donde la popularidad es mayor que 80». Y <code>len</code> cuenta las filas del resultado, igual que contaba elementos de una lista.</p>
+</section>
+<section id="contar-bien-del-número-crudo-al-porcentaje" class="level3">
+<h3 class="anchored" data-anchor-id="contar-bien-del-número-crudo-al-porcentaje">Contar bien: del número crudo al porcentaje</h3>
+<p>«623 pelotazos» impresiona, pero no significa mucho hasta que sepas <em>de cuántos</em>. Como en la Misión 1, un conteo se entiende mejor en <strong>porcentaje</strong>. Y aquí pandas tiene un atajo elegante: la media de una máscara de verdaderos y falsos es, directamente, la proporción de verdaderos (porque <code>True</code> cuenta como 1 y <code>False</code> como 0).</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Total de canciones:"</span>, <span class="bu">len</span>(musica))</span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Pelotazos:"</span>, (musica[<span class="st">"popularity"</span>] <span class="op">&gt;</span> <span class="dv">80</span>).<span class="bu">sum</span>())</span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Porcentaje:"</span>, <span class="bu">round</span>(<span class="dv">100</span> <span class="op">*</span> (musica[<span class="st">"popularity"</span>] <span class="op">&gt;</span> <span class="dv">80</span>).mean(), <span class="dv">1</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>Total de canciones: 3351
+Pelotazos: 623
+Porcentaje: 18.6</code></pre>
+<p><code>.sum()</code> suma la máscara y cuenta los <code>True</code> (623); <code>.mean()</code> los promedia y da la proporción, que multiplicada por 100 es el porcentaje: <strong>el 18,6 por ciento del catálogo pasa de 80</strong>, casi una de cada cinco. Ese número ya cuenta una historia —y lo has sacado de tres mil filas sin despeinarte—. Apúntalo para la bitácora.</p>
+</section>
+<section id="cruzar-dos-condiciones" class="level3">
+<h3 class="anchored" data-anchor-id="cruzar-dos-condiciones">Cruzar dos condiciones</h3>
+<p>Las preguntas buenas casi nunca son de una sola condición. «¿Cuántas canciones de <code>pop</code> son, además, muy bailables?» son <em>dos</em> condiciones a la vez. En pandas se combinan con <code>&amp;</code> («y») entre paréntesis —cada condición en su paréntesis, sin falta—:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb37" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>pop_baila <span class="op">=</span> musica[(musica[<span class="st">"track_genre"</span>] <span class="op">==</span> <span class="st">"pop"</span>)</span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>                   <span class="op">&amp;</span> (musica[<span class="st">"danceability"</span>] <span class="op">&gt;</span> <span class="fl">0.7</span>)]</span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Canciones:"</span>, <span class="bu">len</span>(pop_baila))</span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Su popularidad media:"</span>, <span class="bu">round</span>(pop_baila[<span class="st">"popularity"</span>].mean(), <span class="dv">1</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>Canciones: 8
+Su popularidad media: 92.6</code></pre>
+<p>canciones de <code>pop</code> que, además de pop, son muy bailables (<code>danceability</code> por encima de 0,7). Y su popularidad media es altísima, 92,6: cuando el pop se pone a bailar, arrasa. El <code>&amp;</code> exige que <em>las dos</em> condiciones se cumplan; si te vale con <em>una u otra</em>, se usa <code>|</code> («o»). Y ojo al doble igual <code>==</code>: como en la Misión 1, uno solo significa «guarda» y dos significan «¿son iguales?».</p>
+<p>Hay una forma todavía más legible de escribir un filtro, pensada para leerse casi como una frase: <code>query</code> («consulta»), a la que le pasas la condición <em>escrita como texto</em>, con los nombres de columna a secas.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb39" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>r <span class="op">=</span> musica.query(<span class="st">"popularity &gt; 80 and danceability &gt; 0.7"</span>)</span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Canciones:"</span>, <span class="bu">len</span>(r))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>Canciones: 253</code></pre>
+<p>Dentro de las comillas usas <code>and</code> y los nombres de columna sin corchetes —253 pelotazos que, además, son muy bailables, de cualquier género—. Para condiciones largas, <code>query</code> suele quedar más claro que la máscara con paréntesis; por debajo hacen exactamente lo mismo, así que usa la que te resulte más fácil de leer.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Para saber más: por qué tanto paréntesis">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Para saber más: por qué tanto paréntesis
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>En la máscara de dos condiciones, los paréntesis alrededor de cada comparación no son un adorno: son obligatorios. pandas usa <code>&amp;</code> en vez de la palabra <code>and</code> de la Misión 1, y ese símbolo tiene una manía —se calcula <em>antes</em> que el <code>&gt;</code> o el <code>==</code>— que, sin paréntesis, haría que la orden se entienda al revés y salte un error. La regla es mecánica y no falla: <strong>cada condición, en su propio paréntesis</strong>. Con eso te ahorras uno de los errores más típicos del principiante en pandas.</p>
+</div>
+</div>
+</section>
+<section id="ordenar-para-ver-los-éxitos" class="level3">
+<h3 class="anchored" data-anchor-id="ordenar-para-ver-los-éxitos">Ordenar para ver los éxitos</h3>
+<p>Antes de agrupar, una parada rápida. ¿Cuáles son las <strong>canciones más populares</strong> de todo el catálogo, las de récord? Ordenar una tabla por una columna es <code>sort_values</code> («ordena por valores»), y con <code>ascending=False</code> la pones de mayor a menor. Nos quedamos con las cinco de arriba:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb41" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>top <span class="op">=</span> musica.sort_values(<span class="st">"popularity"</span>, ascending<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(top[[<span class="st">"track_name"</span>, <span class="st">"track_genre"</span>, <span class="st">"popularity"</span>]].head(<span class="dv">5</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>                                 track_name track_genre  popularity
+589               Unholy (feat. Kim Petras)       dance         100
+2350              Unholy (feat. Kim Petras)         pop         100
+1506  Quevedo: Bzrp Music Sessions, Vol. 52     hip-hop          99
+590                         I'm Good (Blue)       dance          98
+1997                             La Bachata      latino          98</code></pre>
+<p>Cinco récords, y mira qué cosas cuentan sin que se lo pidas. Aparecen <code>dance</code>, <code>pop</code>, <code>hip-hop</code> y <code>latino</code>: géneros de moda, de los que suenan en todas partes. Y —atención, que esto es importante para la joya que viene— «Unholy» sale <em>dos veces</em>, catalogada en dos géneros (<code>dance</code> y <code>pop</code>). Los datos de verdad traen estas cosas; ya aprenderás a cazarlas en la Misión 4. Pero fíjate en el fondo del asunto: que la canción más popular sea de <code>dance</code> <strong>no</strong> significa que <code>dance</code> sea el mejor género. Una canción de récord es un pico suelto; la pregunta del jefe es qué género trae los éxitos <em>en general</em>, tema tras tema. Y para «en general» no sirve mirar el máximo: hay que mirar la <strong>media de cada género</strong>. Justo lo que hace la herramienta estrella de esta misión.</p>
+</section>
+<section id="la-joya-agrupar-y-resumir-con-groupby" class="level3">
+<h3 class="anchored" data-anchor-id="la-joya-agrupar-y-resumir-con-groupby">La joya: agrupar y resumir con <code>groupby</code></h3>
+<p>Llegamos al corazón de la misión, y de todo pandas. Hasta ahora tratabas la tabla como un bloque. El análisis de verdad empieza cuando pides resúmenes <strong>por grupos</strong>: no «la media de todo», sino «la media <em>de cada</em> género». La orden es <code>groupby</code> («agrupa por»), y su idea tiene nombre: <strong>dividir, aplicar y combinar</strong>. Se <em>divide</em> la tabla en grupos (uno por género), se <em>aplica</em> un resumen a cada grupo (la media) y se <em>combinan</em> los resultados en una tabla pequeña. La figura&nbsp;3.1 lo dibuja.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figs/mis03/fig_01.svg" class="img-fluid figure-img"></p>
+<figcaption><strong>Figura&nbsp;3.1.</strong> <strong>Dividir, aplicar y combinar.</strong> La tabla se parte en grupos por género (aquí se ven cuatro de los 114), a cada grupo se le calcula la media de <code>popularity</code>, y las medias se combinan en un resumen que ya se puede leer de un vistazo.</figcaption>
+</figure>
+</div>
+<p>En código es una sola línea, y se lee tal cual: «agrupa la música por género, coge la columna popularity y dame la media de cada grupo». Como son 114 géneros, ordenamos el resultado y nos quedamos con el podio:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb43" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>medias <span class="op">=</span> musica.groupby(<span class="st">"track_genre"</span>)[<span class="st">"popularity"</span>].mean().<span class="bu">round</span>(<span class="dv">1</span>)</span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Generos resumidos:"</span>, <span class="bu">len</span>(medias))</span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(medias.sort_values(ascending<span class="op">=</span><span class="va">False</span>).head(<span class="dv">8</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>Generos resumidos: 114
+track_genre
+pop          91.1
+latino       89.2
+reggaeton    89.2
+reggae       89.0
+dance        88.3
+rock         87.2
+hip-hop      87.1
+latin        85.2
+Name: popularity, dtype: float64</code></pre>
+<p><strong>Ahí está el resumen que buscabas.</strong> Tres mil canciones convertidas en 114 cifras, una por género —y arriba del todo, el podio—. El <code>pop</code> manda con 91,1; le siguen <code>latino</code> y <code>reggaeton</code>, empatados a 89,2, y detrás <code>reggae</code>, <code>dance</code>, <code>rock</code>… Ya casi tienes la respuesta —solo que la máquina la ha ordenado por lo popular que es cada género, que es justo el orden que querías—.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Para saber más: al grupo se le puede pedir cualquier cosa">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Para saber más: al grupo se le puede pedir cualquier cosa
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><code>mean</code> no es la única pregunta que le puedes hacer a cada grupo. Con la misma estructura —<code>groupby(...)["popularity"].loquesea()</code>— pides la mediana, el máximo, el mínimo o cuántas filas tiene cada grupo con <code>size</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb45" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(musica.groupby(<span class="st">"track_genre"</span>)[<span class="st">"popularity"</span>].median()</span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a>      .sort_values(ascending<span class="op">=</span><span class="va">False</span>).head(<span class="dv">5</span>))</span>
+<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(musica.groupby(<span class="st">"track_genre"</span>).size().sort_values().head(<span class="dv">3</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>track_genre
+pop          90.0
+latino       88.0
+reggae       88.0
+reggaeton    87.5
+dance        87.0
+Name: popularity, dtype: float64
+track_genre
+honky-tonk    24
+acoustic      26
+dancehall     27
+dtype: int64</code></pre>
+<p>Fíjate: con la mediana, el <code>pop</code> sigue líder (90,0), pero el pelotón de detrás se baraja —ahora <code>latino</code> y <code>reggae</code> empatan a 88,0—. Que el ganador aguante tanto con la media como con la mediana es buena señal. Y <code>size</code> destapa que no todos los géneros traen 30 canciones: alguno, como <code>honky-tonk</code>, se queda en 24.</p>
+</div>
+</div>
+</section>
+<section id="del-resumen-a-la-respuesta" class="level3">
+<h3 class="anchored" data-anchor-id="del-resumen-a-la-respuesta">Del resumen a la respuesta</h3>
+<p>El podio ya está ordenado, pero un analista de verdad no lee la respuesta con el dedo —deja que la máquina la señale, sin margen para el error humano—. Para eso hay dos órdenes preciosas: <code>idxmax</code> («el índice del máximo», es decir, <em>quién</em> tiene el valor más alto) y <code>max</code> (<em>cuánto</em> vale ese máximo).</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb47" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Genero mas popular:"</span>, medias.idxmax())</span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Su popularidad media:"</span>, medias.<span class="bu">max</span>())</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>Genero mas popular: pop
+Su popularidad media: 91.1</code></pre>
+<p><strong>Nombre y cifra.</strong> No los has tecleado tú —los ha sacado el programa de los datos—, y esa es toda la diferencia. <code>idxmax</code> miró las 114 medias, encontró la mayor y devolvió su etiqueta; <code>max</code> devolvió el valor. Si mañana cambian los datos, esta misma línea dará la respuesta nueva sin que toques nada. Eso es interrogar el catálogo.</p>
+</section>
+</section>
+<section id="la-victoria" class="level2">
+<h2 class="anchored" data-anchor-id="la-victoria">La victoria</h2>
+<p>Ya puedes contestarle al jefe con la cabeza bien alta:</p>
+<blockquote class="blockquote">
+<p><strong>El género con las canciones más populares es el pop</strong>, con una popularidad media de <strong>91,1</strong> sobre 100 en todo el catálogo.</p>
+</blockquote>
+<p>Y no es una respuesta cualquiera: es una respuesta <strong>con nombre y cifra</strong>, sacada de tres mil canciones reales con cuatro órdenes de pandas. Para enseñarla —que una victoria se enseña— dibujamos las medias de los géneros de cabeza en un gráfico de barras, con el ganador destacado. Todavía no toca aprender a pintar (eso es la Misión 5), así que el código va resumido; hoy importa el resultado, la figura&nbsp;3.2.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb49" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a>top <span class="op">=</span> (musica.groupby(<span class="st">"track_genre"</span>)[<span class="st">"popularity"</span>]</span>
+<span id="cb49-4"><a href="#cb49-4" aria-hidden="true" tabindex="-1"></a>       .mean().sort_values(ascending<span class="op">=</span><span class="va">False</span>).head(<span class="dv">8</span>))</span>
+<span id="cb49-5"><a href="#cb49-5" aria-hidden="true" tabindex="-1"></a><span class="co"># la ganadora en un color, el resto en otro</span></span>
+<span id="cb49-6"><a href="#cb49-6" aria-hidden="true" tabindex="-1"></a>colores <span class="op">=</span> [<span class="st">"#c0392b"</span> <span class="cf">if</span> g <span class="op">==</span> top.index[<span class="dv">0</span>] <span class="cf">else</span> <span class="st">"#5b8bbf"</span></span>
+<span id="cb49-7"><a href="#cb49-7" aria-hidden="true" tabindex="-1"></a>           <span class="cf">for</span> g <span class="kw">in</span> top.index]</span>
+<span id="cb49-8"><a href="#cb49-8" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="fl">4.5</span>))</span>
+<span id="cb49-9"><a href="#cb49-9" aria-hidden="true" tabindex="-1"></a>ax.barh(top.index[::<span class="op">-</span><span class="dv">1</span>], top.values[::<span class="op">-</span><span class="dv">1</span>], color<span class="op">=</span>colores[::<span class="op">-</span><span class="dv">1</span>])</span>
+<span id="cb49-10"><a href="#cb49-10" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"popularidad media"</span>)</span>
+<span id="cb49-11"><a href="#cb49-11" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Los generos con las canciones mas populares"</span>)</span>
+<span id="cb49-12"><a href="#cb49-12" aria-hidden="true" tabindex="-1"></a>fig.tight_layout()</span>
+<span id="cb49-13"><a href="#cb49-13" aria-hidden="true" tabindex="-1"></a>fig.savefig(<span class="st">"mis03_ranking.pdf"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figs/mis03/fig_02.svg" class="img-fluid figure-img"></p>
+<figcaption><strong>Figura&nbsp;3.2.</strong> <strong>La respuesta, en una figura.</strong> Popularidad media de los ocho géneros de cabeza del catálogo. El <code>pop</code> (destacado) encabeza el ranking con 91,1; <code>latino</code> y <code>reggaeton</code> lo siguen pegados, empatados a 89,2. Casi todos los géneros de arriba son música de baile actual —la que llena las listas de éxitos—.</figcaption>
+</figure>
+</div>
+<p>Antes de cantar victoria, una nota de <strong>honestidad</strong>, que es la columna de todo este libro. Mira otra vez el segundo y el tercero: <code>latino</code> y <code>reggaeton</code>, los dos con <strong>89,2</strong>. Empatados al decimal. Un analista serio no diría «el latino es mejor que el reggaeton»: diría «van clavados». El <code>pop</code> sí gana con cierta holgura (casi dos puntos sobre el segundo), pero detrás hay un pelotón tan apretado —<code>latino</code>, <code>reggaeton</code>, <code>reggae</code>, <code>dance</code>, todos entre 88 y 89 y pico— que ordenarlos por décimas sería engañarse. Distinguir un ganador claro de un empate técnico es parte del oficio —y de eso, de medir sin engañarte y saber cuándo una diferencia es de verdad, irá la Misión 6—. Por ahora, la respuesta al encargo es el pop, 91,1; pero te la llevas con esa letra pequeña bien apuntada.</p>
+<section id="lo-lograste" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="lo-lograste">¿Lo lograste?</h3>
+<p>Como en cada misión, la victoria no se cree: se <strong>comprueba</strong>. La orden <code>assert</code> es el guardián amable de la Misión 1 —comprueba que algo es verdad; si lo es, se calla; si no, te para y te da una pista—. Aquí verifica que el análisis de verdad señala al pop:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb50" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a>mejor <span class="op">=</span> musica.groupby(<span class="st">"track_genre"</span>)[<span class="st">"popularity"</span>].mean().idxmax()</span>
+<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> mejor <span class="op">==</span> <span class="st">"pop"</span>, <span class="st">"Revisa el groupby y el idxmax."</span></span>
+<span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Lo lograste. Insignia desbloqueada: domador de pandas."</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>Lo lograste. Insignia desbloqueada: domador de pandas.</code></pre>
+<p>Si ves ese mensaje, enhorabuena de verdad: has domado a pandas. Sabes cargar una tabla enorme, mirarla, sacar columnas, filtrar, ordenar y —lo más difícil y lo más útil— agrupar y resumir para responder una pregunta con nombre y cifra. Insignia <strong>domador de pandas</strong>, desbloqueada. Si en cambio salta el aviso, no es un fracaso: es el guardián trabajando. Revisa que agrupaste por <code>"track_genre"</code> y que pediste <code>idxmax</code>, y prueba otra vez.</p>
+</section>
+<section id="la-bitácora-del-analista" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="la-bitácora-del-analista">La bitácora del analista</h3>
+<p>Abre tu bitácora —la que empezaste en la Misión 1— y añade la entrada de hoy. Un analista guarda el camino, no solo el resultado. Anota al menos:</p>
+<ul>
+<li><p><strong>La pregunta</strong>: «¿qué género tiene las canciones más populares?».</p></li>
+<li><p><strong>La respuesta</strong>, con nombre y cifra: «el pop, 91,1 de popularidad media».</p></li>
+<li><p><strong>La letra pequeña</strong>: latino y reggaeton empatan a 89,2; es casi un triple empate por el segundo puesto.</p></li>
+<li><p><strong>Un hecho lateral</strong> que descubriste de paso: el 18,6 por ciento del catálogo pasa de 80; la canción más popular es «Unholy», del género dance, con un 100.</p></li>
+<li><p><strong>Una duda</strong> que te llevas —la que sea—.</p></li>
+</ul>
+<p>Escribir aquello que entendiste es la forma más rápida de descubrir cuanto todavía no. Y esa bitácora, misión a misión, se está convirtiendo en tu primer portafolio.</p>
+</section>
+</section>
+<section id="sube-de-nivel-más-preguntas-al-catálogo" class="level2">
+<h2 class="anchored" data-anchor-id="sube-de-nivel-más-preguntas-al-catálogo">Sube de nivel: más preguntas al catálogo</h2>
+<p>Tienes la respuesta del encargo, pero sería una pena parar ahora que la tabla te obedece. La gracia de <code>groupby</code> es que, cambiando qué columna resumes o por cuál agrupas, respondes preguntas completamente distintas con el mismo gesto. Antes, una parada para mirar el motor por dentro; luego, varias preguntas nuevas, cada una una micro-victoria.</p>
+<section id="bajo-el-capó-groupby-es-un-bucle-que-no-escribes" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="bajo-el-capó-groupby-es-un-bucle-que-no-escribes">Bajo el capó: <code>groupby</code> es un bucle que no escribes</h3>
+<p>Igual te has quedado con la sensación de que <code>groupby</code> es magia. No lo es, y demostrarlo te dará confianza. En la Misión 1 calculabas la media de una lista con un bucle y un contador; y agrupabas «a mano» recorriendo una ciudad y guardando cada barrio en un diccionario. Pues bien: eso <em>exactamente</em> es cuanto hace <code>groupby</code> por dentro. Hagámoslo a la vieja usanza —suma y cuenta por género con un bucle— y comparemos el podio.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb52" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a>suma <span class="op">=</span> {}</span>
+<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a>cuenta <span class="op">=</span> {}</span>
+<span id="cb52-3"><a href="#cb52-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> gen, valor <span class="kw">in</span> <span class="bu">zip</span>(musica[<span class="st">"track_genre"</span>], musica[<span class="st">"popularity"</span>]):</span>
+<span id="cb52-4"><a href="#cb52-4" aria-hidden="true" tabindex="-1"></a>    suma[gen] <span class="op">=</span> suma.get(gen, <span class="dv">0</span>) <span class="op">+</span> valor</span>
+<span id="cb52-5"><a href="#cb52-5" aria-hidden="true" tabindex="-1"></a>    cuenta[gen] <span class="op">=</span> cuenta.get(gen, <span class="dv">0</span>) <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb52-6"><a href="#cb52-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb52-7"><a href="#cb52-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> gen <span class="kw">in</span> [<span class="st">"pop"</span>, <span class="st">"latino"</span>, <span class="st">"reggaeton"</span>, <span class="st">"rock"</span>]:</span>
+<span id="cb52-8"><a href="#cb52-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(gen, <span class="st">"-&gt;"</span>, <span class="bu">round</span>(suma[gen] <span class="op">/</span> cuenta[gen], <span class="dv">1</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>pop -&gt; 91.1
+latino -&gt; 89.2
+reggaeton -&gt; 89.2
+rock -&gt; 87.2</code></pre>
+<p><strong>Las mismas cifras.</strong> 91,1, 89,2, 89,2 y 87,2, clavadas. El bucle recorre las 3 351 filas de dos en dos —<code>zip</code> las empareja género con valor—, va sumando en un diccionario y contando en otro, y al final divide. Es la receta de la Misión 1, solo que agrupando. Y <code>groupby</code> hace justo esto, pero en una línea, más rápido y sin que te equivoques con los diccionarios. Por eso no es magia: es un bucle bien guardado. Entender el motor es cuanto te deja usar el atajo con la conciencia tranquila —y desconfiar de él el día que dé algo raro—.</p>
+</section>
+<section id="qué-género-es-el-más-bailable" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="qué-género-es-el-más-bailable">¿Qué género es el más bailable?</h3>
+<p>Cambia la columna que resumes —ahora <code>danceability</code> en vez de <code>popularity</code>— y respondes la otra mitad del encargo. <code>idxmax</code> para el más bailable, <code>idxmin</code> para el menos:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb54" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a>por_baile <span class="op">=</span> musica.groupby(<span class="st">"track_genre"</span>)[<span class="st">"danceability"</span>].mean().<span class="bu">round</span>(<span class="dv">3</span>)</span>
+<span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Mas bailable:"</span>, por_baile.idxmax(), <span class="st">"con"</span>, por_baile.<span class="bu">max</span>())</span>
+<span id="cb54-3"><a href="#cb54-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Menos bailable:"</span>, por_baile.idxmin(), <span class="st">"con"</span>, por_baile.<span class="bu">min</span>())</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>Mas bailable: chicago-house con 0.792
+Menos bailable: sleep con 0.127</code></pre>
+<p>El género que más invita a bailar es el <code>chicago-house</code> (0,792), y el que menos, la música para dormir (<code>sleep</code>, 0,127) —lógico, para eso está—. La <code>danceability</code> va de 0 a 1: cuanto más alta, más pide pista. Mismo gesto que para la popularidad, otra pregunta resuelta.</p>
+</section>
+<section id="el-podio-del-baile-dibujado" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="el-podio-del-baile-dibujado">El podio del baile, dibujado</h3>
+<p>Una tabla de medias se lee mejor si la <em>ves</em>. Todavía no toca pintar de verdad (Misión 5), pero podemos dibujar una barra por género con el mismo truco de la Misión 1 —multiplicar un texto: <code>"#" * 3</code> da <code>"###"</code>—. Cuanto más bailable el género, más larga la barra. Cogemos un puñado de géneros conocidos con <code>isin</code> (comprueba si el género está en una lista), de los más marchosos a los más tranquilos:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb56" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a>generos <span class="op">=</span> [<span class="st">"reggaeton"</span>, <span class="st">"hip-hop"</span>, <span class="st">"house"</span>, <span class="st">"pop"</span>, <span class="st">"rock"</span>, <span class="st">"disco"</span>,</span>
+<span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a>           <span class="st">"metal"</span>, <span class="st">"jazz"</span>, <span class="st">"blues"</span>, <span class="st">"classical"</span>, <span class="st">"sleep"</span>]</span>
+<span id="cb56-3"><a href="#cb56-3" aria-hidden="true" tabindex="-1"></a>punado <span class="op">=</span> musica[musica[<span class="st">"track_genre"</span>].isin(generos)]</span>
+<span id="cb56-4"><a href="#cb56-4" aria-hidden="true" tabindex="-1"></a>serie <span class="op">=</span> punado.groupby(<span class="st">"track_genre"</span>)[<span class="st">"danceability"</span>].mean()</span>
+<span id="cb56-5"><a href="#cb56-5" aria-hidden="true" tabindex="-1"></a>serie <span class="op">=</span> serie.sort_values(ascending<span class="op">=</span><span class="va">False</span>).<span class="bu">round</span>(<span class="dv">3</span>)</span>
+<span id="cb56-6"><a href="#cb56-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> g, v <span class="kw">in</span> serie.items():</span>
+<span id="cb56-7"><a href="#cb56-7" aria-hidden="true" tabindex="-1"></a>    barra <span class="op">=</span> <span class="st">"#"</span> <span class="op">*</span> <span class="bu">int</span>(<span class="bu">round</span>(v <span class="op">*</span> <span class="dv">25</span>))</span>
+<span id="cb56-8"><a href="#cb56-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>g<span class="sc">:10s}</span><span class="ss"> </span><span class="sc">{</span>barra<span class="sc">}</span><span class="ss"> </span><span class="sc">{</span>v<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>reggaeton  ################### 0.772
+hip-hop    ################### 0.746
+house      ################## 0.734
+disco      ################# 0.677
+rock       ############### 0.595
+pop        ############### 0.594
+jazz       ############## 0.559
+blues      ############# 0.536
+metal      ############ 0.478
+classical  ######## 0.32
+sleep      ### 0.127</code></pre>
+<p>Ahí está el baile de un golpe de vista, y se lee la <strong>escalera</strong>: arriba, el <code>reggaeton</code> y el <code>hip-hop</code>, hechos para moverse; en medio, el <code>rock</code> y el <code>pop</code>; abajo, la <code>classical</code> y, del todo, el <code>sleep</code>, con una barra minúscula. La misma tabla de números que mirabas hace un momento, convertida en una figura que cuenta una historia. Eso es lo que hace un analista: no solo calcular, también <strong>hacer ver</strong>.</p>
+</section>
+<section id="qué-género-pega-más-fuerte" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="qué-género-pega-más-fuerte">¿Qué género pega más fuerte?</h3>
+<p>Cambia otra vez la columna que resumes —ahora <code>energy</code>, cuánta caña tiene una canción— y tienes otra pregunta con gancho. <code>idxmax</code> señala el más bestia; <code>idxmin</code>, el más suave:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb58" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a>por_energia <span class="op">=</span> musica.groupby(<span class="st">"track_genre"</span>)[<span class="st">"energy"</span>].mean().<span class="bu">round</span>(<span class="dv">3</span>)</span>
+<span id="cb58-2"><a href="#cb58-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Mas cana:"</span>, por_energia.idxmax(), <span class="st">"con"</span>, por_energia.<span class="bu">max</span>())</span>
+<span id="cb58-3"><a href="#cb58-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Mas tranqui:"</span>, por_energia.idxmin(), <span class="st">"con"</span>, por_energia.<span class="bu">min</span>())</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>Mas cana: death-metal con 0.95
+Mas tranqui: sleep con 0.031</code></pre>
+<p>Ninguna sorpresa, y esa es la gracia: el <code>death-metal</code> es el que más energía descarga (0,95 de 1), y el <code>sleep</code>, otra vez, el más tranquilo (0,031). Cuando una herramienta te confirma lo que ya intuías, sabes que la estás usando bien —y cuando te sorprende, tienes un hallazgo—. Justo cuanto pasa en la siguiente pregunta.</p>
+</section>
+<section id="de-verdad-el-reggaeton-es-el-más-bailable" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="de-verdad-el-reggaeton-es-el-más-bailable">¿De verdad el reggaeton es el más bailable?</h3>
+<p>Una pregunta con gancho, de esas que todo el mundo cree saber. «El reggaeton es lo más bailable que hay», dice cualquiera. ¿Lo confirman los datos? Comparemos el reggaeton con <em>todo el resto</em> del catálogo —con dos máscaras, una para el reggaeton y otra para lo demás— y restemos sus medias de baile:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb60" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a>reggaeton <span class="op">=</span> musica[musica[<span class="st">"track_genre"</span>] <span class="op">==</span> <span class="st">"reggaeton"</span>]</span>
+<span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a>resto <span class="op">=</span> musica[musica[<span class="st">"track_genre"</span>] <span class="op">!=</span> <span class="st">"reggaeton"</span>]</span>
+<span id="cb60-3"><a href="#cb60-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Reggaeton:"</span>, <span class="bu">round</span>(reggaeton[<span class="st">"danceability"</span>].mean(), <span class="dv">3</span>))</span>
+<span id="cb60-4"><a href="#cb60-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"El resto:"</span>, <span class="bu">round</span>(resto[<span class="st">"danceability"</span>].mean(), <span class="dv">3</span>))</span>
+<span id="cb60-5"><a href="#cb60-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Diferencia:"</span>, <span class="bu">round</span>(reggaeton[<span class="st">"danceability"</span>].mean()</span>
+<span id="cb60-6"><a href="#cb60-6" aria-hidden="true" tabindex="-1"></a>                           <span class="op">-</span> resto[<span class="st">"danceability"</span>].mean(), <span class="dv">3</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>Reggaeton: 0.772
+El resto: 0.58
+Diferencia: 0.192</code></pre>
+<p>El reggaeton (0,772) baila muchísimo más que la media del resto (0,58): casi dos décimas por encima, un mundo. Así que sí, el reggaeton es bailable de verdad. Pero ¿es <em>el</em> más bailable? Ahí la intuición falla. Mira el podio de arriba del ranking:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb62" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a>rank_baile <span class="op">=</span> musica.groupby(<span class="st">"track_genre"</span>)[<span class="st">"danceability"</span>].mean()</span>
+<span id="cb62-2"><a href="#cb62-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(rank_baile.sort_values(ascending<span class="op">=</span><span class="va">False</span>).<span class="bu">round</span>(<span class="dv">3</span>).head(<span class="dv">5</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>track_genre
+chicago-house    0.792
+kids             0.781
+latin            0.776
+dancehall        0.774
+reggaeton        0.772
+Name: danceability, dtype: float64</code></pre>
+<p><strong>El reggaeton es el quinto</strong>, no el primero. Le ganan el <code>chicago-house</code>, el <code>kids</code>, el <code>latin</code> y el <code>dancehall</code> —por muy poco, pero le ganan—. La lección es de oro y la repetiremos toda la Misión 6: una cosa es lo que «todo el mundo sabe» y otra cuanto dicen los datos cuando los mides bien. El reggaeton está en lo más alto, sí; pero coronarlo campeón sin mirar el ranking habría sido colar una creencia por un hecho.</p>
+</section>
+<section id="importa-la-etiqueta-explícita" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="importa-la-etiqueta-explícita">¿Importa la etiqueta explícita?</h3>
+<p>Aquí es donde la columna <code>aviso</code> que creaste al principio se gana el sueldo. Agrupa por ella —apta contra explícita— y compara su popularidad media:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb64" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(musica.groupby(<span class="st">"aviso"</span>)[<span class="st">"popularity"</span>].mean().<span class="bu">round</span>(<span class="dv">1</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>aviso
+apta         66.8
+explícita    74.8
+Name: popularity, dtype: float64</code></pre>
+<p>Sorpresa: las canciones <strong>explícitas</strong> son <em>más</em> populares de media (74,8) que las aptas (66,8) —ocho puntos arriba—. ¿Significa eso que poner tacos hace una canción más famosa? <strong>No.</strong> Es la trampa clásica, la que verás con lupa en la Misión 6: dos cosas van juntas, pero una no <em>causa</em> la otra. Lo más probable es que los géneros que ahora arrasan —reggaeton, hip-hop— lleven muchas letras explícitas, y sea el género, no el taco, cuanto tira de la popularidad. Los datos te dan la pista; la explicación hay que pensarla.</p>
+</section>
+<section id="cuántos-megaéxitos-tiene-cada-género" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="cuántos-megaéxitos-tiene-cada-género">¿Cuántos megaéxitos tiene cada género?</h3>
+<p>La media dice qué género es más popular <em>de media</em>; pero también interesa <em>cuántos</em> bombazos de verdad acumula cada uno. Subimos el listón: un <strong>megaéxito</strong> es una canción con popularidad por encima de 90. Fabricamos una columna booleana y la agrupamos; sumarla cuenta los verdaderos de cada grupo:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb66" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a>musica[<span class="st">"megahit"</span>] <span class="op">=</span> musica[<span class="st">"popularity"</span>] <span class="op">&gt;</span> <span class="dv">90</span></span>
+<span id="cb66-2"><a href="#cb66-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(musica.groupby(<span class="st">"track_genre"</span>)[<span class="st">"megahit"</span>].<span class="bu">sum</span>()</span>
+<span id="cb66-3"><a href="#cb66-3" aria-hidden="true" tabindex="-1"></a>      .sort_values(ascending<span class="op">=</span><span class="va">False</span>).head(<span class="dv">6</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>track_genre
+pop          11
+latin        10
+reggae        9
+latino        9
+reggaeton     9
+dance         6
+Name: megahit, dtype: int64</code></pre>
+<p>El <code>pop</code> vuelve a mandar: 11 megaéxitos, más que ningún otro género. Y como cada género tiene un número parecido de canciones, en porcentaje se lee todavía mejor (media por 100):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb68" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a>pct_megahits <span class="op">=</span> (musica.groupby(<span class="st">"track_genre"</span>)[<span class="st">"megahit"</span>].mean() <span class="op">*</span> <span class="dv">100</span>).<span class="bu">round</span>(<span class="dv">1</span>)</span>
+<span id="cb68-2"><a href="#cb68-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pct_megahits.sort_values(ascending<span class="op">=</span><span class="va">False</span>).head(<span class="dv">6</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>track_genre
+pop          37.9
+latin        33.3
+reggae       31.0
+latino       30.0
+reggaeton    30.0
+dance        20.7
+Name: megahit, dtype: float64</code></pre>
+<p>Casi el 38 por ciento de las canciones de <code>pop</code> son megaéxitos. Que dos cifras distintas —la media de popularidad y el recuento de megaéxitos— señalen al mismo culpable no es casualidad: es la marca de una conclusión sólida. Cuando varios caminos llevan al mismo sitio, puedes fiarte del sitio.</p>
+</section>
+<section id="un-resumen-con-varias-cifras-a-la-vez" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="un-resumen-con-varias-cifras-a-la-vez">Un resumen con varias cifras a la vez</h3>
+<p>Hasta ahora le pedías a cada grupo <em>una</em> cifra (la media). A menudo quieres varias de golpe —media, máximo, cuántas canciones—. Para eso está <code>agg</code> («agrega»), donde tú bautizas cada columna del resumen y dices de qué sale:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb70" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a>resumen <span class="op">=</span> musica.groupby(<span class="st">"track_genre"</span>).agg(</span>
+<span id="cb70-2"><a href="#cb70-2" aria-hidden="true" tabindex="-1"></a>    media<span class="op">=</span>(<span class="st">"popularity"</span>, <span class="st">"mean"</span>),</span>
+<span id="cb70-3"><a href="#cb70-3" aria-hidden="true" tabindex="-1"></a>    maximo<span class="op">=</span>(<span class="st">"popularity"</span>, <span class="st">"max"</span>),</span>
+<span id="cb70-4"><a href="#cb70-4" aria-hidden="true" tabindex="-1"></a>    canciones<span class="op">=</span>(<span class="st">"popularity"</span>, <span class="st">"count"</span>),</span>
+<span id="cb70-5"><a href="#cb70-5" aria-hidden="true" tabindex="-1"></a>).<span class="bu">round</span>(<span class="dv">1</span>)</span>
+<span id="cb70-6"><a href="#cb70-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(resumen.sort_values(<span class="st">"media"</span>, ascending<span class="op">=</span><span class="va">False</span>).head(<span class="dv">8</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>             media  maximo  canciones
+track_genre
+pop           91.1     100         29
+latino        89.2      98         30
+reggaeton     89.2      98         30
+reggae        89.0      98         29
+dance         88.3     100         29
+rock          87.2      96         29
+hip-hop       87.1      99         29
+latin         85.2      98         30</code></pre>
+<p>Toda la historia de la misión en una sola tabla. La columna <code>media</code> confirma al ganador (pop, 91,1). Pero mira la columna <code>maximo</code>: el pico de 100 lo tocan <em>dos</em> géneros, el <code>pop</code> y el <code>dance</code> —la misma «Unholy» que salía por partida doble—. Y sin embargo el <code>dance</code> queda quinto de media. Ahí está, en negro sobre blanco, la lección del principio: <em>un pelotazo suelto no hace un género; lo hace la constancia</em>. Un buen resumen no esconde ese matiz —lo enseña—. Esta tabla, con sus tres cifras por género, es exactamente el tipo de resultado que un analista lleva a una reunión.</p>
+</section>
+<section id="empaqueta-tu-respuesta-un-titular-y-un-fichero" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="empaqueta-tu-respuesta-un-titular-y-un-fichero">Empaqueta tu respuesta: un titular y un fichero</h3>
+<p>Una respuesta que no puedes enseñar no vale de mucho. Rematemos con dos gestos de profesional: convertir el resultado en un <strong>titular</strong> legible con una f-string (las de la Misión 1) y <strong>guardarlo en un fichero</strong> para no tener que recalcularlo cada vez.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb72" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb72-1"><a href="#cb72-1" aria-hidden="true" tabindex="-1"></a>ranking <span class="op">=</span> musica.groupby(<span class="st">"track_genre"</span>)[<span class="st">"popularity"</span>].mean()</span>
+<span id="cb72-2"><a href="#cb72-2" aria-hidden="true" tabindex="-1"></a>ranking <span class="op">=</span> ranking.sort_values(ascending<span class="op">=</span><span class="va">False</span>).<span class="bu">round</span>(<span class="dv">1</span>)</span>
+<span id="cb72-3"><a href="#cb72-3" aria-hidden="true" tabindex="-1"></a>mejor <span class="op">=</span> ranking.index[<span class="dv">0</span>]</span>
+<span id="cb72-4"><a href="#cb72-4" aria-hidden="true" tabindex="-1"></a>cifra <span class="op">=</span> ranking.iloc[<span class="dv">0</span>]</span>
+<span id="cb72-5"><a href="#cb72-5" aria-hidden="true" tabindex="-1"></a>pct <span class="op">=</span> <span class="bu">round</span>(<span class="dv">100</span> <span class="op">*</span> (musica[<span class="st">"popularity"</span>] <span class="op">&gt;</span> <span class="dv">80</span>).mean(), <span class="dv">1</span>)</span>
+<span id="cb72-6"><a href="#cb72-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"El genero mas popular es </span><span class="sc">{</span>mejor<span class="sc">}</span><span class="ss">, "</span></span>
+<span id="cb72-7"><a href="#cb72-7" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"con </span><span class="sc">{</span>cifra<span class="sc">:.1f}</span><span class="ss"> de media."</span>)</span>
+<span id="cb72-8"><a href="#cb72-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"En todo el catalogo, el </span><span class="sc">{</span>pct<span class="sc">}</span><span class="ss">% de las canciones pasa de 80."</span>)</span>
+<span id="cb72-9"><a href="#cb72-9" aria-hidden="true" tabindex="-1"></a>ranking.to_csv(<span class="st">"ranking.csv"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>El genero mas popular es pop, con 91.1 de media.
+En todo el catalogo, el 18.6% de las canciones pasa de 80.</code></pre>
+<p>El titular ya se lee como el de una revista de música, con la cifra formateada a un decimal (<code>:.1f</code>). Y <code>to_csv</code> ha escrito un fichero, <code>ranking.csv</code>, con tu resultado dentro; si lo abres, las primeras líneas son estas:</p>
+<pre><code>track_genre,popularity
+pop,91.1
+latino,89.2
+reggaeton,89.2
+reggae,89.0</code></pre>
+<p>Un fichero pequeñito, de texto plano separado por comas —un CSV, el formato que trajiste en la Misión 2—, con la respuesta destilada de tres mil canciones. Ese fichero es reproducible: cualquiera que lo abra ve las mismas cifras, y tú puedes volver a generarlo idéntico cuando quieras. De tres mil canciones a un ranking que responde la pregunta: eso es el oficio, resumido.</p>
+</section>
+</section>
+<section id="el-jefe-de-parte-un-ranking-que-funciona-con-cualquier-dato" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="el-jefe-de-parte-un-ranking-que-funciona-con-cualquier-dato">El jefe de parte: un ranking que funciona con cualquier dato</h2>
+<p>Hora del <strong>jefe de parte</strong>: el miniproyecto que cierra la misión. Su encargo es más ambicioso que una respuesta suelta —quiere una <strong>herramienta</strong>—. Fabrica una función que, dada cualquier tabla de música, devuelva el <strong>ranking de géneros</strong> ordenado, listo para leer. Es todo lo que has aprendido, empaquetado en una receta reutilizable con el <code>def</code> de la Misión 1.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb75" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb75-1"><a href="#cb75-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> ranking_generos(df, columna<span class="op">=</span><span class="st">"popularity"</span>):</span>
+<span id="cb75-2"><a href="#cb75-2" aria-hidden="true" tabindex="-1"></a>    medias <span class="op">=</span> df.groupby(<span class="st">"track_genre"</span>)[columna].mean()</span>
+<span id="cb75-3"><a href="#cb75-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> medias.sort_values(ascending<span class="op">=</span><span class="va">False</span>).<span class="bu">round</span>(<span class="dv">1</span>)</span>
+<span id="cb75-4"><a href="#cb75-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb75-5"><a href="#cb75-5" aria-hidden="true" tabindex="-1"></a>tabla <span class="op">=</span> ranking_generos(musica)</span>
+<span id="cb75-6"><a href="#cb75-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(tabla.head(<span class="dv">5</span>))</span>
+<span id="cb75-7"><a href="#cb75-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Gana:"</span>, tabla.index[<span class="dv">0</span>], <span class="st">"con"</span>, tabla.iloc[<span class="dv">0</span>])</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>track_genre
+pop          91.1
+latino       89.2
+reggaeton    89.2
+reggae       89.0
+dance        88.3
+Name: popularity, dtype: float64
+Gana: pop con 91.1</code></pre>
+<p>Mira lo que acabas de fabricar: una sola función que agrupa, resume y ordena, y que sirve igual para <code>popularity</code> que para cualquier otra columna que le pases (por eso <code>columna="popularity"</code> es un valor por defecto, como en la Misión 1). <code>tabla.index[0]</code> es el nombre del primero del ranking, y <code>tabla.iloc[0]</code> su cifra: la respuesta del encargo, ahora salida de una herramienta tuya. Dale otra tabla de música —otro año, otro país— y te dará su ranking sin cambiar una línea.</p>
+<section id="lo-lograste-nivel-jefe" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="lo-lograste-nivel-jefe">¿Lo lograste? (nivel jefe)</h3>
+<p>El jefe también se comprueba. Esta celda verifica de una vez el nombre y la cifra del ganador; si las dos cuadran, has vencido:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb77" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb77-1"><a href="#cb77-1" aria-hidden="true" tabindex="-1"></a>tabla <span class="op">=</span> ranking_generos(musica)</span>
+<span id="cb77-2"><a href="#cb77-2" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> tabla.index[<span class="dv">0</span>] <span class="op">==</span> <span class="st">"pop"</span>, <span class="st">"El ranking no cuadra."</span></span>
+<span id="cb77-3"><a href="#cb77-3" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">round</span>(tabla.iloc[<span class="dv">0</span>], <span class="dv">1</span>) <span class="op">==</span> <span class="fl">91.1</span>, <span class="st">"La cifra no cuadra."</span></span>
+<span id="cb77-4"><a href="#cb77-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Ranking validado. Eres domador de pandas."</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>Ranking validado. Eres domador de pandas.</code></pre>
+<p>Dos guardianes, dos comprobaciones, un mensaje de victoria. Nombre y cifra, verificados por la máquina: no lo crees porque «parece bien», lo sabes porque lo has comprobado. Ese es, en miniatura, el oficio entero —y lo has hecho sobre datos reales de la música que escuchas—.</p>
+</section>
+<section id="nivel-dos-un-parte-de-una-sola-orden" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="nivel-dos-un-parte-de-una-sola-orden">Nivel dos: un parte de una sola orden</h3>
+<p>Un último empujón, para quien quiera rematar por todo lo alto. En la Misión 1, tu jefe de parte devolvía un diccionario con el resumen de un día. Hagamos lo mismo, pero para el catálogo entero: una función que junte en un solo <strong>parte</strong> las cifras clave que has ido sacando —el mejor género, su media, el porcentaje de pelotazos y el género más bailable—, lista para un titular.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb79" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb79-1"><a href="#cb79-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> parte_catalogo(df):</span>
+<span id="cb79-2"><a href="#cb79-2" aria-hidden="true" tabindex="-1"></a>    r <span class="op">=</span> df.groupby(<span class="st">"track_genre"</span>)[<span class="st">"popularity"</span>].mean()</span>
+<span id="cb79-3"><a href="#cb79-3" aria-hidden="true" tabindex="-1"></a>    r <span class="op">=</span> r.sort_values(ascending<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb79-4"><a href="#cb79-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {</span>
+<span id="cb79-5"><a href="#cb79-5" aria-hidden="true" tabindex="-1"></a>        <span class="st">"mejor_genero"</span>: r.index[<span class="dv">0</span>],</span>
+<span id="cb79-6"><a href="#cb79-6" aria-hidden="true" tabindex="-1"></a>        <span class="st">"su_media"</span>: <span class="bu">round</span>(r.iloc[<span class="dv">0</span>], <span class="dv">1</span>),</span>
+<span id="cb79-7"><a href="#cb79-7" aria-hidden="true" tabindex="-1"></a>        <span class="st">"pct_hits"</span>: <span class="bu">round</span>(<span class="dv">100</span> <span class="op">*</span> (df[<span class="st">"popularity"</span>] <span class="op">&gt;</span> <span class="dv">80</span>).mean(), <span class="dv">1</span>),</span>
+<span id="cb79-8"><a href="#cb79-8" aria-hidden="true" tabindex="-1"></a>        <span class="st">"mas_bailable"</span>: df.groupby(<span class="st">"track_genre"</span>)[<span class="st">"danceability"</span>]</span>
+<span id="cb79-9"><a href="#cb79-9" aria-hidden="true" tabindex="-1"></a>        .mean().idxmax(),</span>
+<span id="cb79-10"><a href="#cb79-10" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb79-11"><a href="#cb79-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb79-12"><a href="#cb79-12" aria-hidden="true" tabindex="-1"></a>parte <span class="op">=</span> parte_catalogo(musica)</span>
+<span id="cb79-13"><a href="#cb79-13" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> clave, valor <span class="kw">in</span> parte.items():</span>
+<span id="cb79-14"><a href="#cb79-14" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(clave, <span class="st">"-&gt;"</span>, valor)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>mejor_genero -&gt; pop
+su_media -&gt; 91.1
+pct_hits -&gt; 18.6
+mas_bailable -&gt; chicago-house</code></pre>
+<p>Has usado <em>todo</em> lo de la misión en una sola función: un <code>groupby</code> con <code>sort_values</code> para el ranking, un <code>idxmax</code> para el género más bailable, una máscara para el porcentaje de pelotazos, y un diccionario —el de la Misión 1— para empaquetar el parte. Dale otra tabla de música y te devolverá su parte entero sin tocar una línea. Esto ya no es un ejercicio: es una herramienta de analista de verdad.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Para saber más: ¿se predice un éxito por su sonido?">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Para saber más: ¿se predice un éxito por su sonido?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Tentador, ¿verdad? Si el pop arrasa, quizá la popularidad se pueda <em>adivinar</em> a partir de los rasgos de sonido. La orden <code>corr</code> («correlación») mide, entre <span class="math inline">\(-1\)</span> y <span class="math inline">\(+1\)</span>, si dos columnas suben y bajan juntas.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb81" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb81-1"><a href="#cb81-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"popularidad y baile:"</span>, <span class="bu">round</span>(musica[<span class="st">"popularity"</span>].corr(</span>
+<span id="cb81-2"><a href="#cb81-2" aria-hidden="true" tabindex="-1"></a>    musica[<span class="st">"danceability"</span>]), <span class="dv">2</span>))</span>
+<span id="cb81-3"><a href="#cb81-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"popularidad y energia:"</span>, <span class="bu">round</span>(musica[<span class="st">"popularity"</span>].corr(</span>
+<span id="cb81-4"><a href="#cb81-4" aria-hidden="true" tabindex="-1"></a>    musica[<span class="st">"energy"</span>]), <span class="dv">2</span>))</span>
+<span id="cb81-5"><a href="#cb81-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"baile y alegria:"</span>, <span class="bu">round</span>(musica[<span class="st">"danceability"</span>].corr(</span>
+<span id="cb81-6"><a href="#cb81-6" aria-hidden="true" tabindex="-1"></a>    musica[<span class="st">"valence"</span>]), <span class="dv">2</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>popularidad y baile: 0.25
+popularidad y energia: 0.12
+baile y alegria: 0.48</code></pre>
+<p>La popularidad apenas se relaciona con el sonido: 0,25 con el baile, un mísero 0,12 con la energía. Traducido: <strong>no puedes adivinar si una canción triunfará solo por cómo suena</strong> —el éxito es un asunto social (el artista, la moda, TikTok), no acústico—. En cambio, baile y alegría sí van de la mano (0,48): las canciones bailables tienden a sonar más alegres. Guárdate esta idea; es el corazón de lo que un modelo puede y no puede hacer, y volverás a ella en la Misión 7.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Para saber más: unir tablas con merge">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Para saber más: unir tablas con merge
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Para etiquetar la marca explícita usamos <code>map</code> con un diccionario, que va perfecto cuando la correspondencia es cortita. Cuando la ficha de cada género es más gorda —su familia, su país de origen, su década— vive en su propia tabla, y se pega a la de canciones con <code>merge</code> («une»), emparejando por la columna que comparten:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb83" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb83-1"><a href="#cb83-1" aria-hidden="true" tabindex="-1"></a>catalogo <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb83-2"><a href="#cb83-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"track_genre"</span>: [<span class="st">"reggaeton"</span>, <span class="st">"hip-hop"</span>, <span class="st">"classical"</span>, <span class="st">"jazz"</span>],</span>
+<span id="cb83-3"><a href="#cb83-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"familia"</span>: [<span class="st">"urbano"</span>, <span class="st">"urbano"</span>, <span class="st">"clásica"</span>, <span class="st">"clásica"</span>],</span>
+<span id="cb83-4"><a href="#cb83-4" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb83-5"><a href="#cb83-5" aria-hidden="true" tabindex="-1"></a>completo <span class="op">=</span> musica.merge(catalogo, on<span class="op">=</span><span class="st">"track_genre"</span>, how<span class="op">=</span><span class="st">"left"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Es el mismo <code>JOIN</code> que hacen las bases de datos, y lo verás de nuevo más adelante. Por hoy, quédate con la idea: los datos de verdad viven repartidos en varias tablas, y <code>merge</code> las cose por su clave común.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="retos-elige-tu-nivel" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="retos-elige-tu-nivel">Retos: elige tu nivel</h2>
+<p>Ahora te toca a ti. Como siempre, <span class="math inline">\(\star\)</span> es imprescindible, <span class="math inline">\(\star\star\)</span> te reta y <span class="math inline">\(\star\star\star\)</span> es de jefe. Haz al menos las de una estrella; sube hasta donde te apetezca. Y en todas, la regla de oro: <strong>predice antes de ejecutar</strong>.</p>
+<ul>
+<li><p>★ <strong>Otra columna.</strong> Pídele a <code>describe</code> el resumen de la columna <code>danceability</code> en vez de <code>popularity</code>. ¿Cuál es el baile medio del catálogo? ¿Y el mínimo?</p></li>
+<li><p>★ <strong>Cuenta las explícitas.</strong> Usa <code>value_counts</code> sobre la columna <code>explicit</code>. ¿Cuántas canciones llevan aviso? (Pista: muchas menos que las aptas.)</p></li>
+<li><p>★ <strong>Tu propio filtro.</strong> Quédate solo con las filas del género <code>"reggaeton"</code> y cuenta cuántas hay con <code>len</code>. Antes de ejecutar, apuesta el número.</p></li>
+<li><p>★ <strong>El género menos popular.</strong> Sobre el resumen <code>medias</code>, usa <code>idxmin</code> y <code>min</code> para sacar el género <em>menos</em> popular y su cifra. ¿Quién es, y cuánto?</p></li>
+<li><p>★★ <strong>Megaéxito.</strong> Filtra las canciones con <code>popularity &gt; 90</code> y cuenta cuántas hay. Después, agrúpalas por <code>track_genre</code> con <code>value_counts</code> para ver qué género acumula más. ¿Coincide con el ganador del encargo?</p></li>
+<li><p>★★ <strong>El baile de un género.</strong> Filtra solo el <code>"reggaeton"</code> y pídele a <code>describe</code> su <code>danceability</code>. ¿Cuál es su baile medio? ¿Y su máximo?</p></li>
+<li><p>★★ <strong>Reggaeton contra clásica.</strong> Con <code>isin</code>, compara la <code>danceability</code> media de un puñado (<code>reggaeton</code>, <code>pop</code>, <code>classical</code>). ¿La diferencia es tan grande como te esperabas?</p></li>
+<li><p>★★ <strong>Dos cifras por género.</strong> Repite el <code>groupby("track_genre")</code> pero con <code>agg</code> para pedir a la vez la <code>media</code> y el <code>maximo</code> de <code>danceability</code>. ¿Qué género tiene el pico más bailable?</p></li>
+<li><p>★★ <strong>Ordena la tabla entera.</strong> Ordena <code>musica</code> por <code>popularity</code> de <em>menor</em> a mayor (<code>ascending=True</code>) y mira las cinco primeras filas. ¿Qué géneros aparecen?</p></li>
+<li><p>★★★ <strong>El jefe: ranking por energía.</strong> Escribe una función parecida a <code>ranking_generos</code> pero que resuma <code>energy</code> en vez de <code>popularity</code>, y que devuelva el ranking ordenado. Compruébalo con un <code>assert</code> de que el primero es <code>"death-metal"</code>.</p></li>
+<li><p>★★★ <strong>El jefe: titular.</strong> Amplía <code>ranking_generos</code> para que, además del ranking, imprima el nombre y la cifra del ganador con una f-string bonita (<code>f"El mejor es {…} con {…:.1f}"</code>), como el titular que le darías a una revista.</p></li>
+<li><p>★★★ <strong>El jefe final en miniatura.</strong> Junta dos preguntas: ¿cuál es el género más popular <em>solo entre las explícitas</em>? Filtra <code>explicit == True</code>, pásale ese trozo a tu función <code>ranking_generos</code> y mira si el ganador cambia respecto al catálogo entero.</p></li>
+</ul>
+<p><em>¿Te has atascado?</em> En el apéndice&nbsp;C tienes, para cada reto, primero una pista y solo después la solución. Pero el pacto es este: entra ahí <em>después</em> de haberlo intentado de verdad.</p>
+</section>
+<section id="tu-caja-de-herramientas" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="tu-caja-de-herramientas">Tu caja de herramientas</h2>
+<p>Mira todo lo que sabes hacer con una tabla y hace unas páginas no sabías. Pégala en la bitácora y vuelve a ella cuando dudes.</p>
+<ul>
+<li><p><strong>Cargar y mirar:</strong> <code>pd.read_csv("f.csv")</code>, <code>musica.shape</code>, <code>musica.head(3)</code>, <code>musica.dtypes</code>, <code>musica.columns</code>.</p></li>
+<li><p><strong>Una columna (Series):</strong> <code>musica["popularity"]</code>, y su resumen <code>.describe()</code>, <code>.mean()</code>, <code>.max()</code>, <code>.median()</code>.</p></li>
+<li><p><strong>Varias columnas:</strong> <code>musica[["track_name", "popularity"]]</code> (lista de nombres entre corchetes dobles).</p></li>
+<li><p><strong>Columna nueva:</strong> <code>musica["aviso"] = musica["explicit"] .map(dic)</code>.</p></li>
+<li><p><strong>Contar valores:</strong> <code>musica["track_genre"] .value_counts()</code>, <code>.nunique()</code>.</p></li>
+<li><p><strong>Seleccionar:</strong> <code>musica.loc[fila, "columna"]</code> por etiqueta; <code>musica.iloc[0]</code> por posición.</p></li>
+<li><p><strong>Filtrar (máscara):</strong> <code>musica[musica["popularity"] &gt; 80]</code>, y dos condiciones <code>(A) &amp; (B)</code> o <code>(A) | (B)</code>.</p></li>
+<li><p><strong>Ordenar:</strong> <code>musica.sort_values("popularity", ascending=False)</code>.</p></li>
+<li><p><strong>Agrupar y resumir:</strong> <code>musica.groupby("track_genre") ["popularity"].mean()</code>; varias cifras con <code>.agg(...)</code>.</p></li>
+<li><p><strong>Quién y cuánto:</strong> <code>.idxmax()</code> / <code>.idxmin()</code> (el nombre), <code>.max()</code> / <code>.min()</code> (la cifra).</p></li>
+<li><p><strong>Comprobar:</strong> <code>assert resultado == esperado</code>.</p></li>
+</ul>
+<p>No memorices esta lista: úsala. La memoria viene sola de tanto teclear —y ya has tecleado sobre datos de verdad—.</p>
+</section>
+<section id="cuando-quieras-ir-en-serio" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="cuando-quieras-ir-en-serio">Cuando quieras ir en serio</h2>
+<p>Has hecho un análisis completo —pregunta, datos, respuesta con nombre y cifra, comprobación— en un cuaderno del navegador, sin instalar nada. Eso ya es hacer ciencia de datos. Pero, como en cada misión, hay un mundo de mayores esperando cuando quieras dar el salto.</p>
+<p>Con tablas todavía más grandes —cientos de millones de filas, que a pandas empiezan a írsele de las manos— los profesionales tiran de herramientas primas, como <strong>polars</strong> o el lenguaje <strong>SQL</strong> de las bases de datos: la misma idea de agrupar y resumir, pensada para volar con datos enormes. Y el mismo pandas tiene rincones que aquí no hemos tocado —unir muchas tablas, manejar fechas de verdad, rellenar los huecos— que irás descubriendo. No lo necesitas para lo que viene: el cuaderno te basta.</p>
+<p>Porque la próxima misión tiene truco. Hemos dado por bueno todo lo que traía la tabla —todo cuanto traía—, pero los datos de verdad vienen <strong>sucios</strong>: canciones que aparecen dos veces (¿te acuerdas de «Unholy»?), duraciones de cero segundos, tempos imposibles colados entre los buenos. Antes de fiarte de una respuesta, hay que <strong>cazar lo roto</strong>. Ese es el encargo de la Misión 4 —y con él te ganarás la insignia de <em>cazador de atípicos</em>—.</p>
+<p><strong>Misión 3 completada.</strong> Insignia <strong>domador de pandas</strong>, desbloqueada. Has interrogado el catálogo real de Spotify con pandas: cargaste una tabla de más de tres mil canciones, la filtraste, la ordenaste y la agrupaste, y le sacaste una respuesta con nombre y cifra —el pop, 91,1—, comprobada por la máquina y apuntada en tu bitácora. La tabla ya te obedece; en la Misión 4 aprenderás a no fiarte de ella hasta haberla limpiado.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./mis02.html" class="pagination-link" aria-label="Misión 2. Trae la música">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Misión 2. Trae la música</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./mis04.html" class="pagination-link" aria-label="Misión 4. Caza lo roto">
+        <span class="nav-page-text">Misión 4. Caza lo roto</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 Manuel Muñoz Plá · Edición web bajo licencia <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es">CC BY-NC-ND 4.0</a> (uso académico con atribución; sin uso comercial ni obras derivadas) · El código va aparte bajo licencia MIT</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

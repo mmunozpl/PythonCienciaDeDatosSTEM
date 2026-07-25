@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Misión 4. Caza lo roto – Ciencia de Datos para futuros científicos</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./mis05.html" rel="next">
+<link href="./mis03.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-c51ee271f6426d8ddbbd81f2fce6c0c5.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./mis04.html">Misión 4. Caza lo roto</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Ciencia de Datos para futuros científicos</a> 
+        <div class="sidebar-tools-main">
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Alternar modo lector">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Buscar"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Inicio</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mis01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Misión 1. Enciende la máquina</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mis02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Misión 2. Trae la música</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mis03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Misión 3. Interroga el catálogo</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mis04.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Misión 4. Caza lo roto</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mis05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Misión 5. Dibuja el sonido</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mis06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Misión 6. Mide sin engañarte</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mis07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Misión 7. Enseña a predecir</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mis08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Misión 8. Protege tu huella</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mis09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Misión 9. Tu propio análisis</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">En esta misión</h2>
+   
+  <ul>
+  <li><a href="#el-encargo" id="toc-el-encargo" class="nav-link active" data-scroll-target="#el-encargo">El encargo</a></li>
+  <li><a href="#la-herramienta" id="toc-la-herramienta" class="nav-link" data-scroll-target="#la-herramienta">La herramienta</a>
+  <ul class="collapse">
+  <li><a href="#recuerda-tu-herramienta-la-tabla" id="toc-recuerda-tu-herramienta-la-tabla" class="nav-link" data-scroll-target="#recuerda-tu-herramienta-la-tabla">Recuerda tu herramienta: la tabla</a></li>
+  <li><a href="#el-catálogo-y-cómo-romperlo-a-propósito" id="toc-el-catálogo-y-cómo-romperlo-a-propósito" class="nav-link" data-scroll-target="#el-catálogo-y-cómo-romperlo-a-propósito">El catálogo, y cómo romperlo a propósito</a></li>
+  <li><a href="#los-huecos-lo-que-no-está" id="toc-los-huecos-lo-que-no-está" class="nav-link" data-scroll-target="#los-huecos-lo-que-no-está">Los huecos: lo que no está</a></li>
+  <li><a href="#tapar-o-no-tapar-un-hueco" id="toc-tapar-o-no-tapar-un-hueco" class="nav-link" data-scroll-target="#tapar-o-no-tapar-un-hueco">Tapar o no tapar un hueco</a></li>
+  <li><a href="#cuando-el-número-llega-disfrazado-de-texto" id="toc-cuando-el-número-llega-disfrazado-de-texto" class="nav-link" data-scroll-target="#cuando-el-número-llega-disfrazado-de-texto">Cuando el número llega disfrazado de texto</a></li>
+  <li><a href="#etiquetas-que-no-cuadran" id="toc-etiquetas-que-no-cuadran" class="nav-link" data-scroll-target="#etiquetas-que-no-cuadran">Etiquetas que no cuadran</a></li>
+  <li><a href="#los-duplicados-lo-que-está-dos-veces" id="toc-los-duplicados-lo-que-está-dos-veces" class="nav-link" data-scroll-target="#los-duplicados-lo-que-está-dos-veces">Los duplicados: lo que está dos veces</a></li>
+  <li><a href="#los-imposibles-lo-que-no-pudo-pasar" id="toc-los-imposibles-lo-que-no-pudo-pasar" class="nav-link" data-scroll-target="#los-imposibles-lo-que-no-pudo-pasar">Los imposibles: lo que no pudo pasar</a></li>
+  <li><a href="#los-atípicos-lo-que-se-aleja-demasiado" id="toc-los-atípicos-lo-que-se-aleja-demasiado" class="nav-link" data-scroll-target="#los-atípicos-lo-que-se-aleja-demasiado">Los atípicos: lo que se aleja demasiado</a></li>
+  <li><a href="#el-orden-importa-primero-los-imposibles" id="toc-el-orden-importa-primero-los-imposibles" class="nav-link" data-scroll-target="#el-orden-importa-primero-los-imposibles">El orden importa: primero los imposibles</a></li>
+  <li><a href="#dibuja-las-vallas" id="toc-dibuja-las-vallas" class="nav-link" data-scroll-target="#dibuja-las-vallas">Dibuja las vallas</a></li>
+  <li><a href="#marcar-investigar-o-tirar" id="toc-marcar-investigar-o-tirar" class="nav-link" data-scroll-target="#marcar-investigar-o-tirar">Marcar, investigar o tirar</a></li>
+  </ul></li>
+  <li><a href="#la-victoria" id="toc-la-victoria" class="nav-link" data-scroll-target="#la-victoria">La victoria</a>
+  <ul class="collapse">
+  <li><a href="#el-parte-de-un-vistazo" id="toc-el-parte-de-un-vistazo" class="nav-link" data-scroll-target="#el-parte-de-un-vistazo">El parte, de un vistazo</a></li>
+  <li><a href="#lo-lograste" id="toc-lo-lograste" class="nav-link" data-scroll-target="#lo-lograste">¿Lo lograste?</a></li>
+  <li><a href="#la-bitácora-del-analista" id="toc-la-bitácora-del-analista" class="nav-link" data-scroll-target="#la-bitácora-del-analista">La bitácora del analista</a></li>
+  </ul></li>
+  <li><a href="#sube-de-nivel-un-parte-por-género" id="toc-sube-de-nivel-un-parte-por-género" class="nav-link" data-scroll-target="#sube-de-nivel-un-parte-por-género">Sube de nivel: un parte por género</a>
+  <ul class="collapse">
+  <li><a href="#lo-que-se-juega-en-una-cifra" id="toc-lo-que-se-juega-en-una-cifra" class="nav-link" data-scroll-target="#lo-que-se-juega-en-una-cifra">Lo que se juega en una cifra</a></li>
+  <li><a href="#el-catálogo-ya-limpio-habla" id="toc-el-catálogo-ya-limpio-habla" class="nav-link" data-scroll-target="#el-catálogo-ya-limpio-habla">El catálogo ya limpio habla</a></li>
+  <li><a href="#el-género-más-rápido" id="toc-el-género-más-rápido" class="nav-link" data-scroll-target="#el-género-más-rápido">El género más rápido</a></li>
+  <li><a href="#y-si-fueran-dos-géneros" id="toc-y-si-fueran-dos-géneros" class="nav-link" data-scroll-target="#y-si-fueran-dos-géneros">¿Y si fueran dos géneros?</a></li>
+  <li><a href="#recortar-las-rápidas-con-cuidado" id="toc-recortar-las-rápidas-con-cuidado" class="nav-link" data-scroll-target="#recortar-las-rápidas-con-cuidado">Recortar las rápidas, con cuidado</a></li>
+  </ul></li>
+  <li><a href="#el-jefe-de-parte-el-cazador-universal" id="toc-el-jefe-de-parte-el-cazador-universal" class="nav-link" data-scroll-target="#el-jefe-de-parte-el-cazador-universal">El jefe de parte: el cazador universal</a>
+  <ul class="collapse">
+  <li><a href="#lo-lograste-nivel-jefe" id="toc-lo-lograste-nivel-jefe" class="nav-link" data-scroll-target="#lo-lograste-nivel-jefe">¿Lo lograste? (nivel jefe)</a></li>
+  </ul></li>
+  <li><a href="#retos-elige-tu-nivel" id="toc-retos-elige-tu-nivel" class="nav-link" data-scroll-target="#retos-elige-tu-nivel">Retos: elige tu nivel</a></li>
+  <li><a href="#tu-caja-de-herramientas" id="toc-tu-caja-de-herramientas" class="nav-link" data-scroll-target="#tu-caja-de-herramientas">Tu caja de herramientas</a></li>
+  <li><a href="#cuando-quieras-ir-en-serio" id="toc-cuando-quieras-ir-en-serio" class="nav-link" data-scroll-target="#cuando-quieras-ir-en-serio">Cuando quieras ir en serio</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Misión 4. Caza lo roto</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><a href="https://colab.research.google.com/github/mmunozpl/PythonCienciaDeDatosSTEM/blob/main/cuadernos/mision04.ipynb" class="btn btn-primary btn-sm" role="button">▶ Abrir en Colab</a> <a href="https://mybinder.org/v2/gh/mmunozpl/PythonCienciaDeDatosSTEM/main?labpath=cuadernos%2Fmision04.ipynb" class="btn btn-secondary btn-sm" role="button">▶ Ejecutar en Binder</a></p>
+<div class="callout callout-style-default callout-note callout-titled" title="El primer arranque de Binder tarda unos minutos">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>El primer arranque de Binder tarda unos minutos
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Colab abre en segundos. Binder, la primera vez, construye el entorno en la nube (10-20 min) y luego queda en caché.</p>
+</div>
+</div>
+</div>
+<blockquote class="blockquote">
+<p><em>Misión 4. Encargo: «encuentra las canciones rotas».<br>
+Victoria: el catálogo limpio, y las canciones rotas a la vista.<br>
+Insignia en juego: <strong>cazador de atípicos</strong>.</em></p>
+</blockquote>
+<section id="el-encargo" class="level2">
+<h2 class="anchored" data-anchor-id="el-encargo">El encargo</h2>
+<p>En la Misión 3 le hiciste al catálogo de música una pregunta y te contestó con nombre y cifra. Fue una gran victoria…&nbsp;pero te callé un detalle incómodo: te fiaste de que los números eran buenos. Y casi nunca lo son. Los datos del mundo real llegan <strong>sucios</strong>: con huecos donde un rasgo no se pudo medir, con la misma canción repetida dos veces porque un fichero se cargó dos veces, con un valor imposible que ninguna música pudo producir —un <em>tempo de cero</em>, como si una canción no tuviera ritmo alguno—, y con valores tan extremos que no sabes si son una pista rarísima de verdad o un fallo del análisis. Si calculas la media de un género sin mirar todo eso, tu respuesta será falsa aunque el código sea perfecto. Un programa impecable sobre datos rotos es una trampa con cara de rigor.</p>
+<p>Por eso hay una frase que se repite en el oficio: preparar los datos se lleva la mayor parte del tiempo de un analista —hay quien dice que el 80 %—. La cifra exacta da igual; su valor está en la idea que hay detrás, y la dejó escrita <span class="citation" data-cites="dasu2003exploratory">@dasu2003exploratory</span>: limpiar no es el trámite aburrido <em>antes</em> del análisis; limpiar <strong>es</strong> análisis. Cada decisión que tomas aquí —qué es un duplicado, si un hueco se rellena o se respeta, qué valor es físicamente imposible— cambia el resultado tanto como el modelo más sofisticado que le pongas después.</p>
+<p>Para que veas que no exagero, imagina que un análisis averiado escribe un 9999 en el tempo de una pista —su manera de decir «no encuentro el ritmo»— y tú no lo cazas. Calculas el tempo medio del reggaeton y te sale altísimo; publicas «¡el reggaeton es rapidísimo!»; el periódico del instituto lo recoge; y todo era <em>un</em> número inventado por una máquina con hipo. No fallaste al programar la media —la media estaba perfecta—: fallaste al no mirar los datos antes. Ese es el peligro de los datos sucios: no te dan un error rojo que te avise, te dan una respuesta <em>tranquila y falsa</em>. Y la única defensa es cazarlos tú primero.</p>
+<p>Aquí está tu encargo, y es de detective: <strong>encuentra las canciones rotas</strong>. No a ojo —son miles de pistas—, sino con la máquina, cazándolas por tipo y dejando un parte de cada una: duración cero, tempo imposible, popularity o rasgos fuera de rango. Cuando termines tendrás dos cosas: el catálogo <strong>limpio</strong>, listo para analizar sin mentiras, y un <strong>parte de averías</strong> que dice cuántos fallos había y de qué clase. Con eso te ganarás la insignia <strong>cazador de atípicos</strong> —la cuarta de la campaña—.</p>
+<section id="el-mapa-de-la-misión." class="level5">
+<h5 class="anchored" data-anchor-id="el-mapa-de-la-misión.">El mapa de la misión.</h5>
+<p>No vamos a lanzar una orden mágica que «lo limpie todo»: esa orden no existe, y quien te la venda te está engañando. Vamos a cazar los fallos <em>de uno en uno</em>, entendiendo cada uno antes de tocarlo. Este es el recorrido:</p>
+<ol type="1">
+<li><p>Cargar el <strong>catálogo real</strong> y romperlo un poco <strong>a propósito</strong>, para saber exactamente qué cazamos (como un campo de tiro con dianas contadas).</p></li>
+<li><p>Los <strong>huecos</strong>: lo que no está. Encontrarlos, contarlos y decidir si se tapan.</p></li>
+<li><p>Los <strong>duplicados</strong>: lo que está dos veces. La clave que define «la misma pista».</p></li>
+<li><p>Los <strong>imposibles</strong>: lo que no pudo pasar. El rango físico y el tempo cero.</p></li>
+<li><p>Los <strong>atípicos</strong>: lo que se aleja demasiado. Las <em>vallas de Tukey</em>, explicadas sin álgebra.</p></li>
+<li><p><strong>Decidir</strong>: marcar, investigar o tirar. El criterio propone; el dominio dispone.</p></li>
+<li><p>Juntarlo todo en una <strong>cadena de limpieza</strong> y un <strong>parte de averías</strong>, y superar al jefe de parte.</p></li>
+</ol>
+<p>Una regla de oro nueva para esta misión, hermana del «predice antes de ejecutar» de la Misión 1: <strong>cuenta antes y después</strong>. Cada vez que limpies algo, mira cuántas filas entraban y cuántas salen. Un limpiador que no sabe cuánto tiró no está limpiando: está borrando a ciegas. Vamos allá.</p>
+</section>
+</section>
+<section id="la-herramienta" class="level2">
+<h2 class="anchored" data-anchor-id="la-herramienta">La herramienta</h2>
+<section id="recuerda-tu-herramienta-la-tabla" class="level3">
+<h3 class="anchored" data-anchor-id="recuerda-tu-herramienta-la-tabla">Recuerda tu herramienta: la tabla</h3>
+<p>Antes de cazar, un repaso relámpago de la herramienta que dominaste en la Misión 3: la <strong>tabla</strong>, el <code>DataFrame</code> de pandas. Es una hoja de cálculo viva, con <strong>filas</strong> (cada pista) y <strong>columnas</strong> con nombre. De todo lo que aprendiste, hoy te apoyas en cuatro gestos —tenlos a mano—:</p>
+<ul>
+<li><p><strong>Elegir una columna:</strong> <code>df["tempo"]</code> te da esa columna entera.</p></li>
+<li><p><strong>Filtrar con una máscara:</strong> una condición como <code>df["tempo"] &gt; 180</code> produce una columna de <code>True</code>/<code>False</code>, y <code>df[df["tempo"] &gt; 180]</code> se queda solo con las filas donde es <code>True</code>. Este es <em>el</em> gesto del cazador: una condición que señala lo que buscas.</p></li>
+<li><p><strong>Contar:</strong> <code>.sum()</code> sobre una columna de verdaderos los cuenta (cada <code>True</code> vale 1); <code>len(df)</code> cuenta filas y <code>df.shape</code> da (filas, columnas).</p></li>
+<li><p><strong>Agrupar:</strong> <code>df.groupby("track_genre")</code> parte la tabla por género para resumir cada uno por separado, y <code>value_counts()</code> cuenta cuántas veces sale cada valor.</p></li>
+</ul>
+<p>Con esos cuatro —elegir, filtrar, contar, agrupar— se caza cualquier avería. Toda la misión es, en el fondo, inventar la <em>condición</em> que delata cada tipo de fallo y luego contar y enseñar lo que atrapa. Empecemos por traer la presa.</p>
+</section>
+<section id="el-catálogo-y-cómo-romperlo-a-propósito" class="level3">
+<h3 class="anchored" data-anchor-id="el-catálogo-y-cómo-romperlo-a-propósito">El catálogo, y cómo romperlo a propósito</h3>
+<p>En la Misión 2 descargaste el catálogo de música y en la Misión 3 lo interrogaste. Es un fichero real —<code>musica.csv</code>—, con las canciones más populares de cada género y sus rasgos de audio. Lo cargamos:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>cat <span class="op">=</span> pd.read_csv(<span class="st">"musica.csv"</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cat.shape)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cat[[<span class="st">"track_name"</span>, <span class="st">"track_genre"</span>, <span class="st">"popularity"</span>, <span class="st">"tempo"</span>]].head())</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>(3351, 10)
+             track_name track_genre  popularity    tempo
+0               Hold On    acoustic          82  119.949
+1             I'm Yours    acoustic          80  150.960
+2                  Pano    acoustic          75  174.839
+3  Give Me Your Forever    acoustic          74   99.905
+4                 Lucky    acoustic          74  130.088</code></pre>
+<p>Una <strong>tabla</strong> —un <code>DataFrame</code> de pandas, tu herramienta de la Misión 3— con 3351 filas (una por pista) y diez columnas: el nombre, los artistas, el género (hay 114), la <code>popularity</code> de 0 a 100, y rasgos de audio como <code>danceability</code>, <code>energy</code>, <code>valence</code>, <code>tempo</code> (las pulsaciones por minuto) y <code>duration_ms</code>. Este catálogo real es bastante aseado: no le falta ninguna casilla. Pero esconde alguna canción rota de verdad —ya la cazaremos—. Y como para <em>aprender</em> a cazar conviene saber cuántas presas hay, vamos a hacer lo mismo que un artificiero que entrena con bombas de mentira contadas: meterle al catálogo unos cuantos fallos <strong>a propósito</strong>, con la máquina, para poder comprobar al final si los cazamos todos.</p>
+<p>Todo arranca con una semilla. Ya la usaste: <code>numpy</code> sabe elegir filas al azar pero siempre las mismas si le das la misma semilla. La semilla 42 hará que tu catálogo saboteado salga idéntico al mío —esa es la reproducibilidad de la Misión 1, ahora al servicio de romper datos a mano—:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">42</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>sucio <span class="op">=</span> cat.copy()</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>validos <span class="op">=</span> cat.index[cat[<span class="st">"tempo"</span>] <span class="op">&gt;</span> <span class="dv">0</span>].to_numpy()</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>huecos <span class="op">=</span> rng.choice(validos, size<span class="op">=</span><span class="dv">8</span>, replace<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>sucio.loc[huecos, <span class="st">"tempo"</span>] <span class="op">=</span> np.nan            <span class="co"># 8 huecos en el tempo</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>copias <span class="op">=</span> sucio.iloc[[<span class="dv">1</span>, <span class="dv">4</span>]]                     <span class="co"># 2 copias exactas</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>conflicto <span class="op">=</span> sucio.iloc[[<span class="dv">0</span>]].assign(tempo<span class="op">=</span><span class="fl">95.0</span>)  <span class="co"># misma clave, otro tempo</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>sucio <span class="op">=</span> pd.concat([sucio, copias, conflicto], ignore_index<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sucio.shape)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>(3354, 10)</code></pre>
+<p>Acabamos de sabotear el catálogo. Fíjate en el reparto de averías, porque no todas las ponemos nosotros:</p>
+<ul>
+<li><p><strong>8 huecos:</strong> en ocho pistas ponemos <code>np.nan</code> (<em>Not a Number</em>, «no es un número»), la marca de pandas para «aquí no hay dato». Es un tempo que no se pudo medir. <em>Los ponemos nosotros</em>, así que sabemos que hay 8.</p></li>
+<li><p><strong>2 copias + 1 conflicto:</strong> repetimos dos pistas tal cual y añadimos una tercera con la <em>misma</em> canción, artista y género pero <em>otro</em> tempo. Por eso la tabla pasa de 3351 a 3354 filas. <em>También los ponemos nosotros</em>: 3 filas de más.</p></li>
+<li><p><strong>Lo que ya estaba:</strong> el catálogo real trae, de fábrica, unas pocas <strong>canciones rotas</strong> (tempo cero) y unas cuantas <strong>rapidísimas</strong>. Esas no las inventamos: las cazaremos y las contaremos.</p></li>
+</ul>
+<p>Es una mezcla bonita: de los números finales, unos los pusimos a mano (y sabemos cuántos) y otros los sacaremos del catálogo de verdad. El resto de la misión consiste en <em>redescubrirlos</em> todos con la máquina y comprobar al final que las cuentas cuadran. Si tu cazador encuentra 8 huecos, funciona.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Para saber más: por qué los datos vienen sucios">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Para saber más: por qué los datos vienen sucios
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>No es mala suerte ni descuido: es la naturaleza del dato. El sonido de una canción se analiza con un programa que a veces se equivoca o no encuentra el ritmo. El fichero se exporta con la coma decimal de un país y se lee con el punto de otro. Alguien concatena dos descargas que se solapan. Un mismo tema se cataloga en varios géneros. Y el nombre de un género se teclea hoy con mayúscula y mañana con tilde. Cada eslabón entre «la música real» y «tu tabla» puede introducir un fallo. Por eso limpiar no es castigo por hacer las cosas mal: es el peaje normal de trabajar con el mundo, que es tozudo y no cabe entero en una casilla.</p>
+</div>
+</div>
+</section>
+<section id="los-huecos-lo-que-no-está" class="level3">
+<h3 class="anchored" data-anchor-id="los-huecos-lo-que-no-está">Los huecos: lo que no está</h3>
+<p>El primer fallo, y el más estudiado, es la <strong>ausencia</strong>: la casilla vacía. En pandas se llama <code>NaN</code>, y tiene una virtud enorme —es honesto—: en lugar de inventarse un cero o un número cualquiera, la máquina dice «aquí no sé». Cazarlos es fácil, porque pandas tiene una orden que pregunta casilla por casilla «¿estás vacía?»: <code>isna</code> (de <em>is NA</em>, «es ausente»).</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Huecos:"</span>, sucio[<span class="st">"tempo"</span>].isna().<span class="bu">sum</span>())</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sucio[sucio[<span class="st">"tempo"</span>].isna()][[<span class="st">"track_genre"</span>, <span class="st">"tempo"</span>]])</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>Huecos: 8
+     track_genre  tempo
+287       brazil    NaN
+298    breakbeat    NaN
+1448   hardstyle    NaN
+1467   hardstyle    NaN
+2188         mpb    NaN
+2334       piano    NaN
+2586      reggae    NaN
+2873   sertanejo    NaN</code></pre>
+<p>Ocho, los ocho que pusimos. Dos órdenes y ya los tienes localizados con su género —una es <code>Your Song</code> de Elton John (piano), otra <code>La Bachata</code> de Manuel Turizo (reggae)—. La primera línea, <code>sucio["tempo"].isna().sum()</code>, es un truco que usarás mil veces: <code>isna()</code> da una columna de verdaderos y falsos (<code>True</code> donde hay hueco), y sumar <code>True</code> como si fuera 1 <strong>cuenta</strong> los huecos. La segunda usa esa misma columna de verdaderos como <em>filtro</em> —lo aprendiste en la Misión 3— para enseñar solo las filas rotas. Contar y enseñar: los dos gestos del cazador.</p>
+<p>Pero encontrar los huecos es media caza. La otra media es preguntarse <strong>dónde caen</strong>, porque eso te dice si son inocentes o traicioneros. Si se reparten por muchos géneros al azar, huelen a fallo tonto de exportación; si se apilan todos en el mismo género, huelen a algo peor —todo un estilo que no se llegó a analizar—. Vamos a mirarlo agrupando por género, con el <code>value_counts</code> de la Misión 3:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>faltan <span class="op">=</span> sucio[sucio[<span class="st">"tempo"</span>].isna()]</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(faltan[<span class="st">"track_genre"</span>].value_counts())</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>track_genre
+hardstyle    2
+brazil       1
+breakbeat    1
+mpb          1
+piano        1
+reggae       1
+sertanejo    1
+Name: count, dtype: int64</code></pre>
+<p>Repartidos: caen en siete géneros distintos, ninguno acaparador. Un reparto así es <em>compatible</em> con la explicación más inocente —fallos sueltos de exportación—, y con datos así de dispersos taparlos es defendible. Cuidado: la tabla sola no lo <em>demuestra</em>; solo lo sugiere. El porqué de verdad de un hueco no está en los datos, está en conocer cómo se hizo el catálogo. Pero ya tienes una pista, y las pistas se anotan.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Para saber más: la familia de los huecos">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Para saber más: la familia de los huecos
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Cuatro órdenes de pandas giran alrededor de los ausentes, y conviene no confundirlas. <code>isna()</code> pregunta «¿está vacía?» y devuelve <code>True</code> en los huecos; <code>notna()</code> es su contraria, <code>True</code> donde <em>sí</em> hay dato. <code>dropna()</code> tira las filas con huecos, y <code>fillna(x)</code> los rellena con <code>x</code>. Con estas cuatro se hace casi todo: contar huecos (<code>isna().sum()</code>), quedarte con lo lleno (<code>df[df["tempo"].notna()]</code>), tirarlos (<code>dropna</code>) o taparlos (<code>fillna</code>). Y un detalle que sorprende: un hueco ni siquiera es igual a sí mismo —<code>np.nan == np.nan</code> da <code>False</code>—, y por eso hay que preguntar con <code>isna</code> y no con <code>== np.nan</code>, que nunca acierta.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Para saber más: las tres clases de hueco (MCAR, MAR, MNAR)">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Para saber más: las tres clases de hueco (MCAR, MAR, MNAR)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Los estadísticos distinguen tres motivos por los que falta un dato, y el motivo decide qué puedes hacer con él <span class="citation" data-cites="littlerubin2019missing">[@littlerubin2019missing]</span>. <strong>MCAR</strong> (<em>completamente al azar</em>): el hueco no depende de nada, como un fallo de exportación que borra un tempo cualquiera; golpea cualquier género por igual. Es el caso amable —taparlo no engaña—. <strong>MAR</strong> (<em>al azar, condicionado</em>): el hueco depende de algo que <em>sí</em> ves, como un género que no llegó a analizarse; sus huecos se apilan en ese género. <strong>MNAR</strong> (<em>no al azar</em>): el hueco depende del propio valor que no ves —una pista sin ritmo, como el ruido blanco, a la que el análisis no le encuentra tempo—, y entonces el hueco aparece justo en las canciones cuyo tempo no existe. La trampa: los tres se ven igual en la tabla; distinguirlos es una hipótesis sobre el mundo, no un cálculo. La idea la fundó <span class="citation" data-cites="rubin1976inference">@rubin1976inference</span> y tú, por ahora, solo necesitas quedarte con la moraleja: antes de tapar un hueco, pregúntate por qué falta.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Para saber más: un hueco se contagia">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Para saber más: un hueco se contagia
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>¿Por qué molesta tanto un hueco? Porque <code>NaN</code> es pegajoso: en cuanto entra en una cuenta a pelo, la contamina.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> pd.Series([<span class="fl">120.0</span>, np.nan, <span class="fl">140.0</span>])</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Suma:"</span>, a.<span class="bu">sum</span>())</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Media:"</span>, a.mean())</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"120 + NaN ="</span>, <span class="dv">120</span> <span class="op">+</span> np.nan)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>Suma: 260.0
+Media: 130.0
+120 + NaN = nan</code></pre>
+<p>Fíjate en el matiz salvador: pandas es listo, y sus resúmenes (<code>sum</code>, <code>mean</code>) se <em>saltan</em> los huecos por su cuenta —la suma da 260 y la media 130, como si el hueco no estuviera—. Pero la aritmética cruda no perdona: <code>120 + np.nan</code> es <code>nan</code>, y un solo <code>nan</code> basta para envenenar toda una columna de cálculos. Por eso conviene decidir qué hacer con los huecos <em>antes</em> de operar, y no confiar en que siempre se esfumen solos.</p>
+</div>
+</div>
+</section>
+<section id="tapar-o-no-tapar-un-hueco" class="level3">
+<h3 class="anchored" data-anchor-id="tapar-o-no-tapar-un-hueco">Tapar o no tapar un hueco</h3>
+<p>Tienes tres caminos con un hueco, y ninguno es «el bueno» siempre: depende. El primero es <strong>tirar la fila</strong> —si son pocos y repartidos, no pierdes casi nada—. El segundo es <strong>taparlo</strong> (los mayores dicen <em>imputar</em>). El más fácil de tapar es con un número que represente a la pista normal: la <strong>mediana</strong>, ese valor del medio que ya viste en la Misión 3 y que, a diferencia de la media, no se deja arrastrar por los extremos.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>mediana <span class="op">=</span> sucio[<span class="st">"tempo"</span>].median()</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Mediana global:"</span>, <span class="bu">round</span>(mediana, <span class="dv">1</span>))</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>tapado <span class="op">=</span> sucio[<span class="st">"tempo"</span>].fillna(mediana)</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Huecos tras tapar:"</span>, tapado.isna().<span class="bu">sum</span>())</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>Mediana global: 121.1
+Huecos tras tapar: 0</code></pre>
+<p><code>fillna</code> («rellena los NA») cambia cada hueco por el valor que le pases —aquí, 121,1 BPM— y los ocho huecos desaparecen. Rápido y honrado…&nbsp;pero un poco tonto: pone 121,1 tanto en un hueco de un tema de <code>hardstyle</code> (que ronda los 150 BPM) como en uno de balada (mucho más lento). Aplasta la identidad de cada género.</p>
+<p>Hay una manera más lista: usar la mediana <strong>del propio género</strong>. Como la música no tiene un orden en el tiempo —no hay «la pista anterior» ni «la siguiente»—, el mejor vecino de una canción es su género. Un tema de <code>hardstyle</code> se parece más a otros de <code>hardstyle</code> que al catálogo entero:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>med_gen <span class="op">=</span> sucio.groupby(<span class="st">"track_genre"</span>)[<span class="st">"tempo"</span>].median()</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"global:"</span>, <span class="bu">round</span>(mediana, <span class="dv">1</span>),</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>      <span class="st">"hardstyle:"</span>, <span class="bu">round</span>(med_gen[<span class="st">"hardstyle"</span>], <span class="dv">1</span>))</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>por_gen <span class="op">=</span> sucio.groupby(<span class="st">"track_genre"</span>)[<span class="st">"tempo"</span>].transform(</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">lambda</span> s: s.fillna(s.median()))</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Huecos tras tapar por genero:"</span>, por_gen.isna().<span class="bu">sum</span>())</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>global: 121.1 hardstyle: 150.0
+Huecos tras tapar por genero: 0</code></pre>
+<p>La mediana global (121,1) es lenta para el <code>hardstyle</code>, que va a 150. Taparlo con la global mentiría; taparlo con la mediana <em>de su género</em> (150,0) se parece mucho más a la verdad. El <code>groupby(...) .transform(...)</code> hace justo eso, género a género, de una pasada. Para un rasgo que depende tanto del estilo, es el relleno más honrado que tienes sin ir a buscar la canción real.</p>
+<p>Y aquí llega el tercer camino, el más importante y el menos obvio: <strong>no taparlo</strong>. A veces el hueco no es un accidente, sino la señal de que ese valor no existe. Un ruido blanco para dormir no tiene ritmo; el análisis no le puede poner tempo, y decir «no sé» es lo correcto. Rellenar ese hueco con 121,1 sería inventar un pulso que la pista no tiene. Por eso la regla es: <em>primero el motivo, después el método</em>. Si el hueco es un fallo tonto y repartido, tápalo o tíralo sin drama; si señala que el rasgo no aplica a esa pista, respétalo. En esta misión, como verás, elegimos <em>tirar</em> los huecos, porque son pocos y lo que queremos es un tempo medio limpio; pero otro análisis podría exigir conservarlos. La técnica es la misma; la decisión, tuya.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Para saber más: ¿por qué la mediana y no la media?">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Para saber más: ¿por qué la mediana y no la media?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Para tapar un hueco solemos preferir la <strong>mediana</strong> —el valor que queda justo en el medio al ordenar— antes que la <strong>media</strong>. El motivo es el mismo que hace robustas a las vallas de Tukey: la media se deja arrastrar por los extremos y la mediana no. Si en un género hay unas pistas rapidísimas y un valor roto que se te escapó, la media sube y taparías los huecos con un número inflado; la mediana, que solo mira quién está en el centro, ni se entera. Un buen relleno debe parecerse a una pista <em>normal</em>, y «normal» lo describe mejor la del medio que el promedio de todas. Regla práctica: para tapar, mediana; y mejor aún la mediana de un grupo parecido (aquí, el género).</p>
+</div>
+</div>
+</section>
+<section id="cuando-el-número-llega-disfrazado-de-texto" class="level3">
+<h3 class="anchored" data-anchor-id="cuando-el-número-llega-disfrazado-de-texto">Cuando el número llega disfrazado de texto</h3>
+<p>Hay un fallo silencioso, y de los peores, que no se ve mirando los valores sino su <strong>tipo</strong>. En el catálogo, pandas supo que <code>tempo</code> era un número; pero si lo hubieras <em>leído</em> de otra fuente, una sola casilla rara puede hacer que toda la columna aterrice como <strong>texto</strong>, y sobre texto no hay media que valga ni rango físico que comprobar —como texto, hasta el orden miente: <code>"9"</code> es «mayor» que <code>"10"</code>—. Recuerda cómo se le pregunta a pandas el tipo de cada columna:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cat.dtypes)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>track_name       object
+artists          object
+track_genre      object
+popularity        int64
+danceability    float64
+energy          float64
+valence         float64
+tempo           float64
+duration_ms       int64
+explicit           bool
+dtype: object</code></pre>
+<p><code>float64</code> es «número con decimales» (perfecto para el <code>tempo</code>), <code>int64</code> es «entero», <code>bool</code> es verdadero/falso (la columna <code>explicit</code>) y <code>object</code> suele significar «texto». Si <code>tempo</code> apareciera como <code>object</code>, tendrías un problema. Imagina esta columna recién leída, con una coma decimal a la europea y un «no disponible» de un análisis despistado:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>crudo <span class="op">=</span> pd.Series([<span class="st">"119.9"</span>, <span class="st">"120,5"</span>, <span class="st">"n/d"</span>, <span class="st">"98.0"</span>])</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>num <span class="op">=</span> pd.to_numeric(crudo, errors<span class="op">=</span><span class="st">"coerce"</span>)</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(num.tolist())</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>sospechosos <span class="op">=</span> num.isna() <span class="op">&amp;</span> crudo.notna()</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"No convertibles:"</span>, crudo[sospechosos].tolist())</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>[119.9, nan, nan, 98.0]
+No convertibles: ['120,5', 'n/d']</code></pre>
+<p><code>pd.to_numeric</code> con <code>errors="coerce"</code> («fuerza») convierte a número lo que puede y, lo que no, lo vuelve <code>NaN</code> en vez de estallar. Cómodo…&nbsp;pero tramposo si no miras qué convirtió mal: aquí ha tirado dos valores, y solo uno lo merecía. El <code>"120,5"</code> no es basura, es un <strong>buen tempo con coma decimal</strong>, y se <em>repara</em>, no se tira; el <code>"n/d"</code> sí es un ausente de verdad. Repararlo es cambiar la coma por punto <em>antes</em> de convertir:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>reparado <span class="op">=</span> crudo.<span class="bu">str</span>.replace(<span class="st">","</span>, <span class="st">"."</span>, regex<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>num <span class="op">=</span> pd.to_numeric(reparado, errors<span class="op">=</span><span class="st">"coerce"</span>)</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(num.tolist())</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Ausentes de verdad:"</span>, <span class="bu">int</span>(num.isna().<span class="bu">sum</span>()))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>[119.9, 120.5, nan, 98.0]
+Ausentes de verdad: 1</code></pre>
+<p>Ahora el 120,5 se salva y solo queda un ausente, el «n/d», honradamente marcado como <code>NaN</code>. Coaccionar sin mirar habría tirado un dato legítimo; la regla es <em>repara lo reparable y solo entonces convierte</em>. Con la duración la trampa es aún peor, porque la conversión equivocada no da <code>NaN</code> sino un número <em>plausible</em> y falso: si una pista viene como <code>"3:45"</code> (minutos y segundos) y la lees como número, no vale 3,45 ni salta ningún error; hay que pasar los minutos y segundos a milisegundos a mano. Por eso, con duraciones y fechas, se dice siempre el formato.</p>
+</section>
+<section id="etiquetas-que-no-cuadran" class="level3">
+<h3 class="anchored" data-anchor-id="etiquetas-que-no-cuadran">Etiquetas que no cuadran</h3>
+<p>El mismo fallo, en las columnas de texto: una <strong>errata en una etiqueta</strong> crea un grupo fantasma. Mira qué pasa si en la columna del género alguien escribe el mismo estilo de tres maneras —con mayúscula, con tilde, sin nada—:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>gen <span class="op">=</span> pd.Series([<span class="st">"reggaeton"</span>, <span class="st">"Reggaeton"</span>, <span class="st">"reggaeton"</span>,</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"reggaeton"</span>, <span class="st">"pop"</span>])</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(gen.value_counts())</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>reggaeton    3
+Reggaeton    1
+pop          1
+Name: count, dtype: int64</code></pre>
+<p>A ojo, «reggaeton» y «Reggaeton» son lo mismo; para la máquina son dos etiquetas distintas, y ese <code>"Reggaeton"</code> formaría su propio grupito de uno en cualquier recuento, falseando los totales por género. En el catálogo real, por suerte, los 114 géneros vienen todos en minúscula y sin sorpresas; pero en cuanto mezcles fuentes aparecen estas variantes (y con tildes es peor todavía). Se caza contando las etiquetas —un valor que aparece una sola vez y se parece sospechosamente a otro es un candidato— y se repara unificándolas (pasar todo a minúscula, quitar tildes). La moraleja se repite: los errores que la máquina <em>no</em> ve, porque para ella son datos válidos, son los más peligrosos.</p>
+</section>
+<section id="los-duplicados-lo-que-está-dos-veces" class="level3">
+<h3 class="anchored" data-anchor-id="los-duplicados-lo-que-está-dos-veces">Los duplicados: lo que está dos veces</h3>
+<p>Segundo fallo. Los duplicados nacen de la fontanería: un fichero cargado dos veces, dos descargas que se solapan, una tabla pegada consigo misma. Antes de buscarlos hay que responder una pregunta que parece de listillo y es la clave de todo: <strong>¿duplicado de qué?</strong> Dos filas son «la misma pista» si coinciden en lo que la identifica de verdad: la canción, el artista y el género. A esa combinación se le llama <strong>clave natural</strong> —la huella dactilar de cada pista—. Dos filas con la misma huella son la misma pista, tengan el mismo tempo o no.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>CLAVE <span class="op">=</span> [<span class="st">"track_name"</span>, <span class="st">"artists"</span>, <span class="st">"track_genre"</span>]</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Filas identicas:"</span>, sucio.duplicated().<span class="bu">sum</span>())</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Misma clave:"</span>, sucio.duplicated(subset<span class="op">=</span>CLAVE).<span class="bu">sum</span>())</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>Filas identicas: 2
+Misma clave: 3</code></pre>
+<p><code>duplicated()</code> a secas marca las filas <em>idénticas de punta a punta</em>, y ve dos: las dos copias exactas. Pero con <code>subset=CLAVE</code> compara solo la huella, y encuentra <strong>tres</strong>. ¿De dónde sale la tercera? De la fila conflictiva: misma canción, artista y género que otra, pero distinto tempo. Es el duplicado peligroso, el que no se ve si solo buscas filas calcadas. Mirémoslos todos con <code>keep=False</code>, que marca <em>todas</em> las apariciones, no solo las repetidas:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sucio[sucio.duplicated(subset<span class="op">=</span>CLAVE, keep<span class="op">=</span><span class="va">False</span>)]</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>      [[<span class="st">"track_name"</span>, <span class="st">"track_genre"</span>, <span class="st">"tempo"</span>]])</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>     track_name track_genre    tempo
+0       Hold On    acoustic  119.949
+1     I'm Yours    acoustic  150.960
+4         Lucky    acoustic  130.088
+3351  I'm Yours    acoustic  150.960
+3352      Lucky    acoustic  130.088
+3353    Hold On    acoustic   95.000</code></pre>
+<p>Léelo por parejas de misma huella. Las filas 1 y 3351 son gemelas (<code>I’m Yours</code>, 150,96 las dos): borrar una es limpieza sin riesgo. Las 4 y 3352, igual (<code>Lucky</code>). Pero las filas 0 y 3353 (<code>Hold On</code>) <strong>discrepan</strong>: para la misma canción dicen 119,9 y 95,0 de tempo. Una pista no tiene dos tempos, así que una sobra —y <em>cuál</em> sobra no lo decide pandas, lo decides tú con un criterio—. Para quitarlos está <code>drop_duplicates</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>sin_dup <span class="op">=</span> sucio.drop_duplicates(subset<span class="op">=</span>CLAVE)</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sucio.shape, <span class="st">"-&gt;"</span>, sin_dup.shape)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>(3354, 10) -&gt; (3351, 10)</code></pre>
+<p>De 3354 a 3351: cayeron las tres de más. Por defecto, <code>drop_dup­licates</code> se queda con la <strong>primera</strong> aparición de cada huella —por eso conserva el 119,9 (la original) y tira el 95,0 (el conflicto que añadimos después)—. Quedarse con la primera o con la última es razonable solo si el orden significa algo; si no sabes cuál de las dos es la buena, lo honrado es documentar el conflicto, no elegir a cara o cruz y disimular. Tienes tres formas de decidir, y conviene ver cuánto quita cada una:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"first:"</span>, <span class="bu">len</span>(sucio.drop_duplicates(subset<span class="op">=</span>CLAVE)))</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"last :"</span>, <span class="bu">len</span>(sucio.drop_duplicates(subset<span class="op">=</span>CLAVE, keep<span class="op">=</span><span class="st">"last"</span>)))</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"False:"</span>, <span class="bu">len</span>(sucio.drop_duplicates(subset<span class="op">=</span>CLAVE, keep<span class="op">=</span><span class="va">False</span>)))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>first: 3351
+last : 3351
+False: 3348</code></pre>
+<p><code>keep="first"</code> y <code>keep="last"</code> dejan una de cada pareja (3351 filas): la diferencia es cuál del conflicto sobrevive, el 119,9 o el 95,0. Pero <code>keep=False</code> es el más severo: <strong>tira todas</strong> las filas que tengan alguna copia —las seis—, y por eso quedan 3348. ¿Cuándo se usa el severo? Cuando un conflicto te da tan mala espina que prefieres quedarte sin <em>ninguna</em> de las dos versiones antes que arriesgarte con la equivocada. Descartar las dos y dejar constancia es, muchas veces, más honesto que elegir a ciegas.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Para saber más: una clave mal elegida miente">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Para saber más: una clave mal elegida miente
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La clave la dicta el problema, no pandas, y equivocarse cuesta caro. Si la haces <em>demasiado corta</em> —por ejemplo, solo <code>["track_name", "artists"]</code>, olvidando el género— pandas creería que muchas pistas son duplicados y borraría canciones <em>buenas</em>. Míralo en el catálogo real:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>corta <span class="op">=</span> cat.duplicated(subset<span class="op">=</span>[<span class="st">"track_name"</span>, <span class="st">"artists"</span>]).<span class="bu">sum</span>()</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Falsos duplicados con clave corta:"</span>, corta)</span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cat[cat[<span class="st">"track_name"</span>] <span class="op">==</span> <span class="st">"You're Gonna Go Far, Kid"</span>]</span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>      [[<span class="st">"artists"</span>, <span class="st">"track_genre"</span>]].to_string(index<span class="op">=</span><span class="va">False</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>Falsos duplicados con clave corta: 626
+      artists track_genre
+The Offspring    alt-rock
+The Offspring alternative
+The Offspring       metal
+The Offspring        punk
+The Offspring   punk-rock
+The Offspring         ska</code></pre>
+<p>¡626! Una misma canción popular se cataloga <em>legítimamente</em> en varios géneros —<code>You’re Gonna Go Far, Kid</code> de The Offspring está en seis—, y con la clave corta pandas las tomaría por copias y borraría 626 filas buenas. Con el género dentro de la clave, esas seis son seis pistas distintas, no un duplicado. Pensar la clave es pensar qué es «una observación» en tus datos.</p>
+</div>
+</div>
+</section>
+<section id="los-imposibles-lo-que-no-pudo-pasar" class="level3">
+<h3 class="anchored" data-anchor-id="los-imposibles-lo-que-no-pudo-pasar">Los imposibles: lo que no pudo pasar</h3>
+<p>Tercer fallo, y el más fácil de juzgar, porque no hace falta estadística: basta la física de la música. El <code>tempo</code> de una canción con ritmo <strong>no puede ser cero</strong> —no existe música sin pulso—, ni puede ser 300, porque ninguna música humana llega a esa velocidad. El dominio fija un <strong>rango físico</strong> —aquí, un tempo mayor que 0 y hasta 250 BPM— y todo lo que se salga de él no es un dato raro: es un error, y se descarta sin remordimiento.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>imposibles <span class="op">=</span> sucio[(sucio[<span class="st">"tempo"</span>] <span class="op">&lt;=</span> <span class="dv">0</span>) <span class="op">|</span> (sucio[<span class="st">"tempo"</span>] <span class="op">&gt;</span> <span class="dv">250</span>)]</span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Imposibles:"</span>, <span class="bu">len</span>(imposibles))</span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(imposibles[[<span class="st">"track_genre"</span>, <span class="st">"tempo"</span>, <span class="st">"duration_ms"</span>]])</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>Imposibles: 3
+     track_genre  tempo  duration_ms
+2759     romance    0.0       122206
+2968       sleep    0.0        90228
+2970       sleep    0.0        63000</code></pre>
+<p>Ahí están tus <strong>canciones rotas</strong>, y son reales —no las metimos nosotros, estaban en el catálogo de verdad—. Tres pistas con tempo cero: dos del género <code>sleep</code> (<code>Clean White Noise…</code> y <code>Deep Sleep Recovery Noise</code>), que son <em>ruido blanco</em> para dormir —audio sin ritmo, así que el análisis escribió 0 con toda la honradez—, y un viejo remaster. El filtro combina dos condiciones con <code>|</code> («o»): tempo menor o igual que 0 <em>o</em> mayor que 250. Cualquiera de las dos delata un imposible. Ojo a un disfraz muy común de este fallo: los <strong>centinelas</strong>. Muchos programas, cuando no saben qué medir, no escriben un hueco honrado sino un número absurdo pactado —9999, o <span class="math inline">\(-1\)</span>— que un ojo despistado tomaría por una canción vertiginosa. Un 9999 en el tempo no es una pista rapidísima: es la máquina diciendo «error» con un número. Lo bueno es que el <em>mismo</em> filtro los caza, sin cambiar una línea:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>con <span class="op">=</span> sucio.copy()</span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>con.loc[<span class="dv">0</span>, <span class="st">"tempo"</span>] <span class="op">=</span> <span class="fl">9999.0</span>                <span class="co"># un centinela colado</span></span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>imp <span class="op">=</span> con[(con[<span class="st">"tempo"</span>] <span class="op">&lt;=</span> <span class="dv">0</span>) <span class="op">|</span> (con[<span class="st">"tempo"</span>] <span class="op">&gt;</span> <span class="dv">250</span>)]</span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Imposibles:"</span>, <span class="bu">len</span>(imp))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>Imposibles: 4</code></pre>
+<p>Cuatro: las tres rotas de fábrica y el 9999 colado, cazados por la misma red. La misma idea vale para los demás rasgos —la <code>popularity</code> tiene que estar entre 0 y 100, la <code>duration_ms</code> ha de ser mayor que cero, y <code>danceability</code>, <code>energy</code> o <code>valence</code> viven entre 0 y 1—: cada columna tiene su rango físico, y todo lo que se salga es basura. Por eso el rango se comprueba <em>siempre</em>, y por eso los imposibles se cazan antes que los atípicos: no tiene sentido preguntarse si un tempo de 0 es «estadísticamente raro»; es que no existe.</p>
+</section>
+<section id="los-atípicos-lo-que-se-aleja-demasiado" class="level3">
+<h3 class="anchored" data-anchor-id="los-atípicos-lo-que-se-aleja-demasiado">Los atípicos: lo que se aleja demasiado</h3>
+<p>Y llegamos al fallo más sutil y más bonito de cazar. Un <strong>valor atípico</strong> (en inglés, <em>outlier</em>) es una medición sospechosamente alejada del resto. La palabra clave es <em>sospechosamente</em>: un atípico no es necesariamente un error. Un tempo de 205 BPM puede ser una canción de <em>drum and bass</em> o de power metal —rápida de verdad— o un fallo del análisis. El criterio estadístico no dice cuál de las dos: solo <strong>señala candidatos</strong>, y luego un humano investiga.</p>
+<p>¿Cómo decide la máquina qué es «alejado»? Con una idea de John Tukey tan simple que se dibuja. Ordena todos los tempos de menor a mayor y parte el montón en cuatro trozos iguales. Los dos cortes de los lados se llaman <strong>cuartiles</strong>: <span class="math inline">\(Q_1\)</span> deja por debajo a la cuarta parte más lenta, y <span class="math inline">\(Q_3\)</span> deja por debajo a las tres cuartas partes. Entre los dos está la <strong>mitad central</strong> de tus datos —la gente «normal» de la fiesta—, y la anchura de esa mitad, <span class="math inline">\(Q_3 - Q_1\)</span>, se llama <strong>rango intercuartílico</strong> (IQR). Ahora viene el truco: planta dos <strong>vallas</strong>, una a cada lado, a una distancia de IQR y medio de los cuartiles. Lo que cae fuera de las vallas es el candidato a atípico. Es como decir «normal es parecerse al montón del medio; quien se aleja más de una valla, que se explique».</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb37" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>valido <span class="op">=</span> (sucio.drop_duplicates(subset<span class="op">=</span>CLAVE)</span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>          .dropna(subset<span class="op">=</span>[<span class="st">"tempo"</span>])</span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>          .query(<span class="st">"0 &lt; tempo &lt;= 250"</span>))</span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>q1 <span class="op">=</span> valido[<span class="st">"tempo"</span>].quantile(<span class="fl">0.25</span>)</span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a>q3 <span class="op">=</span> valido[<span class="st">"tempo"</span>].quantile(<span class="fl">0.75</span>)</span>
+<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a>iqr <span class="op">=</span> q3 <span class="op">-</span> q1</span>
+<span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a>valla_baja <span class="op">=</span> <span class="bu">round</span>(q1 <span class="op">-</span> <span class="fl">1.5</span> <span class="op">*</span> iqr, <span class="dv">1</span>)</span>
+<span id="cb37-8"><a href="#cb37-8" aria-hidden="true" tabindex="-1"></a>valla_alta <span class="op">=</span> <span class="bu">round</span>(q3 <span class="op">+</span> <span class="fl">1.5</span> <span class="op">*</span> iqr, <span class="dv">1</span>)</span>
+<span id="cb37-9"><a href="#cb37-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Q1:"</span>, <span class="bu">round</span>(q1, <span class="dv">1</span>), <span class="st">"Q3:"</span>, <span class="bu">round</span>(q3, <span class="dv">1</span>), <span class="st">"IQR:"</span>, <span class="bu">round</span>(iqr, <span class="dv">1</span>))</span>
+<span id="cb37-10"><a href="#cb37-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Vallas:"</span>, valla_baja, <span class="st">"a"</span>, valla_alta)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>Q1: 100.0 Q3: 139.9 IQR: 39.9
+Vallas: 40.1 a 199.8</code></pre>
+<p>Fíjate en el orden: <em>antes</em> de buscar atípicos hemos quitado duplicados, huecos e imposibles —no queremos que el tempo 0 ensucie los cuartiles—. La mitad central de la música va de 100 a 139,9 BPM (el pulso típico del pop y el dance), así que el IQR es 39,9. Las vallas caen en 40,1 (la baja) y 199,8 (la alta). Y aquí una sorpresa que enseña: por abajo no cazaremos nada. La música más lenta del catálogo sigue por encima de 40 BPM, así que ninguna pista baja de la valla baja. La forma de los datos te acaba de contar algo del mundo. Ahora cazamos:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb39" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>fuera <span class="op">=</span> (valido[<span class="st">"tempo"</span>] <span class="op">&lt;</span> valla_baja) <span class="op">|</span> (valido[<span class="st">"tempo"</span>] <span class="op">&gt;</span> valla_alta)</span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Atipicos:"</span>, fuera.<span class="bu">sum</span>())</span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(valido[fuera].sort_values(<span class="st">"tempo"</span>, ascending<span class="op">=</span><span class="va">False</span>, kind<span class="op">=</span><span class="st">"stable"</span>)</span>
+<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a>      .head(<span class="dv">6</span>)[[<span class="st">"track_name"</span>, <span class="st">"track_genre"</span>, <span class="st">"tempo"</span>]])</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>Atipicos: 24
+                    track_name track_genre    tempo
+3305              Wind Brought     turkish  209.557
+1700                Bubble Gum   indie-pop  207.970
+1435          93 'Til Infinity    hardcore  206.247
+1894          93 'Til Infinity        jazz  206.247
+1742                  Center X     iranian  206.139
+1551  Last Date - Instrumental  honky-tonk  205.400</code></pre>
+<p>Veinticuatro candidatos, todos rapidísimos (por arriba, de 199,8 a 209,6 BPM) —enseñamos los seis más veloces—. Y mira qué importante: <em>no son errores</em>. Son canciones rápidas de verdad, repartidas por géneros muy distintos; entre las veinticuatro hay power metal de DragonForce, temas de <em>drum and bass</em> y hasta canciones infantiles de CoComelon a 200 BPM. Las vallas no las conocían y aun así las han señalado, sin marcar de rebote ninguna pista normal. A diferencia del tempo 0 —imposible, se tira—, estas son música real: atípicas pero posibles. El criterio propone; el humano dispone.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Para saber más: la fórmula de las vallas (y su prima, la z)">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Para saber más: la fórmula de las vallas (y su prima, la z)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Lo que dibujamos tiene una fórmula de una línea. Con los cuartiles <span class="math inline">\(Q_1\)</span> y <span class="math inline">\(Q_3\)</span> y el rango intercuartílico <span class="math inline">\(\text{IQR}=Q_3-Q_1\)</span>, las vallas de Tukey son: <span class="math display">\[\text{valla baja}=Q_1-1{,}5\cdot\text{IQR},
+  \qquad
+  \text{valla alta}=Q_3+1{,}5\cdot\text{IQR}.\]</span> El <span class="math inline">\(1{,}5\)</span> no es una ley del universo: es una heurística para explorar. Con <span class="math inline">\(3\cdot\text{IQR}\)</span> en vez de <span class="math inline">\(1{,}5\)</span> marcarías solo los casos <em>extremos</em> <span class="citation" data-cites="tukey1977eda">[@tukey1977eda]</span>. Existe otra receta escolar, la <em>puntuación</em> <span class="math inline">\(z\)</span>: mira a cuántas desviaciones típicas de la media está cada valor y marca lo que pase de 3. Tiene una trampa elegante —la media y la desviación se calculan <em>con</em> los atípicos dentro, así que una cola larga infla la desviación y acaba camuflando a los extremos—; por eso muchos prefieren versiones robustas basadas en la mediana <span class="citation" data-cites="iglewicz1993outliers">[@iglewicz1993outliers]</span>. Recuérdalo: distintos umbrales dan distintas respuestas. Los umbrales no <em>descubren</em> atípicos; los <em>definen</em>.</p>
+</div>
+</div>
+<p>Por curiosidad, comparemos las vallas de Tukey con la puntuación <span class="math inline">\(z\)</span> sobre este mismo catálogo, a ver si se ponen de acuerdo:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb41" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>z <span class="op">=</span> (valido[<span class="st">"tempo"</span>] <span class="op">-</span> valido[<span class="st">"tempo"</span>].mean()) <span class="op">/</span> valido[<span class="st">"tempo"</span>].std()</span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Tukey:"</span>, fuera.<span class="bu">sum</span>(), <span class="st">" z&gt;3:"</span>, (z.<span class="bu">abs</span>() <span class="op">&gt;</span> <span class="dv">3</span>).<span class="bu">sum</span>())</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>Tukey: 24  z&gt;3: 2</code></pre>
+<p><strong>No coinciden.</strong> Tukey señala 24 y la <span class="math inline">\(z\)</span> solo 2. ¿Por qué? Porque los tempos altos forman una cola larga, y esa cola infla la desviación típica; la <span class="math inline">\(z\)</span>, que se mide en desviaciones, se vuelve perezosa y solo pilla los dos casos más extremos (208 y 209,6). Es justo la fragilidad que anunciaba la caja: los valores gordos, al entrar en el cálculo, se camuflan a sí mismos. Cuando los atípicos son pocos y aislados, los dos métodos coinciden; aquí, con una cola larga de tempos altos, discrepan —y saber por qué la <span class="math inline">\(z\)</span> es más frágil te separa de quien aplica una fórmula sin entenderla—.</p>
+</section>
+<section id="el-orden-importa-primero-los-imposibles" class="level3">
+<h3 class="anchored" data-anchor-id="el-orden-importa-primero-los-imposibles">El orden importa: primero los imposibles</h3>
+<p>¿Te acuerdas de que calculamos las vallas <em>después</em> de tirar el tempo 0? No fue por manía de orden: si un imposible se cuela en el paso de los atípicos, puede romperlo. Míralo. Metemos un centinela 9999 entre los tempos y comparamos qué le pasa a la valla de Tukey (hecha de cuartiles) frente al viejo truco de «la media más tres desviaciones»:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb43" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>con <span class="op">=</span> pd.concat([valido[<span class="st">"tempo"</span>], pd.Series([<span class="fl">9999.0</span>])], ignore_index<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>q1, q3 <span class="op">=</span> con.quantile([<span class="fl">0.25</span>, <span class="fl">0.75</span>])</span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>iqr <span class="op">=</span> q3 <span class="op">-</span> q1</span>
+<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Tukey valla alta:"</span>, <span class="bu">round</span>(q3 <span class="op">+</span> <span class="fl">1.5</span> <span class="op">*</span> iqr, <span class="dv">1</span>))</span>
+<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a>media, desv <span class="op">=</span> con.mean(), con.std()</span>
+<span id="cb43-6"><a href="#cb43-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Corte media + 3 desv:"</span>, <span class="bu">round</span>(media <span class="op">+</span> <span class="dv">3</span> <span class="op">*</span> desv, <span class="dv">1</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>Tukey valla alta: 199.8
+Corte media + 3 desv: 644.5</code></pre>
+<p>La valla de Tukey no se inmuta: sigue en 199,8, porque los cuartiles no se dejan impresionar por un solo monstruo —son el valor del medio, y da igual que el de la punta sea 209 o 9999—. En cambio el corte de la media se dispara a <strong>644,5</strong>. ¿Qué significa eso? Que con ese corte, tu <em>drum and bass</em> real de 174 BPM pasaría por <em>normalísimo</em>, porque el 9999 ha inflado la vara de medir para todos los demás y ha borrado del mapa a las pistas rápidas de verdad. La moraleja son dos reglas que ya intuías y ahora ves con números: <strong>caza los imposibles antes que los atípicos</strong> —para que no envenenen el cálculo— y, cuando puedas, <strong>mide con cuartiles</strong>, que aguantan el golpe, y no con la media, que se deja arrastrar.</p>
+</section>
+<section id="dibuja-las-vallas" class="level3">
+<h3 class="anchored" data-anchor-id="dibuja-las-vallas">Dibuja las vallas</h3>
+<p>Todavía no sabemos pintar de verdad —eso es la Misión 5—, pero, como en la Misión 1, podemos dibujar con caracteres y ver de un vistazo la forma de los tempos. Repartimos las pistas en franjas de 20 BPM y hacemos una barra por franja (cuantas más canciones, más larga), marcando dónde cae la valla alta:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb45" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> valido[<span class="st">"tempo"</span>]</span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"valla alta ="</span>, valla_alta, <span class="st">"BPM  (marcada con &lt;==)"</span>)</span>
+<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> lo <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">40</span>, <span class="dv">220</span>, <span class="dv">20</span>):</span>
+<span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a>    c <span class="op">=</span> <span class="bu">int</span>(((t <span class="op">&gt;=</span> lo) <span class="op">&amp;</span> (t <span class="op">&lt;</span> lo <span class="op">+</span> <span class="dv">20</span>)).<span class="bu">sum</span>())</span>
+<span id="cb45-5"><a href="#cb45-5" aria-hidden="true" tabindex="-1"></a>    barra <span class="op">=</span> <span class="st">"#"</span> <span class="op">*</span> <span class="bu">round</span>(c <span class="op">/</span> <span class="dv">25</span>)</span>
+<span id="cb45-6"><a href="#cb45-6" aria-hidden="true" tabindex="-1"></a>    marca <span class="op">=</span> <span class="st">" &lt;== valla"</span> <span class="cf">if</span> lo <span class="op">&lt;=</span> valla_alta <span class="op">&lt;</span> lo <span class="op">+</span> <span class="dv">20</span> <span class="cf">else</span> <span class="st">""</span></span>
+<span id="cb45-7"><a href="#cb45-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>lo<span class="sc">:3d}</span><span class="ss">-</span><span class="sc">{</span>lo <span class="op">+</span> <span class="dv">20</span><span class="sc">:3d}</span><span class="ss"> </span><span class="sc">{</span>barra<span class="sc">}{</span>c<span class="sc">:&gt;5d}{</span>marca<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>valla alta = 199.8 BPM  (marcada con &lt;==)
+ 40- 60    10
+ 60- 80 ########  208
+ 80-100 #########################  627
+100-120 ##############################  749
+120-140 #####################################  931
+140-160 #################  436
+160-180 ############  290
+180-200 ###   72 &lt;== valla
+200-220 #   17</code></pre>
+<p>Se ve la joroba enorme en 120–140 (931 canciones) y una cola que se adelgaza hacia la derecha hasta las pistas rapidísimas; la valla (199,8) cae en la última franja poblada. Y aquí un matiz que enseña: entre lo normal y lo rápido <strong>no hay un abismo</strong>. Los tempos bajan poquito a poco desde 209 hasta la valla y siguen. El atípico no es un salto, es el final de una cola larga. Eso te recuerda algo: la valla es una línea que <em>tú</em> eliges, no un precipicio natural —por eso el umbral <em>define</em> los atípicos, no los descubre—.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Para saber más: esto se llama diagrama de caja">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Para saber más: esto se llama diagrama de caja
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Lo que has dibujado a mano —una mitad central «normal», unas vallas a los lados y unos puntos sueltos más allá— tiene nombre y es uno de los gráficos más usados en estadística: el <em>diagrama de caja</em> (en inglés, <em>box plot</em>), inventado por el mismísimo Tukey <span class="citation" data-cites="tukey1977eda">[@tukey1977eda]</span>. La caja marca del primer al tercer cuartil, una raya dentro señala la mediana, unos «bigotes» llegan hasta las vallas y los atípicos aparecen como puntitos fuera. En la Misión 5, cuando aprendas a pintar de verdad, lo harás en condiciones con una sola orden, y podrás poner la cajita de cada género al lado de las demás para ver de un vistazo cuál va más rápido. Hoy lo has entendido por dentro; pronto lo tendrás bonito.</p>
+</div>
+</div>
+</section>
+<section id="marcar-investigar-o-tirar" class="level3">
+<h3 class="anchored" data-anchor-id="marcar-investigar-o-tirar">Marcar, investigar o tirar</h3>
+<p>Ya los tienes cazados. ¿Y ahora qué? Aquí está la decisión más importante de la misión, y la más fácil de hacer mal: <strong>un atípico no se borra por ser raro</strong>. Tienes tres opciones, de la más suave a la más agresiva:</p>
+<ul>
+<li><p><strong>Marcar:</strong> añadir una columna que diga «esta es sospechosa», sin tocar el valor. Es la opción por defecto y casi siempre la correcta: conservas el dato y avisas.</p></li>
+<li><p><strong>Investigar:</strong> volver a la fuente. ¿Es un género que de verdad va rápido, como el <em>drum and bass</em>? ¿O falló el análisis de esa pista? Es trabajo de detective, y es el que de verdad resuelve el caso.</p></li>
+<li><p><strong>Tirar:</strong> reservado a los <em>imposibles</em> físicos —el tempo 0, el 9999—, no a los atípicos posibles. Borrar una canción rápida de verdad porque «va muy deprisa» sería destruir parte del catálogo.</p></li>
+</ul>
+<p>Nuestras 24 pistas rápidas son valores <em>posibles</em>, así que lo honrado es marcarlas, no borrarlas:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb47" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>limpio <span class="op">=</span> valido.copy()</span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a>limpio[<span class="st">"atipico"</span>] <span class="op">=</span> fuera.values</span>
+<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Marcados:"</span>, limpio[<span class="st">"atipico"</span>].<span class="bu">sum</span>())</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>Marcados: 24</code></pre>
+<p>Ahora tu tabla lleva una columna <code>atipico</code> de verdaderos y falsos: las 24 pistas rápidas quedan señaladas con <code>True</code>, y el dato sigue ahí, intacto, por si resulta ser oro. Esta es la diferencia entre un analista honesto y una máquina de borrar: el criterio estadístico <em>propone</em> candidatos, pero el dominio —la música, el sentido común, la fuente— <em>dispone</em> qué se hace con cada uno. Marcar es afirmar «lo he visto y decido conservarlo»; es lo contrario de barrer bajo la alfombra.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Para saber más: recortar en vez de borrar (winsorizar)">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Para saber más: recortar en vez de borrar (winsorizar)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Entre «dejar el atípico tal cual» y «borrarlo» hay un punto medio con nombre raro: <em>winsorizar</em>. Consiste en no tirar el valor extremo, sino <strong>rebajarlo</strong> hasta la valla —un tempo de 209 con la valla en 199,8 se convierte en 199,8—, de modo que sigue contando como «alto» pero deja de dominar la media él solo. Es útil cuando sospechas que el valor es medio real y medio avería, y no quieres ni fiarte del todo ni perderlo. Como todo en esta misión, es una decisión que hay que poder defender: recortar cambia el dato, así que se hace con la conciencia de que se hace —y se apunta en la bitácora—, nunca a escondidas.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="la-victoria" class="level2">
+<h2 class="anchored" data-anchor-id="la-victoria">La victoria</h2>
+<p>Tienes las cuatro cazas por separado: huecos, duplicados, imposibles y atípicos. La victoria de hoy es juntarlas en <strong>una sola cadena</strong> que deje el catálogo limpio de una pasada, y en un <strong>parte de averías</strong> que diga, con números, qué había roto. Empecemos por la cadena, y hagámosla <em>paso a paso</em>, contando las filas después de cada eslabón —la regla de oro de la misión: cuenta antes y después—. Así ves la factura de cada limpieza por separado:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb49" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a>paso0 <span class="op">=</span> sucio</span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a>paso1 <span class="op">=</span> paso0.drop_duplicates(subset<span class="op">=</span>CLAVE)   <span class="co"># fuera los duplicados</span></span>
+<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a>paso2 <span class="op">=</span> paso1.dropna(subset<span class="op">=</span>[<span class="st">"tempo"</span>])        <span class="co"># fuera los huecos</span></span>
+<span id="cb49-4"><a href="#cb49-4" aria-hidden="true" tabindex="-1"></a>paso3 <span class="op">=</span> paso2.query(<span class="st">"0 &lt; tempo &lt;= 250"</span>)       <span class="co"># fuera los imposibles</span></span>
+<span id="cb49-5"><a href="#cb49-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"bruto      "</span>, paso0.shape)</span>
+<span id="cb49-6"><a href="#cb49-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"sin dup    "</span>, paso1.shape)</span>
+<span id="cb49-7"><a href="#cb49-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"sin huecos "</span>, paso2.shape)</span>
+<span id="cb49-8"><a href="#cb49-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"sin imposib"</span>, paso3.shape)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>bruto       (3354, 10)
+sin dup     (3351, 10)
+sin huecos  (3343, 10)
+sin imposib (3340, 10)</code></pre>
+<p>Se lee como un descenso con cada baja anotada: de 3354 caen 3 duplicados (quedan 3351), luego 8 huecos (quedan 3343), luego 3 imposibles (quedan 3340). <strong>Cada baja tiene nombre y motivo</strong> —eso es limpiar con honestidad, y no «me quedé con 3340 no sé por qué»—. Y como cada paso devuelve una tabla, se pueden <strong>encadenar</strong> en una sola receta, un eslabón por línea, que hace lo mismo de una pasada:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb51" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a>limpio <span class="op">=</span> (sucio</span>
+<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a>          .drop_duplicates(subset<span class="op">=</span>CLAVE)   <span class="co"># fuera los duplicados</span></span>
+<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a>          .dropna(subset<span class="op">=</span>[<span class="st">"tempo"</span>])        <span class="co"># fuera los huecos</span></span>
+<span id="cb51-4"><a href="#cb51-4" aria-hidden="true" tabindex="-1"></a>          .query(<span class="st">"0 &lt; tempo &lt;= 250"</span>))      <span class="co"># fuera los imposibles</span></span>
+<span id="cb51-5"><a href="#cb51-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sucio.shape, <span class="st">"-&gt;"</span>, limpio.shape)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>(3354, 10) -&gt; (3340, 10)</code></pre>
+<p>Mismo resultado, 3354 a 3340, en tres líneas que se leen de arriba abajo. Fíjate en que las 24 pistas rápidas <em>siguen dentro</em>: son valores posibles, las marcamos pero no las tiramos. La cadena echa fuera lo roto; lo solo sospechoso se conserva señalado. Y una comprobación que nunca sobra —¿cuánto del catálogo sobrevivió limpio?— es la <strong>cobertura</strong>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb53" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Cobertura:"</span>, <span class="bu">round</span>(<span class="dv">100</span> <span class="op">*</span> <span class="bu">len</span>(limpio) <span class="op">/</span> <span class="bu">len</span>(cat), <span class="dv">1</span>), <span class="st">"%"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>Cobertura: 99.7 %</code></pre>
+<p>De las 3351 pistas del catálogo, conservamos 3340 limpias: un 99,7 % de cobertura. Ese número también es un dato del informe —si hubiera salido un 60 %, más que una media te tocaría explicar por qué falta tanta música—.</p>
+<p>Ahora el parte. Un buen parte de averías es lo que entregarías a quien confía en tus datos: cuántos fallos de cada tipo, y cuánto quedó limpio. Lo empaquetamos en una función que sirve para <em>cualquier</em> catálogo con una columna <code>tempo</code>, no solo para este:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb55" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> parte_de_averias(df, clave):</span>
+<span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a>    limpio <span class="op">=</span> (df.drop_duplicates(subset<span class="op">=</span>clave)</span>
+<span id="cb55-3"><a href="#cb55-3" aria-hidden="true" tabindex="-1"></a>              .dropna(subset<span class="op">=</span>[<span class="st">"tempo"</span>])</span>
+<span id="cb55-4"><a href="#cb55-4" aria-hidden="true" tabindex="-1"></a>              .query(<span class="st">"0 &lt; tempo &lt;= 250"</span>))</span>
+<span id="cb55-5"><a href="#cb55-5" aria-hidden="true" tabindex="-1"></a>    q1 <span class="op">=</span> limpio[<span class="st">"tempo"</span>].quantile(<span class="fl">0.25</span>)</span>
+<span id="cb55-6"><a href="#cb55-6" aria-hidden="true" tabindex="-1"></a>    q3 <span class="op">=</span> limpio[<span class="st">"tempo"</span>].quantile(<span class="fl">0.75</span>)</span>
+<span id="cb55-7"><a href="#cb55-7" aria-hidden="true" tabindex="-1"></a>    iqr <span class="op">=</span> q3 <span class="op">-</span> q1</span>
+<span id="cb55-8"><a href="#cb55-8" aria-hidden="true" tabindex="-1"></a>    valla_baja <span class="op">=</span> q1 <span class="op">-</span> <span class="fl">1.5</span> <span class="op">*</span> iqr</span>
+<span id="cb55-9"><a href="#cb55-9" aria-hidden="true" tabindex="-1"></a>    valla_alta <span class="op">=</span> q3 <span class="op">+</span> <span class="fl">1.5</span> <span class="op">*</span> iqr</span>
+<span id="cb55-10"><a href="#cb55-10" aria-hidden="true" tabindex="-1"></a>    fuera <span class="op">=</span> (limpio[<span class="st">"tempo"</span>] <span class="op">&lt;</span> valla_baja) <span class="op">|</span> (limpio[<span class="st">"tempo"</span>] <span class="op">&gt;</span> valla_alta)</span>
+<span id="cb55-11"><a href="#cb55-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {</span>
+<span id="cb55-12"><a href="#cb55-12" aria-hidden="true" tabindex="-1"></a>        <span class="st">"filas_brutas"</span>: <span class="bu">len</span>(df),</span>
+<span id="cb55-13"><a href="#cb55-13" aria-hidden="true" tabindex="-1"></a>        <span class="st">"huecos"</span>: <span class="bu">int</span>(df[<span class="st">"tempo"</span>].isna().<span class="bu">sum</span>()),</span>
+<span id="cb55-14"><a href="#cb55-14" aria-hidden="true" tabindex="-1"></a>        <span class="st">"duplicados"</span>: <span class="bu">int</span>(df.duplicated(subset<span class="op">=</span>clave).<span class="bu">sum</span>()),</span>
+<span id="cb55-15"><a href="#cb55-15" aria-hidden="true" tabindex="-1"></a>        <span class="st">"imposibles"</span>: <span class="bu">int</span>(((df[<span class="st">"tempo"</span>] <span class="op">&lt;=</span> <span class="dv">0</span>)</span>
+<span id="cb55-16"><a href="#cb55-16" aria-hidden="true" tabindex="-1"></a>                           <span class="op">|</span> (df[<span class="st">"tempo"</span>] <span class="op">&gt;</span> <span class="dv">250</span>)).<span class="bu">sum</span>()),</span>
+<span id="cb55-17"><a href="#cb55-17" aria-hidden="true" tabindex="-1"></a>        <span class="st">"atipicos"</span>: <span class="bu">int</span>(fuera.<span class="bu">sum</span>()),</span>
+<span id="cb55-18"><a href="#cb55-18" aria-hidden="true" tabindex="-1"></a>        <span class="st">"filas_limpias"</span>: <span class="bu">len</span>(limpio),</span>
+<span id="cb55-19"><a href="#cb55-19" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb55-20"><a href="#cb55-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb55-21"><a href="#cb55-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb55-22"><a href="#cb55-22" aria-hidden="true" tabindex="-1"></a>parte <span class="op">=</span> parte_de_averias(sucio, CLAVE)</span>
+<span id="cb55-23"><a href="#cb55-23" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> clave, valor <span class="kw">in</span> parte.items():</span>
+<span id="cb55-24"><a href="#cb55-24" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(clave, <span class="st">"-&gt;"</span>, valor)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>filas_brutas -&gt; 3354
+huecos -&gt; 8
+duplicados -&gt; 3
+imposibles -&gt; 3
+atipicos -&gt; 24
+filas_limpias -&gt; 3340</code></pre>
+<p>Ahí está tu victoria, en seis cifras. De 3354 filas brutas: 8 huecos, 3 duplicados, 3 imposibles (las canciones rotas) y 24 atípicos (las rápidas), y 3340 pistas limpias para trabajar. De los seis números, dos los pusimos nosotros (los 8 huecos y los 3 duplicados) y cuatro los sacó del catálogo real. Le has dado a la máquina un catálogo saboteado y te ha devuelto un diagnóstico completo —limpio <em>y</em> con los fallos a la vista, que era justo el encargo—. Y como todo salió de la función, mañana se lo pasas a otro catálogo o a los 114 000 temas del volumen adulto, y hará el mismo trabajo sin que cambies una línea.</p>
+<section id="el-parte-de-un-vistazo" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="el-parte-de-un-vistazo">El parte, de un vistazo</h3>
+<p>Un parte con números está muy bien, pero se cuenta mejor con una imagen. Como en la Misión 1, una barra por tipo de avería —cuantos más fallos, más larga— lo deja claro de un golpe:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb57" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> tipo <span class="kw">in</span> [<span class="st">"huecos"</span>, <span class="st">"duplicados"</span>, <span class="st">"imposibles"</span>, <span class="st">"atipicos"</span>]:</span>
+<span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>tipo<span class="sc">:11s}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'#'</span> <span class="op">*</span> parte[tipo]<span class="sc">}</span><span class="ss"> </span><span class="sc">{</span>parte[tipo]<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>huecos      ######## 8
+duplicados  ### 3
+imposibles  ### 3
+atipicos    ######################## 24</code></pre>
+<p>De un vistazo: las rápidas fueron la «avería» más numerosa (24, aunque no sean un error) y los huecos, la siguiente (8). Un gráfico así, aunque sea de almohadillas, es lo que pegarías al principio de un informe para que quien lo lea sepa, antes de mirar ni un número del análisis, qué tan sucios venían los datos —y, por tanto, cuánto puede fiarse de lo que viene después—.</p>
+</section>
+<section id="lo-lograste" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="lo-lograste">¿Lo lograste?</h3>
+<p>Toca comprobarlo, que un analista no cree: verifica. Como en la Misión 1, el guardián es <code>assert</code>: si todo cuadra, calla y te felicita; si algo falla, te para y te da la pista. Y lo bonito es que sabemos las respuestas: dos las pusimos nosotros (8 y 3) y las otras tres las cazamos en el catálogo real (3, 24 y 3340).</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb59" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> parte[<span class="st">"huecos"</span>] <span class="op">==</span> <span class="dv">8</span>, <span class="st">"Revisa los huecos."</span></span>
+<span id="cb59-2"><a href="#cb59-2" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> parte[<span class="st">"duplicados"</span>] <span class="op">==</span> <span class="dv">3</span>, <span class="st">"Revisa los duplicados."</span></span>
+<span id="cb59-3"><a href="#cb59-3" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> parte[<span class="st">"imposibles"</span>] <span class="op">==</span> <span class="dv">3</span>, <span class="st">"Revisa el rango de tempo."</span></span>
+<span id="cb59-4"><a href="#cb59-4" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> parte[<span class="st">"atipicos"</span>] <span class="op">==</span> <span class="dv">24</span>, <span class="st">"Revisa las vallas de Tukey."</span></span>
+<span id="cb59-5"><a href="#cb59-5" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> parte[<span class="st">"filas_limpias"</span>] <span class="op">==</span> <span class="dv">3340</span>, <span class="st">"Revisa la cadena."</span></span>
+<span id="cb59-6"><a href="#cb59-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Lo lograste. Insignia: cazador de atipicos."</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>Lo lograste. Insignia: cazador de atipicos.</code></pre>
+<p>Si ves ese mensaje, enhorabuena de verdad: has cazado las cuatro clases de avería, has dejado el catálogo limpio con las cuentas cuadradas y te has ganado la insignia <strong>cazador de atípicos</strong>. Si en cambio salta un «Revisa…», no es un fracaso —es el guardián señalándote exactamente qué caza se te escapó—. Vuelve a ese fallo, míralo con calma y prueba otra vez.</p>
+</section>
+<section id="la-bitácora-del-analista" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="la-bitácora-del-analista">La bitácora del analista</h3>
+<p>Abre tu bitácora —la que empezaste en la Misión 1— y añade la entrada de hoy. Un cazador de datos apunta siempre qué encontró y qué decidió, porque esas decisiones son las que tendrá que defender. Para la Misión 4, anota al menos:</p>
+<ul>
+<li><p><strong>El parte:</strong> cuántos fallos de cada tipo (8 huecos, 3 duplicados, 3 imposibles, 24 atípicos) y cuántas filas limpias quedaron (3340).</p></li>
+<li><p><strong>Una decisión que tomaste</strong> y su porqué: por ejemplo, «tiré los huecos porque eran pocos y repartidos» o «marqué las pistas rápidas en vez de borrarlas porque son música posible».</p></li>
+<li><p><strong>La pista de las canciones rotas:</strong> dos de las tres de tempo 0 son ruido blanco del género <code>sleep</code>. ¿Por qué tendría sentido que un ruido blanco no tenga tempo?</p></li>
+<li><p><strong>Una duda</strong> que te llevas —la que sea—. Las dudas anotadas son las que luego se resuelven.</p></li>
+</ul>
+<p>Escribir lo que decidiste es la mejor forma de descubrir las decisiones que tomaste sin darte cuenta.</p>
+</section>
+</section>
+<section id="sube-de-nivel-un-parte-por-género" class="level2">
+<h2 class="anchored" data-anchor-id="sube-de-nivel-un-parte-por-género">Sube de nivel: un parte por género</h2>
+<p>Un parte global está bien, pero un analista fino mira <em>dónde</em> se concentran las cosas. Repartamos las pistas rápidas por género con el <code>value_counts</code> de la Misión 3, a ver si alguna familia de música las acapara.</p>
+<p>Retomamos la tabla marcada —la cadena de la victoria devolvió una tabla nueva, sin la columna <code>atipico</code>, así que la volvemos a poner—:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb61" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a>limpio <span class="op">=</span> valido.copy()</span>
+<span id="cb61-2"><a href="#cb61-2" aria-hidden="true" tabindex="-1"></a>limpio[<span class="st">"atipico"</span>] <span class="op">=</span> fuera.values</span>
+<span id="cb61-3"><a href="#cb61-3" aria-hidden="true" tabindex="-1"></a>picos <span class="op">=</span> limpio[limpio[<span class="st">"atipico"</span>]]</span>
+<span id="cb61-4"><a href="#cb61-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(picos[<span class="st">"track_genre"</span>].value_counts().head(<span class="dv">6</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>track_genre
+children      5
+dancehall     2
+hardcore      2
+guitar        2
+honky-tonk    2
+classical     1
+Name: count, dtype: int64</code></pre>
+<p>Curioso: quien más pistas rápidas aporta es <code>children</code>, la música infantil (5). ¿Un error? No: las canciones de CoComelon van a <em>doscientas</em> pulsaciones por minuto, para que los niños salten. El resto se reparte por muchos géneros. Cuando un atípico tiene explicación de dominio —la música infantil es rápida a propósito— deja de ser sospechoso y pasa a ser un rasgo del estilo. Y eso apunta a algo grande que veremos enseguida: quizá el tempo no habría que juzgarlo con una sola valla para todos, sino <em>género a género</em>.</p>
+<section id="lo-que-se-juega-en-una-cifra" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="lo-que-se-juega-en-una-cifra">Lo que se juega en una cifra</h3>
+<p>¿Para qué tanto esfuerzo? Para que un número en el que confías no mienta. El tempo medio de nuestro catálogo limpio es 121,7 BPM. Mira lo que le pasa a esa media si un solo centinela —un único 9999 sin cazar— se cuela en la tabla:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb63" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a>media_limpia <span class="op">=</span> <span class="bu">round</span>(limpio[<span class="st">"tempo"</span>].mean(), <span class="dv">1</span>)</span>
+<span id="cb63-2"><a href="#cb63-2" aria-hidden="true" tabindex="-1"></a>con_error <span class="op">=</span> pd.concat([limpio[<span class="st">"tempo"</span>], pd.Series([<span class="fl">9999.0</span>])],</span>
+<span id="cb63-3"><a href="#cb63-3" aria-hidden="true" tabindex="-1"></a>                      ignore_index<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb63-4"><a href="#cb63-4" aria-hidden="true" tabindex="-1"></a>media_rota <span class="op">=</span> <span class="bu">round</span>(con_error.mean(), <span class="dv">1</span>)</span>
+<span id="cb63-5"><a href="#cb63-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Media limpia:"</span>, media_limpia)</span>
+<span id="cb63-6"><a href="#cb63-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Con un 9999 sin cazar:"</span>, media_rota)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>Media limpia: 121.7
+Con un 9999 sin cazar: 124.7</code></pre>
+<p>En el catálogo entero (3340 pistas), un 9999 sube la media de 121,7 a 124,7 —tres BPM diluidos entre miles—. Parece poco…&nbsp;hasta que calculas la media de <em>un solo género</em>, que tiene muchas menos canciones. Mira el reggaeton, con sus 30 pistas:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb65" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb65-1"><a href="#cb65-1" aria-hidden="true" tabindex="-1"></a>regg <span class="op">=</span> limpio[limpio[<span class="st">"track_genre"</span>] <span class="op">==</span> <span class="st">"reggaeton"</span>][<span class="st">"tempo"</span>]</span>
+<span id="cb65-2"><a href="#cb65-2" aria-hidden="true" tabindex="-1"></a>con <span class="op">=</span> pd.concat([regg, pd.Series([<span class="fl">9999.0</span>])], ignore_index<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb65-3"><a href="#cb65-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Reggaeton limpio:"</span>, <span class="bu">round</span>(regg.mean(), <span class="dv">1</span>))</span>
+<span id="cb65-4"><a href="#cb65-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Con un 9999:"</span>, <span class="bu">round</span>(con.mean(), <span class="dv">1</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>Reggaeton limpio: 124.4
+Con un 9999: 442.9</code></pre>
+<p><strong>El mismo valor roto</strong>, entre 30 pistas en vez de miles, dispara la media de 124,4 a 442,9 BPM —un disparate que ninguna música alcanza—. Ahí está, en una cifra, todo lo que te jugabas: cuanto más pequeño es el grupo, más veneno hace un solo valor sin cazar. Si ese 9999 hubiera pasado, tu informe habría declarado que el reggaeton corre a 443 BPM. Por eso el imposible físico se caza <em>siempre</em>, aunque parezca que «casi nunca hay». Basta uno.</p>
+</section>
+<section id="el-catálogo-ya-limpio-habla" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="el-catálogo-ya-limpio-habla">El catálogo ya limpio habla</h3>
+<p>Y ahora, la recompensa de tanto limpiar: hacerle preguntas al catálogo y fiarte de la respuesta. Con las 3340 pistas limpias retomamos preguntas al estilo de la Misión 1 —¿cuántas pasan de cierta velocidad?, ¿cuál es la más rápida?— sabiendo que ningún fallo las envenena:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb67" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb67-1"><a href="#cb67-1" aria-hidden="true" tabindex="-1"></a>rapidas <span class="op">=</span> (limpio[<span class="st">"tempo"</span>] <span class="op">&gt;</span> <span class="dv">180</span>).<span class="bu">sum</span>()</span>
+<span id="cb67-2"><a href="#cb67-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Canciones sobre 180 BPM:"</span>, rapidas, <span class="st">"de"</span>, <span class="bu">len</span>(limpio))</span>
+<span id="cb67-3"><a href="#cb67-3" aria-hidden="true" tabindex="-1"></a>mas_rapida <span class="op">=</span> limpio.loc[limpio[<span class="st">"tempo"</span>].idxmax()]</span>
+<span id="cb67-4"><a href="#cb67-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"La mas rapida:"</span>)</span>
+<span id="cb67-5"><a href="#cb67-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(mas_rapida[[<span class="st">"track_name"</span>, <span class="st">"artists"</span>, <span class="st">"track_genre"</span>,</span>
+<span id="cb67-6"><a href="#cb67-6" aria-hidden="true" tabindex="-1"></a>                  <span class="st">"tempo"</span>, <span class="st">"atipico"</span>]])</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>Canciones sobre 180 BPM: 89 de 3340
+La mas rapida:
+track_name      Wind Brought
+artists        Evgeny Grinko
+track_genre          turkish
+tempo                209.557
+atipico                 True
+Name: 3305, dtype: object</code></pre>
+<p>Ochenta y nueve de 3340 pistas pasan de 180 BPM, y la más rápida es <code>Wind Brought</code>, de Evgeny Grinko (<code>turkish</code>), con 209,6. Fíjate en la última línea de la ficha: <code>atipico True</code>. Ese tempo sigue en la tabla <em>y</em> lleva su etiqueta de sospechoso, que es justo el premio de haber marcado en vez de tirar: si la hubieras borrado por «rara», tu «más rápida» sería una respuesta más cómoda y menos verdadera. <code>idxmax</code> da la posición del valor más alto y <code>.loc</code> saca su fila entera: la ficha completa de la pista más veloz, con la columna <code>atipico</code> que le pusimos incluida.</p>
+</section>
+<section id="el-género-más-rápido" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="el-género-más-rápido">El género más rápido</h3>
+<p>Y con el <code>groupby</code> de la Misión 3, ahora sobre datos limpios, podemos resumir cada género en su tempo medio y encontrar los extremos:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb69" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb69-1"><a href="#cb69-1" aria-hidden="true" tabindex="-1"></a>medias <span class="op">=</span> limpio.groupby(<span class="st">"track_genre"</span>)[<span class="st">"tempo"</span>].mean().<span class="bu">round</span>(<span class="dv">1</span>)</span>
+<span id="cb69-2"><a href="#cb69-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Mas rapido:"</span>, medias.idxmax(), <span class="st">"-&gt;"</span>, medias.<span class="bu">max</span>())</span>
+<span id="cb69-3"><a href="#cb69-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Mas lento :"</span>, medias.idxmin(), <span class="st">"-&gt;"</span>, medias.<span class="bu">min</span>())</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>Mas rapido: drum-and-bass -&gt; 167.4
+Mas lento : sleep -&gt; 80.1</code></pre>
+<p>El género más rápido es el <em>drum and bass</em> (167,4 BPM de media, y casi todo clavado en 174); el más lento, <code>sleep</code> (80,1) —música para dormir, ruido blanco, ¡el mismo género donde estaban dos de nuestras canciones rotas de tempo 0!—. Todo cuadra: el <code>sleep</code> es audio lento o sin ritmo. Es el mismo <code>groupby</code> de la Misión 3, ahora contándote la personalidad de cada estilo.</p>
+</section>
+<section id="y-si-fueran-dos-géneros" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="y-si-fueran-dos-géneros">¿Y si fueran dos géneros?</h3>
+<p>Una última caza fina, y la lección grande de la misión: las vallas hay que calcularlas <strong>por género</strong>, nunca mezclando. Un género rapidísimo y otro lento tienen velocidades normales distintas, así que lo que en uno es rutina, en el otro es un escándalo. No hace falta fabricar nada: el catálogo ya trae 114 géneros. Comparemos dos con caracteres muy distintos y saquemos las vallas de cada uno con un <code>groupby</code>, como en la Misión 3:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb71" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb71-1"><a href="#cb71-1" aria-hidden="true" tabindex="-1"></a>dos <span class="op">=</span> limpio[limpio[<span class="st">"track_genre"</span>].isin([<span class="st">"drum-and-bass"</span>, <span class="st">"classical"</span>])]</span>
+<span id="cb71-2"><a href="#cb71-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> genero, g <span class="kw">in</span> dos.groupby(<span class="st">"track_genre"</span>):</span>
+<span id="cb71-3"><a href="#cb71-3" aria-hidden="true" tabindex="-1"></a>    q1, q3 <span class="op">=</span> g[<span class="st">"tempo"</span>].quantile([<span class="fl">0.25</span>, <span class="fl">0.75</span>])</span>
+<span id="cb71-4"><a href="#cb71-4" aria-hidden="true" tabindex="-1"></a>    iqr <span class="op">=</span> q3 <span class="op">-</span> q1</span>
+<span id="cb71-5"><a href="#cb71-5" aria-hidden="true" tabindex="-1"></a>    vb, va <span class="op">=</span> <span class="bu">round</span>(q1 <span class="op">-</span> <span class="fl">1.5</span> <span class="op">*</span> iqr, <span class="dv">1</span>), <span class="bu">round</span>(q3 <span class="op">+</span> <span class="fl">1.5</span> <span class="op">*</span> iqr, <span class="dv">1</span>)</span>
+<span id="cb71-6"><a href="#cb71-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>genero<span class="sc">:14s}</span><span class="ss"> vallas </span><span class="sc">{</span>vb<span class="sc">}</span><span class="ss"> a </span><span class="sc">{</span>va<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>classical      vallas -18.8 a 239.4
+drum-and-bass  vallas 171.6 a 175.5</code></pre>
+<p>Mira qué distintas. El <code>classical</code> tiene vallas anchísimas (<span class="math inline">\(-18{,}8\)</span> a 239,4): hay piezas lentas y piezas rápidas, cabe casi todo. El <em>drum and bass</em>, en cambio, tiene vallas finísimas (171,6 a 175,5): <em>todo</em> el género va a unos 174 BPM. Un tema de 140 BPM sería de lo más normal en classical y un <strong>atípico de manual</strong> en drum and bass. Y aquí lo que la valla global se perdía: dentro del propio drum and bass hay pistas «lentas» para el género que la valla de todo el catálogo (40,1 a 199,8) jamás señalaría:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb73" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb73-1"><a href="#cb73-1" aria-hidden="true" tabindex="-1"></a>dnb <span class="op">=</span> limpio[limpio[<span class="st">"track_genre"</span>] <span class="op">==</span> <span class="st">"drum-and-bass"</span>][<span class="st">"tempo"</span>]</span>
+<span id="cb73-2"><a href="#cb73-2" aria-hidden="true" tabindex="-1"></a>q1, q3 <span class="op">=</span> dnb.quantile([<span class="fl">0.25</span>, <span class="fl">0.75</span>])</span>
+<span id="cb73-3"><a href="#cb73-3" aria-hidden="true" tabindex="-1"></a>vb <span class="op">=</span> q1 <span class="op">-</span> <span class="fl">1.5</span> <span class="op">*</span> (q3 <span class="op">-</span> q1)</span>
+<span id="cb73-4"><a href="#cb73-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Atipicos internos del dnb:"</span>, (dnb <span class="op">&lt;</span> vb).<span class="bu">sum</span>())</span>
+<span id="cb73-5"><a href="#cb73-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">sorted</span>(<span class="bu">round</span>(x, <span class="dv">1</span>) <span class="cf">for</span> x <span class="kw">in</span> dnb[dnb <span class="op">&lt;</span> vb]))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>Atipicos internos del dnb: 5
+[86.0, 116.7, 140.0, 153.7, 171.1]</code></pre>
+<p>Cinco pistas que, para el drum and bass, van lentas —la más lenta, 86 BPM, cuando sus compañeras corren a 174—. La valla global (40,1) las tomaría por normalísimas, porque 86 BPM es un tempo corriente en el catálogo entero. Si hubieras calculado una sola valla para todo, habrías dado por normales las rarezas de cada género y por raras las canciones corrientes de los géneros rápidos —mezclar peras y manzanas y extrañarte de la ensalada—. Cada grupo se juzga con su propia vara. Es el mismo <code>groupby</code> de la Misión 3, ahora al servicio de cazar con justicia.</p>
+</section>
+<section id="recortar-las-rápidas-con-cuidado" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="recortar-las-rápidas-con-cuidado">Recortar las rápidas, con cuidado</h3>
+<p>En la caja de antes conociste el recorte (<em>winsorizar</em>): en vez de tirar las pistas rápidas, rebajarlas hasta la valla. Vamos a hacerlo de verdad y a medir su efecto, con <code>clip</code>, que «pinza» los valores para que no pasen de un tope:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb75" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb75-1"><a href="#cb75-1" aria-hidden="true" tabindex="-1"></a>recortado <span class="op">=</span> limpio[<span class="st">"tempo"</span>].clip(upper<span class="op">=</span><span class="fl">199.8</span>)</span>
+<span id="cb75-2"><a href="#cb75-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Media con rapidas:"</span>, <span class="bu">round</span>(limpio[<span class="st">"tempo"</span>].mean(), <span class="dv">1</span>))</span>
+<span id="cb75-3"><a href="#cb75-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Media winsorizada:"</span>, <span class="bu">round</span>(recortado.mean(), <span class="dv">1</span>))</span>
+<span id="cb75-4"><a href="#cb75-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Valores recortados:"</span>, (limpio[<span class="st">"tempo"</span>] <span class="op">&gt;</span> <span class="fl">199.8</span>).<span class="bu">sum</span>())</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>Media con rapidas: 121.7
+Media winsorizada: 121.7
+Valores recortados: 24</code></pre>
+<p><code>clip(upper=199.8)</code> baja las 24 rápidas a 199,8 y deja el resto igual; la media casi ni se mueve (121,7). Poca cosa, porque son solo 24 entre 3340 y ya estaban cerca de la valla —pero fíjate en lo que <em>no</em> ha pasado—: no hemos borrado nada, seguimos teniendo 3340 pistas. Ahora bien, ¿deberías winsorizar aquí? Seguramente no: nuestras pistas rápidas son música real, y aplastarlas escondería justo la variedad del catálogo. El recorte es una herramienta para cuando dudas —medio real, medio avería—, no un botón que se pulsa por costumbre. Como todo hoy: la técnica es fácil; saber <em>cuándo</em> usarla es el oficio.</p>
+</section>
+</section>
+<section id="el-jefe-de-parte-el-cazador-universal" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="el-jefe-de-parte-el-cazador-universal">El jefe de parte: el cazador universal</h2>
+<p>Hora del <strong>jefe de parte</strong>, el miniproyecto que cierra la misión. Tu <code>parte_de_averias</code> ya es una herramienta seria; el jefe te pide demostrar que sirve para <em>cualquier</em> catálogo, no solo para el que rompiste tú. Le vamos a dar el mismo catálogo saboteado de otra forma —con <em>otras</em> averías, en <em>otras</em> cantidades— y comprobar que la caza sigue cuadrando. Esta vez metemos 5 huecos, 2 tempos imposibles y 4 duplicados:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb77" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb77-1"><a href="#cb77-1" aria-hidden="true" tabindex="-1"></a>rng2 <span class="op">=</span> np.random.default_rng(<span class="dv">7</span>)</span>
+<span id="cb77-2"><a href="#cb77-2" aria-hidden="true" tabindex="-1"></a>sucio2 <span class="op">=</span> cat.copy()</span>
+<span id="cb77-3"><a href="#cb77-3" aria-hidden="true" tabindex="-1"></a>validos2 <span class="op">=</span> cat.index[cat[<span class="st">"tempo"</span>] <span class="op">&gt;</span> <span class="dv">0</span>].to_numpy()</span>
+<span id="cb77-4"><a href="#cb77-4" aria-hidden="true" tabindex="-1"></a>sucio2.loc[rng2.choice(validos2, size<span class="op">=</span><span class="dv">5</span>, replace<span class="op">=</span><span class="va">False</span>),</span>
+<span id="cb77-5"><a href="#cb77-5" aria-hidden="true" tabindex="-1"></a>           <span class="st">"tempo"</span>] <span class="op">=</span> np.nan                    <span class="co"># 5 huecos</span></span>
+<span id="cb77-6"><a href="#cb77-6" aria-hidden="true" tabindex="-1"></a>sucio2.loc[[<span class="dv">50</span>, <span class="dv">400</span>], <span class="st">"tempo"</span>] <span class="op">=</span> [<span class="fl">300.0</span>, <span class="fl">280.0</span>]  <span class="co"># 2 tempos imposibles</span></span>
+<span id="cb77-7"><a href="#cb77-7" aria-hidden="true" tabindex="-1"></a>extra <span class="op">=</span> sucio2.iloc[[<span class="dv">11</span>, <span class="dv">12</span>, <span class="dv">13</span>, <span class="dv">14</span>]]            <span class="co"># 4 duplicados</span></span>
+<span id="cb77-8"><a href="#cb77-8" aria-hidden="true" tabindex="-1"></a>sucio2 <span class="op">=</span> pd.concat([sucio2, extra], ignore_index<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb77-9"><a href="#cb77-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb77-10"><a href="#cb77-10" aria-hidden="true" tabindex="-1"></a>parte2 <span class="op">=</span> parte_de_averias(sucio2, CLAVE)</span>
+<span id="cb77-11"><a href="#cb77-11" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> clave, valor <span class="kw">in</span> parte2.items():</span>
+<span id="cb77-12"><a href="#cb77-12" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(clave, <span class="st">"-&gt;"</span>, valor)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>filas_brutas -&gt; 3355
+huecos -&gt; 5
+duplicados -&gt; 4
+imposibles -&gt; 5
+atipicos -&gt; 24
+filas_limpias -&gt; 3341</code></pre>
+<p>La <em>misma</em> función, sin tocar una coma, ha diagnosticado un catálogo distinto. Cuenta los 5 huecos y los 4 duplicados que pusimos, y reporta 5 imposibles: los 2 tempos absurdos (300 y 280 BPM) que metimos <em>más</em> las 3 canciones rotas de tempo 0 que el catálogo ya traía de fábrica. Eso es lo que separa un truco de una herramienta: un truco sirve para el ejemplo del libro; una herramienta sirve para el problema que te encuentres. Tu cazador ya es de los segundos.</p>
+<section id="lo-lograste-nivel-jefe" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="lo-lograste-nivel-jefe">¿Lo lograste? (nivel jefe)</h3>
+<p>El jefe también se comprueba. Esta celda verifica de una vez que el cazador contó bien las averías del <em>segundo</em> catálogo —las que pusimos (5 huecos, 4 duplicados) y los 5 imposibles totales—:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb79" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb79-1"><a href="#cb79-1" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> parte2[<span class="st">"huecos"</span>] <span class="op">==</span> <span class="dv">5</span>, <span class="st">"El cazador falla con los huecos."</span></span>
+<span id="cb79-2"><a href="#cb79-2" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> parte2[<span class="st">"imposibles"</span>] <span class="op">==</span> <span class="dv">5</span>, <span class="st">"El cazador falla con el rango."</span></span>
+<span id="cb79-3"><a href="#cb79-3" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> parte2[<span class="st">"duplicados"</span>] <span class="op">==</span> <span class="dv">4</span>, <span class="st">"El cazador falla con la clave."</span></span>
+<span id="cb79-4"><a href="#cb79-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Cazador validado. Sirve para cualquier catalogo."</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>Cazador validado. Sirve para cualquier catalogo.</code></pre>
+<p>Tres guardianes, un solo mensaje de victoria. Si callan, tu cazador es sólido: no lo crees porque «funcionó una vez», lo sabes porque lo comprobaste con un caso nuevo. Ese es, en miniatura, el oficio entero —y la razón por la que un analista duerme tranquilo—.</p>
+</section>
+</section>
+<section id="retos-elige-tu-nivel" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="retos-elige-tu-nivel">Retos: elige tu nivel</h2>
+<p>Ahora te toca a ti. Los retos suben de dificultad: <span class="math inline">\(\star\)</span> es imprescindible, <span class="math inline">\(\star\star\)</span> te reta y <span class="math inline">\(\star\star\star\)</span> es de jefe. Haz al menos todas las de una estrella; sube hasta donde te apetezca. En todas, la regla nueva de la misión: <strong>cuenta antes y después</strong>.</p>
+<ul>
+<li><p>★ <strong>Otra semilla, otro sabotaje.</strong> Cambia la semilla 42 por tu número favorito y vuelve a romper el catálogo. Antes de ejecutar, apuesta: ¿seguirá teniendo 3354 filas? ¿Caerán los huecos en otras pistas? Ejecuta y comprueba.</p></li>
+<li><p>★ <strong>Cuenta huecos tú.</strong> Sin mirar el parte, escribe la línea que cuenta los huecos de <code>sucio</code> y comprueba que da 8. Pista: <code>isna</code> y <code>sum</code>.</p></li>
+<li><p>★ <strong>Un imposible más.</strong> Mete un centinela 9999 en el tempo de una pista cualquiera con <code>sucio.loc[...] = 9999</code> y comprueba que el filtro de imposibles ahora caza cuatro en vez de tres.</p></li>
+<li><p>★ <strong>La valla baja.</strong> Explica en tu bitácora, con tus palabras, por qué la valla baja (40,1) no atrapa ninguna canción y qué significa eso para los atípicos por debajo.</p></li>
+<li><p>★★ <strong>Tapar en vez de tirar.</strong> Repite la cadena de limpieza pero, en lugar de <code>dropna</code>, tapa los huecos con la mediana de cada género (<code>groupby</code> <span class="math inline">\(+\)</span> <code>transform</code> <span class="math inline">\(+\)</span> <code>fillna</code>). ¿Cuántas filas limpias quedan ahora? ¿Por qué es distinto?</p></li>
+<li><p>★★ <strong>Mueve la valla.</strong> Cambia el <span class="math inline">\(1{,}5\)</span> de las vallas por un <span class="math inline">\(3\)</span> (las vallas «de casos extremos»). Antes de ejecutar, apuesta: ¿saldrán menos de 24 atípicos? Comprueba.</p></li>
+<li><p>★★ <strong>Quién gana el conflicto.</strong> En el duplicado conflictivo de <code>Hold On</code> (119,9 frente a 95,0), usa <code>drop_duplicates(subset=CLAVE, keep="last")</code> y mira qué tempo sobrevive ahora. Explica cuándo tendría sentido quedarse con el último.</p></li>
+<li><p>★★ <strong>El tempo cero con lupa.</strong> Saca las tres canciones de tempo 0. Dos son ruido blanco del género <code>sleep</code>. ¿Es un error o una medición honesta que un ruido no tenga ritmo? Escríbelo.</p></li>
+<li><p>★★ <strong>Marca, no borres.</strong> Añade a la tabla limpia una columna <code>imposible</code> y otra <code>atipico</code> de verdaderos y falsos, sin tirar ninguna fila. Cuenta cuántos <code>True</code> hay en cada una.</p></li>
+<li><p>★★★ <strong>El jefe: cazador de dos rasgos.</strong> Amplía <code>parte_de_averias</code> para que cace también los imposibles de <code>duration_ms</code> (otro rango físico: mayor que 0 y, digamos, menor que quince minutos). Pista: el rango de cada columna es distinto.</p></li>
+<li><p>★★★ <strong>El jefe: por género.</strong> Calcula las vallas de Tukey <em>por género</em> con <code>groupby</code> para tres géneros a tu gusto. ¿Salen las mismas vallas para los tres? ¿Por qué importa no mezclarlos?</p></li>
+<li><p>★★★ <strong>El jefe final en miniatura.</strong> Escribe una función <code>catalogo_limpio(df)</code> que devuelva la tabla limpia <em>con</em> una columna <code>atipico</code> marcada (sin borrar las rápidas) y una celda <code>assert</code> que compruebe que no quedan huecos ni imposibles, pero sí las atípicas marcadas.</p></li>
+</ul>
+<p><em>¿Te has atascado?</em> En el apéndice&nbsp;C tienes, para cada reto, primero una pista y solo después la solución. Pero el pacto es este: entra ahí <em>después</em> de haberlo intentado de verdad.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Para saber más: el contrato de datos">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Para saber más: el contrato de datos
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Cuando un proyecto se pone serio, la caza deja de ser manual: se escribe un <strong>contrato de datos</strong> —una lista de reglas que los datos <em>deben</em> cumplir— y una máquina lo comprueba en cada carga. «La columna <code>tempo</code> es un número entre 0 y 250», «la <code>popularity</code> va de 0 a 100», «la <code>duration_ms</code> es mayor que cero», «no hay dos filas con la misma clave (<code>track_name</code>, <code>artists</code>, <code>track_genre</code>)». Si un dato rompe el contrato, salta una alarma antes de que ensucie ningún análisis. En Python, bibliotecas como <code>pandera</code> dejan escribir ese contrato en pocas líneas. Es la versión adulta de lo que has hecho hoy a mano: en vez de cazar los fallos uno a uno, declaras cómo son los datos buenos y dejas que la máquina vigile la puerta.</p>
+</div>
+</div>
+</section>
+<section id="tu-caja-de-herramientas" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="tu-caja-de-herramientas">Tu caja de herramientas</h2>
+<p>Mira todo lo que sabes cazar ahora y hace unas páginas no sabías. Pega esta chuleta en la bitácora y vuelve a ella cuando dudes.</p>
+<ul>
+<li><p><strong>Huecos:</strong> <code>df["col"].isna()</code> (¿vacía?), <code>.isna().sum()</code> (cuántos), <code>df[df["col"].isna()]</code> (cuáles).</p></li>
+<li><p><strong>Tapar huecos:</strong> <code>fillna(valor)</code> (con un número), <code>groupby(...).transform(...)</code> (con la mediana del género). O <code>dropna</code> para tirarlos.</p></li>
+<li><p><strong>Duplicados:</strong> define la <code>CLAVE</code> natural, <code>duplicated(subset=CLAVE)</code> (cuenta), <code>drop_duplicates(subset=CLAVE)</code> (quita). <code>keep=False</code> marca todas las apariciones.</p></li>
+<li><p><strong>Imposibles:</strong> rango físico con una máscara, <code>df[(df["col"] &lt;= 0) | (df["col"] &gt; alto)]</code>, o filtrar con <code>.query("0 &lt; col &lt;= 250")</code>.</p></li>
+<li><p><strong>Atípicos (Tukey):</strong> <code>q1, q3 = col.quantile([0.25, 0.75])</code>, <code>iqr = q3 - q1</code>, vallas en <code>q1 - 1.5*iqr</code> y <code>q3 + 1.5*iqr</code>.</p></li>
+<li><p><strong>Marcar sin borrar:</strong> <code>df["atipico"] = (col &lt; baja) | (col &gt; alta)</code>.</p></li>
+<li><p><strong>Cadena de limpieza:</strong> encadena <code>.drop_duplicates(...).dropna(...).query(...)</code> y <strong>cuenta antes y después</strong>.</p></li>
+<li><p><strong>Comprobar:</strong> <code>assert parte["huecos"] == 8</code>.</p></li>
+</ul>
+<p>No memorices la lista: úsala. La memoria viene sola de tanto cazar.</p>
+</section>
+<section id="cuando-quieras-ir-en-serio" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="cuando-quieras-ir-en-serio">Cuando quieras ir en serio</h2>
+<p>Todo esto lo has hecho a mano, cazando fallo por fallo, y para aprender es perfecto —ahora entiendes lo que ocurre por dentro—. En un proyecto grande, el oficio va un paso más allá, y el puente hacia ese mundo es el volumen adulto del que nace este libro. Allí verás que la limpieza se <strong>automatiza</strong> con contratos de datos que vigilan cada carga; que la decisión de imputar se toma con más cuidado —la <em>imputación múltiple</em> rellena un hueco varias veces para no esconder la incertidumbre del relleno—; que hay recetas de atípicos más robustas que la <span class="math inline">\(z\)</span> escolar, basadas en la mediana <span class="citation" data-cites="leys2013mad">[@leys2013mad]</span>; y que el catálogo completo —114 000 pistas— trae sus propias trampas: géneros mezclados, rasgos en otras escalas, mediciones que el análisis ya marcó como dudosas. No lo necesitas para las próximas misiones. Pero está ahí, y ahora tienes la intuición para entenderlo.</p>
+<p>Hay una idea de esta misión que no caduca nunca, y es la que de verdad te llevas: <strong>limpiar no es aplicar una receta, es tomar decisiones que puedes defender</strong>. Cualquiera aprende en diez minutos a teclear <code>dropna</code> y <code>drop_duplicates</code>; lo difícil —y lo valioso— es saber qué es un duplicado en <em>tus</em> datos, por qué falta un hueco antes de taparlo, qué valor es imposible según la física del problema y cuándo una pista rápida es una avería o una canción de verdad. Esas preguntas no las contesta pandas: las contestas tú, con conocimiento del asunto. Por eso un buen cazador de datos no es el que más órdenes se sabe, sino el que, ante cada baja de su cadena de limpieza, puede mirar a los ojos y decir por qué la tiró. Guarda tu bitácora: el día que alguien dude de uno de tus números, esas notas serán tu defensa.</p>
+<p><strong>Misión 4 completada.</strong> Insignia <strong>cazador de atípicos</strong>, desbloqueada. Has aprendido por qué los datos vienen sucios, has cazado las cuatro clases de avería —huecos, duplicados, imposibles y atípicos—, has dejado el catálogo limpio con las cuentas cuadradas y has fabricado un cazador que sirve para cualquier tabla. En la Misión 5 dejaremos de contar y empezaremos a <em>pintar</em>: convertiremos este catálogo limpio en figuras y en el sonido de cada género. Los datos ya están sanos; ahora vamos a hacerlos hermosos.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./mis03.html" class="pagination-link" aria-label="Misión 3. Interroga el catálogo">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Misión 3. Interroga el catálogo</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./mis05.html" class="pagination-link" aria-label="Misión 5. Dibuja el sonido">
+        <span class="nav-page-text">Misión 5. Dibuja el sonido</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 Manuel Muñoz Plá · Edición web bajo licencia <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es">CC BY-NC-ND 4.0</a> (uso académico con atribución; sin uso comercial ni obras derivadas) · El código va aparte bajo licencia MIT</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

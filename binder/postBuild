@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Los cuadernos ejecutables se versionan en cuadernos/*.ipynb (para que Colab
+# los abra sin depender de un build), emparejados con su fuente diffable en
+# src/*.py (jupytext:percent, ver jupytext.toml). postBuild los resincroniza
+# aquí como red de seguridad, por si algún par quedó desactualizado, y
+# precarga el catálogo para que la sesión no dependa de la red.
+set -euo pipefail
+jupytext --sync cuadernos/*.ipynb
+cp data/musica.csv cuadernos/musica.csv
+echo "cuadernos sincronizados y musica.csv precargado"

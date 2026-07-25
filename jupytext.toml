@@ -1,0 +1,6 @@
+# Empareja cada cuadernos/misionNN.ipynb con su fuente diffable
+# src/misionNN.py (formato jupytext:percent). "jupytext --sync" mantiene
+# ambos alineados; el .py es la fuente que se revisa en un diff de git.
+[formats]
+"cuadernos/" = "ipynb"
+"src/" = "py:percent"

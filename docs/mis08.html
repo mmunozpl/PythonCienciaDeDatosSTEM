@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Misión 8. Protege tu huella – Ciencia de Datos para futuros científicos</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./mis09.html" rel="next">
+<link href="./mis07.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-c51ee271f6426d8ddbbd81f2fce6c0c5.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./mis08.html">Misión 8. Protege tu huella</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Ciencia de Datos para futuros científicos</a> 
+        <div class="sidebar-tools-main">
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Alternar modo lector">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Buscar"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Inicio</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mis01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Misión 1. Enciende la máquina</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mis02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Misión 2. Trae la música</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mis03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Misión 3. Interroga el catálogo</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mis04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Misión 4. Caza lo roto</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mis05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Misión 5. Dibuja el sonido</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mis06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Misión 6. Mide sin engañarte</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mis07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Misión 7. Enseña a predecir</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mis08.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Misión 8. Protege tu huella</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mis09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Misión 9. Tu propio análisis</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">En esta misión</h2>
+   
+  <ul>
+  <li><a href="#el-encargo" id="toc-el-encargo" class="nav-link active" data-scroll-target="#el-encargo">El encargo</a></li>
+  <li><a href="#la-herramienta" id="toc-la-herramienta" class="nav-link" data-scroll-target="#la-herramienta">La herramienta</a>
+  <ul class="collapse">
+  <li><a href="#qué-es-una-huella-digital" id="toc-qué-es-una-huella-digital" class="nav-link" data-scroll-target="#qué-es-una-huella-digital">Qué es una huella digital</a></li>
+  <li><a href="#un-día-lleno-de-migas" id="toc-un-día-lleno-de-migas" class="nav-link" data-scroll-target="#un-día-lleno-de-migas">Un día lleno de migas</a></li>
+  <li><a href="#por-qué-quieren-tus-migas" id="toc-por-qué-quieren-tus-migas" class="nav-link" data-scroll-target="#por-qué-quieren-tus-migas">¿Por qué quieren tus migas?</a></li>
+  <li><a href="#el-juego-cuántas-pistas-para-adivinar-quién-eres" id="toc-el-juego-cuántas-pistas-para-adivinar-quién-eres" class="nav-link" data-scroll-target="#el-juego-cuántas-pistas-para-adivinar-quién-eres">El juego: ¿cuántas pistas para adivinar quién eres?</a></li>
+  <li><a href="#una-pista-sola-no-te-delata" id="toc-una-pista-sola-no-te-delata" class="nav-link" data-scroll-target="#una-pista-sola-no-te-delata">Una pista sola no te delata</a></li>
+  <li><a href="#el-embudo-la-multitud-se-encoge-pista-a-pista" id="toc-el-embudo-la-multitud-se-encoge-pista-a-pista" class="nav-link" data-scroll-target="#el-embudo-la-multitud-se-encoge-pista-a-pista">El embudo: la multitud se encoge pista a pista</a></li>
+  <li><a href="#cuenta-cuánta-gente-queda-al-descubierto" id="toc-cuenta-cuánta-gente-queda-al-descubierto" class="nav-link" data-scroll-target="#cuenta-cuánta-gente-queda-al-descubierto">Cuenta cuánta gente queda al descubierto</a></li>
+  <li><a href="#pueblo-pequeño-más-peligro" id="toc-pueblo-pequeño-más-peligro" class="nav-link" data-scroll-target="#pueblo-pequeño-más-peligro">Pueblo pequeño, más peligro</a></li>
+  <li><a href="#cuando-alguien-te-saca-las-pistas" id="toc-cuando-alguien-te-saca-las-pistas" class="nav-link" data-scroll-target="#cuando-alguien-te-saca-las-pistas">Cuando alguien te saca las pistas</a></li>
+  <li><a href="#la-cookie-por-qué-rechazarla-no-borra-tu-huella" id="toc-la-cookie-por-qué-rechazarla-no-borra-tu-huella" class="nav-link" data-scroll-target="#la-cookie-por-qué-rechazarla-no-borra-tu-huella">La cookie: por qué rechazarla no borra tu huella</a></li>
+  <li><a href="#tu-dirección-en-internet-la-ip" id="toc-tu-dirección-en-internet-la-ip" class="nav-link" data-scroll-target="#tu-dirección-en-internet-la-ip">Tu dirección en internet: la IP</a></li>
+  <li><a href="#tu-cara-y-tu-salud-datos-especiales" id="toc-tu-cara-y-tu-salud-datos-especiales" class="nav-link" data-scroll-target="#tu-cara-y-tu-salud-datos-especiales">Tu cara y tu salud: datos especiales</a></li>
+  <li><a href="#la-foto-habla-por-detrás" id="toc-la-foto-habla-por-detrás" class="nav-link" data-scroll-target="#la-foto-habla-por-detrás">La foto habla por detrás</a></li>
+  <li><a href="#cómo-protegerte-la-defensa" id="toc-cómo-protegerte-la-defensa" class="nav-link" data-scroll-target="#cómo-protegerte-la-defensa">Cómo protegerte: la defensa</a></li>
+  <li><a href="#los-permisos-quién-mira-por-tu-ventana" id="toc-los-permisos-quién-mira-por-tu-ventana" class="nav-link" data-scroll-target="#los-permisos-quién-mira-por-tu-ventana">Los permisos: quién mira por tu ventana</a></li>
+  <li><a href="#internet-no-olvida-aunque-le-des-a-borrar" id="toc-internet-no-olvida-aunque-le-des-a-borrar" class="nav-link" data-scroll-target="#internet-no-olvida-aunque-le-des-a-borrar">Internet no olvida (aunque le des a borrar)</a></li>
+  </ul></li>
+  <li><a href="#la-victoria" id="toc-la-victoria" class="nav-link" data-scroll-target="#la-victoria">La victoria</a>
+  <ul class="collapse">
+  <li><a href="#lo-lograste" id="toc-lo-lograste" class="nav-link" data-scroll-target="#lo-lograste">¿Lo lograste?</a></li>
+  <li><a href="#la-bitácora-del-analista" id="toc-la-bitácora-del-analista" class="nav-link" data-scroll-target="#la-bitácora-del-analista">La bitácora del analista</a></li>
+  </ul></li>
+  <li><a href="#sube-de-nivel-reduce-tu-huella-de-verdad" id="toc-sube-de-nivel-reduce-tu-huella-de-verdad" class="nav-link" data-scroll-target="#sube-de-nivel-reduce-tu-huella-de-verdad">Sube de nivel: reduce tu huella de verdad</a>
+  <ul class="collapse">
+  <li><a href="#revisa-tus-hábitos" id="toc-revisa-tus-hábitos" class="nav-link" data-scroll-target="#revisa-tus-hábitos">Revisa tus hábitos</a></li>
+  </ul></li>
+  <li><a href="#sube-otra-vez-tu-retrato-a-partir-de-migas" id="toc-sube-otra-vez-tu-retrato-a-partir-de-migas" class="nav-link" data-scroll-target="#sube-otra-vez-tu-retrato-a-partir-de-migas">Sube otra vez: tu retrato a partir de migas</a></li>
+  <li><a href="#el-jefe-de-parte-tu-escudo-de-privacidad" id="toc-el-jefe-de-parte-tu-escudo-de-privacidad" class="nav-link" data-scroll-target="#el-jefe-de-parte-tu-escudo-de-privacidad">El jefe de parte: tu escudo de privacidad</a>
+  <ul class="collapse">
+  <li><a href="#lo-lograste-nivel-jefe" id="toc-lo-lograste-nivel-jefe" class="nav-link" data-scroll-target="#lo-lograste-nivel-jefe">¿Lo lograste? (nivel jefe)</a></li>
+  </ul></li>
+  <li><a href="#retos-elige-tu-nivel" id="toc-retos-elige-tu-nivel" class="nav-link" data-scroll-target="#retos-elige-tu-nivel">Retos: elige tu nivel</a></li>
+  <li><a href="#tu-caja-de-herramientas" id="toc-tu-caja-de-herramientas" class="nav-link" data-scroll-target="#tu-caja-de-herramientas">Tu caja de herramientas</a></li>
+  <li><a href="#el-guardián-no-vigila" id="toc-el-guardián-no-vigila" class="nav-link" data-scroll-target="#el-guardián-no-vigila">El guardián no vigila</a></li>
+  <li><a href="#cuando-quieras-ir-en-serio" id="toc-cuando-quieras-ir-en-serio" class="nav-link" data-scroll-target="#cuando-quieras-ir-en-serio">Cuando quieras ir en serio</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Misión 8. Protege tu huella</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><a href="https://colab.research.google.com/github/mmunozpl/PythonCienciaDeDatosSTEM/blob/main/cuadernos/mision08.ipynb" class="btn btn-primary btn-sm" role="button">▶ Abrir en Colab</a> <a href="https://mybinder.org/v2/gh/mmunozpl/PythonCienciaDeDatosSTEM/main?labpath=cuadernos%2Fmision08.ipynb" class="btn btn-secondary btn-sm" role="button">▶ Ejecutar en Binder</a></p>
+<div class="callout callout-style-default callout-note callout-titled" title="El primer arranque de Binder tarda unos minutos">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>El primer arranque de Binder tarda unos minutos
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Colab abre en segundos. Binder, la primera vez, construye el entorno en la nube (10-20 min) y luego queda en caché.</p>
+</div>
+</div>
+</div>
+<blockquote class="blockquote">
+<p><em>Misión 8. Encargo: «descubre tu huella de escucha y defiéndete».<br>
+Victoria: tu huella medida, y cómo reducirla.<br>
+Insignia en juego: <strong>guardián de la huella</strong>.</em></p>
+</blockquote>
+<section id="el-encargo" class="level2">
+<h2 class="anchored" data-anchor-id="el-encargo">El encargo</h2>
+<p>Durante siete misiones has seguido la música: la trajiste del catálogo, la interrogaste, la limpiaste, dibujaste su sonido, lo mediste y hasta enseñaste a una máquina a adivinar el género por el oído. Todo ese rato el dato hablaba de las canciones. Hoy la misión da un giro que quizá no esperabas: el dato eres <strong>tú</strong>. Cada vez que tocas el móvil —abres una aplicación, das al play, saltas una canción, subes una foto, aceptas un aviso sin leerlo— dejas una miga. Una sola miga no es nada. Pero las migas se acumulan, y juntas dibujan un rastro: tu <strong>huella digital</strong>. Este es el encargo de la Misión 8: <strong>descubrir tu propia huella —empezando por tu huella de escucha— y aprender a defenderte</strong>.</p>
+<p>Y hay una miga que en esta misión es la protagonista: tu <strong>historial de escucha</strong>. Cada canción que pones, que repites o que saltas a los tres segundos queda anotada, y de esa lista un programa deduce mucho más de ti de cuanto imaginas. Tu forma de escuchar es una huella tan tuya como la de tu pulgar —y la recomendación que te sirve cada día es la prueba de que alguien la está leyendo—.</p>
+<p>Conviene decir desde la primera línea qué clase de misión es esta, porque se puede malentender. <strong>Es un escudo, no una lupa.</strong> Cuanto aprendas aquí sirve para dos cosas y solo dos: protegerte a ti y respetar a los demás. Vas a entender cómo un puñado de datos aparentemente inofensivos puede señalar a una persona —y por eso mismo vas a aprender a dar menos pistas y a cuidar las de la gente que te rodea—. En ningún momento se trata de averiguar cosas de nadie, ni de espiar la lista de reproducción de otra persona. Un guardián protege; no vigila. Si algo de esta misión te tienta a usarlo contra alguien, has entendido la letra y no la música: vuelve a este párrafo.</p>
+<section id="por-qué-te-importa." class="level5">
+<h5 class="anchored" data-anchor-id="por-qué-te-importa.">Por qué te importa.</h5>
+<p>No hace falta tener «algo que ocultar» para querer una puerta con pestillo. La privacidad no es esconderse: es decidir tú quién sabe qué de ti, y cuándo. Una foto tonta de hoy puede seguir en un servidor dentro de diez años, cuando pidas tu primer trabajo. Un dato suelto —tu barrio, tu edad, el grupo que escuchas en bucle— no dice quién eres; tres o cuatro juntos, sí. Y hay datos que no puedes cambiar nunca, como tu cara. Saber esto no es para asustarte, es para darte el mando. Al final de la misión no tendrás miedo: tendrás <strong>control</strong>, que es justo lo contrario.</p>
+</section>
+<section id="un-cambio-de-mirada." class="level5">
+<h5 class="anchored" data-anchor-id="un-cambio-de-mirada.">Un cambio de mirada.</h5>
+<p>Durante toda la campaña has estado del lado de quien analiza los datos: tú eras el que contaba, medía y predecía, y la música era el material analizado. Hoy te pones, por un rato, del otro lado —el del dato—, y eso te enseña la lección más importante del oficio: detrás de cada fila de una tabla hay una persona. Cuando en el futuro manejes datos de gente de verdad —y si sigues en esto, lo harás—, recordarás qué se siente estar en esa fila, y los tratarás con el cuidado con el que te gustaría que trataran los tuyos. Aprender a protegerte es, a la vez, aprender a no dañar a nadie. Las dos caras de la misma moneda.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Para saber más: eso de «no tengo nada que ocultar»">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Para saber más: eso de «no tengo nada que ocultar»
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Habrás oído —quizá lo has pensado— que la privacidad solo le importa a quien esconde algo malo. Es una trampa, y vale la pena desmontarla. Cierras la puerta del baño no porque hagas nada prohibido, sino porque hay momentos que son tuyos. Echas la cortina no porque trames algo, sino porque tu casa es tu casa. La privacidad no va de ocultar; va de <strong>elegir</strong>: decidir tú quién entra en tu vida y hasta dónde. Además, «no tengo nada que ocultar» suele significar «nada que ocultar <em>hoy</em>, a <em>esta</em> gente». Pero tus datos duran, y el mundo cambia: algo hoy inofensivo mañana puede usarse en tu contra por alguien en quien no habías pensado. Proteger tu privacidad no es un acto de sospecha; es un acto de libertad —y también de solidaridad, porque cuanta más gente la defiende, más normal y más segura es para todos—.</p>
+</div>
+</div>
+</section>
+<section id="el-mapa-de-la-misión." class="level5">
+<h5 class="anchored" data-anchor-id="el-mapa-de-la-misión.">El mapa de la misión.</h5>
+<p>Como siempre, no saltamos a la victoria: la construimos por piezas, y cada pieza es una micro-victoria que puedes enseñar. Este es el recorrido:</p>
+<ol type="1">
+<li><p>Entender qué es una <strong>huella digital</strong>: la que dejas queriendo y la que dejas sin darte cuenta.</p></li>
+<li><p>Jugar a <strong>«¿cuántas pistas hacen falta para adivinar quién eres?»</strong> con un grupo inventado de perfiles de escucha.</p></li>
+<li><p>Ver cómo la multitud en la que te escondes <strong>se encoge</strong> pista a pista, hasta dejarte a ti solo.</p></li>
+<li><p>Medir cuánta gente <strong>queda al descubierto</strong> y contarlo en su moneda: los <strong>bits</strong>.</p></li>
+<li><p>Descubrir qué es una <strong>cookie</strong> y por qué rechazarla no borra tu huella.</p></li>
+<li><p>Entender por qué tu <strong>cara</strong> y tu <strong>salud</strong> son datos especiales.</p></li>
+<li><p>Salir con una lista concreta de <strong>hábitos de autoprotección</strong> —y de respeto a los demás—.</p></li>
+</ol>
+<p>La regla de oro de esta misión no es «predice antes de ejecutar» como en las anteriores, sino una hermana suya: <strong>piensa antes de subir</strong>. Vamos allá.</p>
+</section>
+</section>
+<section id="la-herramienta" class="level2">
+<h2 class="anchored" data-anchor-id="la-herramienta">La herramienta</h2>
+<section id="qué-es-una-huella-digital" class="level3">
+<h3 class="anchored" data-anchor-id="qué-es-una-huella-digital">Qué es una huella digital</h3>
+<p>Una <strong>huella digital</strong> es el rastro de datos que dejas al usar internet. Tiene dos mitades, y conviene distinguirlas porque se defienden de forma distinta.</p>
+<p>La primera es la <strong>huella activa</strong>: todo aquello que subes <em>a propósito</em>. Una foto, un comentario, un «me gusta», tu biografía, la lista de reproducción que haces pública. La dejas tú, con tus manos, y por eso es la más fácil de controlar: depende de qué decidas publicar. La segunda es la <strong>huella pasiva</strong>: el rastro que dejas <em>sin darte cuenta</em>. Qué móvil usas, desde qué red te conectas, a qué hora, cuántos segundos escuchas cada canción antes de saltarla, qué botones pulsas. No la escribes tú; la recogen los programas mientras los usas. Es silenciosa, y por eso es la más traicionera: no puedes borrar un rastro que no sabías que estabas dejando.</p>
+<p>Piénsalo como un paseo por la nieve. La huella activa son los muñecos que construyes a la vista de todos; la pasiva, las pisadas que vas dejando sin mirar atrás. Cualquiera que llegue después puede leer por dónde has pasado, aunque tú ya no estés. La buena noticia es que, con esta misión, vas a saber pisar más ligero.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Para saber más: el dato que no diste tú">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Para saber más: el dato que no diste tú
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Hay una tercera capa, todavía más silenciosa: la huella que dejan <em>otros</em> sobre ti. Cuando alguien sube una foto de grupo y te etiqueta, o guarda tu número en su agenda, o menciona en qué instituto estudias, está añadiendo migas a <em>tu</em> rastro sin que tú toques nada. Por eso la privacidad es un pacto de ida y vuelta: la tuya depende en parte de los demás, y la de los demás depende en parte de ti. Cuidar la huella ajena —preguntar antes de subir una foto en la que sale otra persona— no es solo buena educación; es la misma regla que te protege a ti, mirada desde el otro lado.</p>
+</div>
+</div>
+</section>
+<section id="un-día-lleno-de-migas" class="level3">
+<h3 class="anchored" data-anchor-id="un-día-lleno-de-migas">Un día lleno de migas</h3>
+<p>Para que la huella deje de ser una idea abstracta, sigamos un día cualquiera y contemos las migas. Suena la alarma y desbloqueas el móvil: el sistema anota la hora exacta a la que te despiertas. Abres una aplicación de mensajes: le llega que estás en línea, desde qué red y con qué aparato. De camino a clase, el móvil se engancha solo a las redes de siempre, y cada enganche deja constancia de por dónde pasas. En clase buscas una duda: el buscador guarda tu pregunta y la hora. Al salir pones música para el camino: la aplicación anota qué canciones repites, cuáles saltas a los tres segundos y a qué hora subes el volumen —y con ese goteo deduce tu ánimo y si vas solo o acompañado—. Antes de dormir subes una foto: se va con la fecha, a veces con el lugar, y con tu cara dentro.</p>
+<p>Cuenta las migas de ese día: la hora de despertar, la red desde la que hablas, el recorrido de casa a clase, tus dudas, tu sesión de música, tu foto con hora y sitio. Ninguna te delata sola. Pero fíjate en su suma: un mapa bastante fiel de quién eres, dónde estás y qué te importa, dibujado sin que tú te lo propusieras. Eso es una huella digital de un solo día. Multiplícalo por trescientos sesenta y cinco, por todos los años que llevas con móvil, y entiendes por qué esto merece una misión entera. La buena noticia sigue en pie: casi todas esas migas se pueden pisar más flojo, y vas a aprender cómo.</p>
+</section>
+<section id="por-qué-quieren-tus-migas" class="level3">
+<h3 class="anchored" data-anchor-id="por-qué-quieren-tus-migas">¿Por qué quieren tus migas?</h3>
+<p>Antes de defenderte conviene saber de quién y de qué. No hay un malo de película detrás de cada aplicación; hay, sobre todo, un <strong>negocio</strong>. Muchas aplicaciones son gratis, y algo tienen que cobrar: cobran, muchas veces, tu atención y tus datos. Con las migas que dejas —y tu historial de escucha es de las más jugosas— construyen un <strong>perfil</strong> tuyo: qué te gusta, qué te preocupa, a qué horas estás disponible, qué te haría pulsar «comprar». Y aquí está la idea que da sentido a toda la misión: <strong>la recomendación que te sirven no es magia, es inferencia</strong>. De qué escuchas, cuándo y cuánto, un programa deduce cosas que nunca le contaste —tu edad aproximada, tu estado de ánimo, si estás estudiando, si esta noche estás solo—, y la lista de canciones que te sugiere es solo la punta visible de todo cuanto ya ha adivinado. Por eso tu forma de escuchar es una huella: no por las canciones en sí, sino por su manera de retratarte. De ahí el dicho: «si el producto es gratis, el producto eres tú».</p>
+<p>Que sea un negocio y no un complot no lo hace inofensivo. Un perfil detallado de una persona menor de edad es justo el dato que la ley protege con más cuidado, y es algo que a ti te interesa controlar: no porque tengas nada que esconder, sino porque decidir quién te conoce y cuánto es parte de crecer libre. No hace falta que declares la guerra a las aplicaciones ni que tires el móvil —eso ni es posible ni es el objetivo—. Basta con jugar con las cartas al pecho: usar la música que te gusta, sí, pero sabiendo qué regalas y eligiendo regalar menos. Esa es la actitud del guardián: ni miedo ni descuido, sino <strong>control</strong>.</p>
+</section>
+<section id="el-juego-cuántas-pistas-para-adivinar-quién-eres" class="level3">
+<h3 class="anchored" data-anchor-id="el-juego-cuántas-pistas-para-adivinar-quién-eres">El juego: ¿cuántas pistas para adivinar quién eres?</h3>
+<p>Aquí está la idea más importante de toda la misión, y la vamos a descubrir jugando. El juego es este: yo pienso en una persona de un grupo, y tú tienes que adivinar quién es. Para ayudarte te doy <strong>pistas</strong>, de una en una: «le va tal género», «escucha tantas horas al día», «su artista favorito es tal». La pregunta del juego no es «¿quién es?», sino algo más fino: <strong>¿cuántas pistas necesitas para quedarte con una sola persona?</strong>. La respuesta te va a sorprender —y es la clave para entender tu propia huella—.</p>
+<p>Para jugar de verdad necesitamos un grupo. No vamos a usar personas reales —eso sería justo lo contrario de esta misión—: vamos a <strong>inventarlo</strong> entero con el ordenador. Imagina la cola de un concierto pequeño, o un instituto grande: <strong>600 personas</strong> que no existen, cada una con un <em>perfil de escucha</em> fabricado al azar —su género favorito, cuánto escucha al día, su artista favorito y su tema estrella (esa canción que repite sin parar)—. Como siempre en esta campaña, fijamos la semilla del azar (el 42) para que a ti te salga exactamente lo mismo que aquí: nadie real, y todo reproducible.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> collections <span class="im">import</span> Counter</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">42</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>N <span class="op">=</span> <span class="dv">600</span>   <span class="co"># perfiles de escucha inventados (nadie real)</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>GENEROS <span class="op">=</span> [<span class="st">"pop"</span>, <span class="st">"rock"</span>, <span class="st">"reggaeton"</span>, <span class="st">"indie"</span>, <span class="st">"clasica"</span>, <span class="st">"jazz"</span>]</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>FRANJAS <span class="op">=</span> [<span class="st">"hasta 1 h"</span>, <span class="st">"1 a 2 h"</span>, <span class="st">"2 a 4 h"</span>, <span class="st">"mas de 4 h"</span>]</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>ARTISTAS <span class="op">=</span> [<span class="st">"Aurora"</span>, <span class="st">"Kobalt"</span>, <span class="st">"Lumen"</span>, <span class="st">"Marea"</span>, <span class="st">"Neon"</span>, <span class="st">"Orfeo"</span>,</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>            <span class="st">"Pulso"</span>, <span class="st">"Quetzal"</span>, <span class="st">"Ritmo"</span>, <span class="st">"Selva"</span>, <span class="st">"Tundra"</span>, <span class="st">"Vela"</span>]</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>generos <span class="op">=</span> rng.choice(GENEROS, N)        <span class="co"># genero favorito</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>escuchas <span class="op">=</span> rng.choice(FRANJAS, N)       <span class="co"># cuanto escucha al dia</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>artistas <span class="op">=</span> rng.integers(<span class="dv">1</span>, <span class="dv">13</span>, N)       <span class="co"># artista favorito (uno de 12)</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>canciones <span class="op">=</span> rng.integers(<span class="dv">1</span>, <span class="dv">29</span>, N)      <span class="co"># tema estrella (uno de 28)</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Perfiles de escucha en el grupo:"</span>, N)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">3</span>):</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"perfil </span><span class="sc">{</span>i<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>generos[i]<span class="sc">}</span><span class="ss">, </span><span class="sc">{</span>escuchas[i]<span class="sc">}</span><span class="ss">/dia, "</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"artista </span><span class="sc">{</span>ARTISTAS[artistas[i]<span class="op">-</span><span class="dv">1</span>]<span class="sc">}</span><span class="ss">, tema estrella #</span><span class="sc">{</span>canciones[i]<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>Perfiles de escucha en el grupo: 600
+perfil 0: pop, 2 a 4 h/dia, artista Tundra, tema estrella #2
+perfil 1: clasica, mas de 4 h/dia, artista Orfeo, tema estrella #14
+perfil 2: indie, 2 a 4 h/dia, artista Vela, tema estrella #13</code></pre>
+<p>Ya tienes tu grupo: seiscientas fichas, cada una con cuatro datos de lo más corriente. <code>rng.choice</code> reparte al azar un género y una franja de escucha a cada persona, y <code>rng.integers</code> le pone un artista favorito (uno de doce) y un tema estrella (uno de veintiocho). Ninguno de esos datos parece peligroso: hay millones de personas a las que les va el pop, millones que escuchan un par de horas al día, millones que adoran a un mismo artista. Guárdate esa sensación de «esto no dice nada», porque el juego va, precisamente, de demostrar que juntos dicen muchísimo.</p>
+</section>
+<section id="una-pista-sola-no-te-delata" class="level3">
+<h3 class="anchored" data-anchor-id="una-pista-sola-no-te-delata">Una pista sola no te delata</h3>
+<p>Empecemos por la primera pista, la más gruesa: el <strong>género favorito</strong>. Si lo único que sé de mi persona misteriosa es que le va el «pop», ¿en cuánta gente se esconde? Contémoslo. La orden <code>Counter</code> —de la caja de herramientas <code>collections</code>— cuenta cuántas veces aparece cada valor: perfecta para saber cuánta gente comparte cada género.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>por_genero <span class="op">=</span> Counter(generos)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> genero, cuantos <span class="kw">in</span> <span class="bu">sorted</span>(por_genero.items()):</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>genero<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>cuantos<span class="sc">}</span><span class="ss"> personas"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>clasica: 108 personas
+indie: 93 personas
+jazz: 95 personas
+pop: 109 personas
+reggaeton: 97 personas
+rock: 98 personas</code></pre>
+<p>Respira tranquilo: saber que te va el «pop» me deja con <strong>109 candidatos</strong>. No he adivinado nada; podrías ser cualquiera de esos ciento nueve. Una pista sola no te delata, y esto es importante: casi ningún dato tuyo, <em>por separado</em>, te identifica. Tu género favorito no es un secreto que haya que guardar bajo llave. El peligro no vive en ninguna pista suelta —vive en la <strong>combinación</strong>, y eso lo veremos ahora—.</p>
+<section id="una-micro-victoria-el-escondite-más-grande." class="level5">
+<h5 class="anchored" data-anchor-id="una-micro-victoria-el-escondite-más-grande.">Una micro-victoria: el escondite más grande.</h5>
+<p>Ya que tenemos las cuentas por género, saquémosles una idea útil para defenderse. Si una pista te mete en una multitud, cuanto <em>más grande</em> sea esa multitud, mejor te escondes. ¿Cuál es el mayor escondite del grupo, y cuál el más pequeño?</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>grande <span class="op">=</span> por_genero.most_common(<span class="dv">1</span>)[<span class="dv">0</span>]</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Escondite mas grande:"</span>, grande[<span class="dv">0</span>], <span class="st">"con"</span>, grande[<span class="dv">1</span>], <span class="st">"personas"</span>)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>pequeno <span class="op">=</span> <span class="bu">min</span>(por_genero.items(), key<span class="op">=</span><span class="kw">lambda</span> par: par[<span class="dv">1</span>])</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Escondite mas pequeno:"</span>, pequeno[<span class="dv">0</span>], <span class="st">"con"</span>, pequeno[<span class="dv">1</span>], <span class="st">"personas"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>Escondite mas grande: pop con 109 personas
+Escondite mas pequeno: indie con 93 personas</code></pre>
+<p><code>most_common(1)</code> le pide al <code>Counter</code> el valor que más se repite; <code>min(..., key=...)</code> busca el menos frecuente. Entre nuestros seis géneros la diferencia es pequeña (109 frente a 93), pero la idea es la que importa y vale para la vida real: pertenecer a un grupo <em>grande</em> te protege, pertenecer a uno <em>raro</em> te expone. Un gusto muy poco común —un género de nicho, un artista que casi nadie escucha, una lista de reproducción rarísima— es una pista mucho más potente que un gusto compartido por medio mundo. Cuando pienses en tu huella, vigila sobre todo los datos que te hacen <em>raro</em>: esos son los que más señalan.</p>
+</section>
+</section>
+<section id="el-embudo-la-multitud-se-encoge-pista-a-pista" class="level3">
+<h3 class="anchored" data-anchor-id="el-embudo-la-multitud-se-encoge-pista-a-pista">El embudo: la multitud se encoge pista a pista</h3>
+<p>Sigamos el juego con una persona concreta del grupo. Voy a fijarme en la primera ficha, la número cero. Para no llamarla «la persona cero», le pongo un nombre inventado —<strong>Alex</strong>—, dejando claro que no es nadie real: es una fila de una tabla que fabricó el ordenador. A Alex le va el pop, escucha entre dos y cuatro horas al día, su artista favorito es Tundra y su tema estrella es el número dos. Vamos a ir añadiendo sus datos como pistas y a contar, en cada paso, cuánta gente del grupo <em>sigue encajando</em>. Es un embudo: cada pista lo estrecha.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>alex <span class="op">=</span> (generos[<span class="dv">0</span>], escuchas[<span class="dv">0</span>], artistas[<span class="dv">0</span>], canciones[<span class="dv">0</span>])</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Alex escucha </span><span class="sc">{</span>alex[<span class="dv">0</span>]<span class="sc">}</span><span class="ss"> </span><span class="sc">{</span>alex[<span class="dv">1</span>]<span class="sc">}</span><span class="ss">/dia, artista favorito "</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"</span><span class="sc">{</span>ARTISTAS[alex[<span class="dv">2</span>]<span class="op">-</span><span class="dv">1</span>]<span class="sc">}</span><span class="ss">, tema estrella #</span><span class="sc">{</span>alex[<span class="dv">3</span>]<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>cabe <span class="op">=</span> np.ones(N, dtype<span class="op">=</span><span class="bu">bool</span>)</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Todo el grupo:"</span>, <span class="bu">int</span>(cabe.<span class="bu">sum</span>()))</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>cabe <span class="op">=</span> cabe <span class="op">&amp;</span> (generos <span class="op">==</span> alex[<span class="dv">0</span>])</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"+ genero:"</span>, <span class="bu">int</span>(cabe.<span class="bu">sum</span>()))</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>cabe <span class="op">=</span> cabe <span class="op">&amp;</span> (escuchas <span class="op">==</span> alex[<span class="dv">1</span>])</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"+ cuanto escucha:"</span>, <span class="bu">int</span>(cabe.<span class="bu">sum</span>()))</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>cabe <span class="op">=</span> cabe <span class="op">&amp;</span> (artistas <span class="op">==</span> alex[<span class="dv">2</span>])</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"+ artista favorito:"</span>, <span class="bu">int</span>(cabe.<span class="bu">sum</span>()))</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>cabe <span class="op">=</span> cabe <span class="op">&amp;</span> (canciones <span class="op">==</span> alex[<span class="dv">3</span>])</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"+ tema estrella:"</span>, <span class="bu">int</span>(cabe.<span class="bu">sum</span>()))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>Alex escucha pop 2 a 4 h/dia, artista favorito Tundra, tema estrella #2
+Todo el grupo: 600
++ genero: 109
++ cuanto escucha: 36
++ artista favorito: 5
++ tema estrella: 1</code></pre>
+<p>Mira cómo se cierra el embudo, porque esto es el corazón de la misión. Empezamos con 600 personas. La pista del género nos deja 109. Añadir cuánto escucha —de dos a cuatro horas— baja a 36. El artista favorito —Tundra— baja a 5. Y basta un dato más, el tema estrella exacto, para quedarnos con <strong>1</strong>: Alex, y solo Alex. Cuatro pistas de tu perfil de escucha, ninguna secreta, y de seiscientas personas hemos llegado a una. Fíjate además en un detalle inquietante: con <em>tres</em> pistas (género, horas y artista) ya quedaban solo cinco. Estabas a un paso de quedar señalado sin que ninguna de las pistas fuera, por sí misma, gran cosa.</p>
+<p>El nombre técnico de esa maniobra del código es una máscara: <code>cabe</code> es una lista de verdaderos y falsos, uno por persona, que empieza toda en <code>True</code> (<code>np.ones(..., dtype=bool)</code>) y se va estrechando con cada <code>&amp;</code> («y también»). En cada línea le pedimos «sigue verdadero solo si además coincide en esta pista», y <code>cabe.sum()</code> cuenta cuántos verdaderos quedan —cuánta gente sigue encajando—. El embudo del juego, en cuatro líneas.</p>
+</section>
+<section id="cuenta-cuánta-gente-queda-al-descubierto" class="level3">
+<h3 class="anchored" data-anchor-id="cuenta-cuánta-gente-queda-al-descubierto">Cuenta cuánta gente queda al descubierto</h3>
+<p>Lo de Alex podría ser mala suerte suya. La pregunta honesta es: ¿le pasa a todo el grupo, o Alex es un caso raro? Vamos a medirlo. Diremos que una persona queda <strong>«señalada»</strong> cuando, con cierto juego de pistas, <em>nadie más</em> del grupo comparte esa combinación —es decir, cuando forma un grupo de tamaño uno—. Y vamos a contar qué porcentaje del grupo queda señalado según cuántas pistas usemos.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> porcentaje_unicos(<span class="op">*</span>pistas):</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    combos <span class="op">=</span> Counter(<span class="bu">zip</span>(<span class="op">*</span>pistas))</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    unicos <span class="op">=</span> <span class="bu">sum</span>(<span class="dv">1</span> <span class="cf">for</span> cuenta <span class="kw">in</span> combos.values() <span class="cf">if</span> cuenta <span class="op">==</span> <span class="dv">1</span>)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">round</span>(<span class="dv">100</span> <span class="op">*</span> unicos <span class="op">/</span> N, <span class="dv">1</span>)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"1 pista  (genero):        "</span>, porcentaje_unicos(generos), <span class="st">"%"</span>)</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"2 pistas (+franja):       "</span>,</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>      porcentaje_unicos(generos, escuchas), <span class="st">"%"</span>)</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"3 pistas (+artista):      "</span>,</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>      porcentaje_unicos(generos, escuchas, artistas), <span class="st">"%"</span>)</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"4 pistas (+tema):         "</span>,</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>      porcentaje_unicos(generos, escuchas, artistas, canciones), <span class="st">"%"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>1 pista  (genero):         0.0 %
+2 pistas (+franja):        0.0 %
+3 pistas (+artista):       13.2 %
+4 pistas (+tema):          94.3 %</code></pre>
+<p>Ahí está la lección, en cuatro números. Con una pista, nadie queda señalado: el <span class="math inline">\(0{,}0\)</span> %. Con dos, tampoco. Con tres empiezan a caer: el <span class="math inline">\(13{,}2\)</span> % del grupo ya es único. Y con la cuarta —al añadir el tema estrella, la canción exacta que completa el perfil— se dispara al <span class="math inline">\(\mathbf{94{,}3}\)</span> %: más de nueve de cada diez personas del grupo quedan señaladas, cada una la única con su combinación. La figura&nbsp;8.1 lo dibuja: a la izquierda, el embudo de Alex; a la derecha, cuánta gente queda al descubierto según cuántas pistas se junten.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figs/mis08/fig_01.svg" class="img-fluid figure-img"></p>
+<figcaption><strong>Figura&nbsp;8.1.</strong> <strong>¿Cuántas pistas hacen falta para señalarte?</strong> Sobre un grupo inventado de 600 perfiles de escucha (datos sintéticos, nadie real, semilla 42). <strong>(a)</strong>&nbsp;El embudo de Alex: cuánta gente sigue encajando a medida que se añaden sus datos como pistas —género, horas, artista, tema estrella—, de 600 a una sola. <strong>(b)</strong>&nbsp;Porcentaje del grupo que queda «señalado» (único, nadie más comparte su combinación) según cuántas pistas se junten: con tres ya cae, con cuatro casi todos. La identidad no vive en una pista; vive en la suma. Generada por el código del recuadro siguiente.</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Para saber más: dibuja tú la figura">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Para saber más: dibuja tú la figura
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La figura no es magia: sale de los mismos números que acabas de calcular. Si quieres reproducirla, este código la dibuja con <code>matplotlib</code> y la guarda en un fichero.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>pasos <span class="op">=</span> [<span class="st">"grupo"</span>, <span class="st">"+genero"</span>, <span class="st">"+franja"</span>, <span class="st">"+artista"</span>, <span class="st">"+tema"</span>]</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>quedan <span class="op">=</span> [<span class="dv">600</span>, <span class="dv">109</span>, <span class="dv">36</span>, <span class="dv">5</span>, <span class="dv">1</span>]</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>etiquetas <span class="op">=</span> [<span class="st">"1"</span>, <span class="st">"2"</span>, <span class="st">"3"</span>, <span class="st">"4"</span>]</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>senialados <span class="op">=</span> [<span class="fl">0.0</span>, <span class="fl">0.0</span>, <span class="fl">13.2</span>, <span class="fl">94.3</span>]</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>fig, (izq, der) <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="fl">3.6</span>))</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>izq.plot(pasos, quedan, marker<span class="op">=</span><span class="st">"o"</span>)</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>izq.set_yscale(<span class="st">"log"</span>)           <span class="co"># de 600 a 1: escala log para verlo</span></span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>izq.set_title(<span class="st">"(a) el embudo de Alex"</span>)</span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>izq.set_ylabel(<span class="st">"personas que aun encajan"</span>)</span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> x, y <span class="kw">in</span> <span class="bu">zip</span>(pasos, quedan):</span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>    izq.annotate(<span class="bu">str</span>(y), (x, y), xytext<span class="op">=</span>(<span class="dv">0</span>, <span class="dv">6</span>),</span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>                 textcoords<span class="op">=</span><span class="st">"offset points"</span>, ha<span class="op">=</span><span class="st">"center"</span>)</span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>der.bar(etiquetas, senialados)</span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a>der.set_title(<span class="st">"(b) porcentaje senialado"</span>)</span>
+<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a>der.set_xlabel(<span class="st">"numero de pistas"</span>)</span>
+<span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a>der.set_ylabel(<span class="st">"</span><span class="sc">% d</span><span class="st">e personas unicas"</span>)</span>
+<span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> x, y <span class="kw">in</span> <span class="bu">zip</span>(etiquetas, senialados):</span>
+<span id="cb11-23"><a href="#cb11-23" aria-hidden="true" tabindex="-1"></a>    der.annotate(<span class="ss">f"</span><span class="sc">{</span>y<span class="sc">}</span><span class="ss">%"</span>, (x, y), xytext<span class="op">=</span>(<span class="dv">0</span>, <span class="dv">4</span>),</span>
+<span id="cb11-24"><a href="#cb11-24" aria-hidden="true" tabindex="-1"></a>                 textcoords<span class="op">=</span><span class="st">"offset points"</span>, ha<span class="op">=</span><span class="st">"center"</span>)</span>
+<span id="cb11-25"><a href="#cb11-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-26"><a href="#cb11-26" aria-hidden="true" tabindex="-1"></a>fig.tight_layout()</span>
+<span id="cb11-27"><a href="#cb11-27" aria-hidden="true" tabindex="-1"></a>fig.savefig(<span class="st">"mis08_pistas.pdf"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<p>Detente en esto que acabas de demostrar, porque es contraintuitivo y verdadero a la vez. Ninguna de esas cuatro pistas es un secreto. El género lo canta tu perfil; las horas de escucha las ve cualquier app; el artista favorito lo pregonas en cada camiseta. Y sin embargo, <em>sumadas</em>, señalan a una persona entre seiscientas. Esa es la trampa de la huella digital: no te delata ningún dato concreto, te delata la <strong>colección</strong>. Y en internet la colección se forma sola, porque cada aplicación guarda su trocito y luego los trocitos se pueden juntar.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Para saber más: los bits, la moneda de las pistas">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Para saber más: los bits, la moneda de las pistas
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>¿Se puede medir cuánta «pista» aporta cada dato? Sí, y la moneda se llama <strong>bit</strong>. Un bit es la respuesta a una pregunta de sí o no; parte el mundo en dos mitades. Con un bit distingues entre dos personas; con dos bits, entre cuatro; con diez, entre <span class="math inline">\(2^{10}=1024\)</span>. Para señalar a alguien entre <span class="math inline">\(N\)</span> hacen falta unos <span class="math inline">\(\log_2 N\)</span> bits. Puedes calcularlo:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> nombre, cuantos <span class="kw">in</span> [(<span class="st">"grupo"</span>, <span class="dv">600</span>), (<span class="st">"pueblo"</span>, <span class="dv">130000</span>),</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>                        (<span class="st">"ciudad"</span>, <span class="dv">3_300_000</span>), (<span class="st">"pais"</span>, <span class="dv">48_000_000</span>),</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>                        (<span class="st">"mundo"</span>, <span class="dv">8_100_000_000</span>)]:</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>nombre<span class="sc">:7s}</span><span class="ss">: </span><span class="sc">{</span>np<span class="sc">.</span>log2(cuantos)<span class="sc">:.1f}</span><span class="ss"> bits"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>grupo  : 9.2 bits
+pueblo : 17.0 bits
+ciudad : 21.7 bits
+pais   : 25.5 bits
+mundo  : 32.9 bits</code></pre>
+<p>Para nombrar a una persona en tu grupo de 600 bastan <span class="math inline">\(9{,}2\)</span> bits; en un pueblo, 17; en una gran ciudad, <span class="math inline">\(21{,}7\)</span>; en un país, <span class="math inline">\(25{,}5\)</span>; en el mundo entero, unos 33. Cada pista que das aporta sus bits, y cuando la suma alcanza el techo, dejas de ser «probable» para ser <strong>seguro</strong>. Lo asombroso: cuanta menos gente hay alrededor, menos bits —menos pistas— hacen falta para nombrarte. En un pueblo pequeño, tres o cuatro datos bastan.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Para saber más: tres datos y el ochenta y siete por ciento">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Para saber más: tres datos y el ochenta y siete por ciento
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Esto no es un juego de laboratorio: pasa en la vida real, y a lo grande. En el año 2000, una investigadora llamada Latanya Sweeney midió que el <strong>87 %</strong> de la población de Estados Unidos era única —y por tanto señalable— con solo tres datos: el código postal, la fecha de nacimiento completa y el sexo. Ninguno identifica por separado; los tres juntos, casi siempre. Para demostrarlo, cruzó una lista de altas de hospital «anónimas» (sin nombre) con el censo electoral, que compró por veinte dólares, y con esas tres pistas volvió a poner el nombre encima de cada historial médico —incluido el del gobernador de su estado—. La moraleja tiene nombre: reidentificar es <em>cruzar</em> dos listas por los datos que comparten. Por eso «sin nombre» no es lo mismo que «anónimo»: quitar la etiqueta no borra la huella que dejan los demás datos. Estudios posteriores con mejores cuentas rebajaron la cifra a alrededor del 63 %, pero la lección no cambia: un puñado de datos cotidianos te determina.</p>
+</div>
+</div>
+</section>
+<section id="pueblo-pequeño-más-peligro" class="level3">
+<h3 class="anchored" data-anchor-id="pueblo-pequeño-más-peligro">Pueblo pequeño, más peligro</h3>
+<p>Hay un detalle del juego que conviene mirar de frente, porque es la razón de que la gente de un grupo reducido tenga que cuidarse más que la de un grupo grande. Las mismas pistas señalan a <em>más</em> gente cuando el grupo es <em>pequeño</em>. Compruébalo tú: repitamos el recuento de señalados con cuatro pistas, pero cambiando el tamaño del grupo. Para que cada tamaño sea reproducible, volvemos a arrancar el azar con la semilla 42 en cada vuelta.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> tam <span class="kw">in</span> [<span class="dv">200</span>, <span class="dv">600</span>, <span class="dv">2000</span>]:</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    r <span class="op">=</span> np.random.default_rng(<span class="dv">42</span>)</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    g <span class="op">=</span> r.choice(GENEROS, tam)</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    f <span class="op">=</span> r.choice(FRANJAS, tam)</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    a <span class="op">=</span> r.integers(<span class="dv">1</span>, <span class="dv">13</span>, tam)</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>    c <span class="op">=</span> r.integers(<span class="dv">1</span>, <span class="dv">29</span>, tam)</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>    combos <span class="op">=</span> Counter(<span class="bu">zip</span>(g, f, a, c))</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>    unicos <span class="op">=</span> <span class="bu">sum</span>(<span class="dv">1</span> <span class="cf">for</span> cuenta <span class="kw">in</span> combos.values() <span class="cf">if</span> cuenta <span class="op">==</span> <span class="dv">1</span>)</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"grupo de </span><span class="sc">{</span>tam<span class="sc">:4d}</span><span class="ss">: </span><span class="sc">{</span><span class="bu">round</span>(<span class="dv">100</span> <span class="op">*</span> unicos <span class="op">/</span> tam, <span class="dv">1</span>)<span class="sc">}</span><span class="ss"> % senialados"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>grupo de  200: 96.0 % senialados
+grupo de  600: 94.3 % senialados
+grupo de 2000: 79.0 % senialados</code></pre>
+<p>Léelo con calma, porque es contraintuitivo. Con las mismas cuatro pistas, en un grupo de 200 personas queda señalado el <span class="math inline">\(96{,}0\)</span> %; en uno de 600, el <span class="math inline">\(94{,}3\)</span> %; y en uno de 2000, «solo» el <span class="math inline">\(79{,}0\)</span> %. Cuanta menos gente hay a tu alrededor, más fácil es que tu combinación sea única —hay menos candidatos con quienes confundirte—. Es la misma idea de los bits: en un grupo pequeño hacen falta menos pistas para nombrarte. Por eso quien pertenece a una comunidad reducida (el club de una afición de nicho, la peña de un grupo poco conocido, un instituto pequeño) deja una huella más peligrosa con menos datos: la multitud en la que podría esconderse es más pequeña de partida. No es para asustarse; es para ajustar la prudencia al tamaño de tu mundo.</p>
+<section id="pruébalo-con-las-manos." class="level5">
+<h5 class="anchored" data-anchor-id="pruébalo-con-las-manos.">Pruébalo con las manos.</h5>
+<p>Para que lo veas sin depender del azar, fabrica un grupo diminuto a mano —ocho perfiles inventados, con solo dos pistas cada uno— y mira cuántos quedan señalados. Escribe tú los datos; son de mentira, claro.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>grupo <span class="op">=</span> [</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"pop"</span>, <span class="st">"2 a 4 h"</span>), (<span class="st">"pop"</span>, <span class="st">"mas de 4 h"</span>), (<span class="st">"rock"</span>, <span class="st">"2 a 4 h"</span>),</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"jazz"</span>, <span class="st">"hasta 1 h"</span>), (<span class="st">"pop"</span>, <span class="st">"2 a 4 h"</span>), (<span class="st">"rock"</span>, <span class="st">"mas de 4 h"</span>),</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"jazz"</span>, <span class="st">"hasta 1 h"</span>), (<span class="st">"indie"</span>, <span class="st">"1 a 2 h"</span>),</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>cuenta <span class="op">=</span> Counter(grupo)</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> persona, veces <span class="kw">in</span> cuenta.items():</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>    estado <span class="op">=</span> <span class="st">"SENIALADA"</span> <span class="cf">if</span> veces <span class="op">==</span> <span class="dv">1</span> <span class="cf">else</span> <span class="ss">f"escondida entre </span><span class="sc">{</span>veces<span class="sc">}</span><span class="ss">"</span></span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(persona, <span class="st">"-&gt;"</span>, estado)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>('pop', '2 a 4 h') -&gt; escondida entre 2
+('pop', 'mas de 4 h') -&gt; SENIALADA
+('rock', '2 a 4 h') -&gt; SENIALADA
+('jazz', 'hasta 1 h') -&gt; escondida entre 2
+('rock', 'mas de 4 h') -&gt; SENIALADA
+('indie', '1 a 2 h') -&gt; SENIALADA</code></pre>
+<p>Con solo ocho personas y dos pistas, cuatro combinaciones ya son únicas: quien escucha pop más de cuatro horas al día es el único, igual que quien pone indie una o dos horas. Solo se salvan los dos pares que repiten combinación —dos de pop entre dos y cuatro horas, dos de jazz hasta una hora—, que se esconden el uno en el otro. Es la lección del grupo pequeño en tu propia mano: cuando sois pocos, hacen falta poquísimas pistas para quedar señalado. Cambia los datos, añade una tercera pista y verás cómo, casi siempre, todos acaban solos.</p>
+</section>
+</section>
+<section id="cuando-alguien-te-saca-las-pistas" class="level3">
+<h3 class="anchored" data-anchor-id="cuando-alguien-te-saca-las-pistas">Cuando alguien te saca las pistas</h3>
+<p>Hasta aquí las pistas las soltaba el código. En la vida real, muchas veces las sueltas tú, respondiendo a preguntas que parecen inocentes. Un test de «¿qué canción de verano eres?» que de paso te pregunta el género que más pones. Un juego de «cuánto me conoces» que pide tu artista favorito. Una persona nueva en un chat que, con mucha simpatía, va preguntando una cosa hoy y otra mañana. Cada pregunta, por sí sola, es una tontería. Pero recuerda el embudo: van sumando. Veámoslo con una función que imite ese goteo, midiendo en cuánta gente sigues escondido según cuánto vas soltando.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> te_saca_las_pistas(respuestas):</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>    cabe <span class="op">=</span> np.ones(N, dtype<span class="op">=</span><span class="bu">bool</span>)</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="st">"genero"</span> <span class="kw">in</span> respuestas:</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>        cabe <span class="op">=</span> cabe <span class="op">&amp;</span> (generos <span class="op">==</span> respuestas[<span class="st">"genero"</span>])</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="st">"franja"</span> <span class="kw">in</span> respuestas:</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>        cabe <span class="op">=</span> cabe <span class="op">&amp;</span> (escuchas <span class="op">==</span> respuestas[<span class="st">"franja"</span>])</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="st">"artista"</span> <span class="kw">in</span> respuestas:</span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>        cabe <span class="op">=</span> cabe <span class="op">&amp;</span> (artistas <span class="op">==</span> respuestas[<span class="st">"artista"</span>])</span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="st">"tema"</span> <span class="kw">in</span> respuestas:</span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>        cabe <span class="op">=</span> cabe <span class="op">&amp;</span> (canciones <span class="op">==</span> respuestas[<span class="st">"tema"</span>])</span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">int</span>(cabe.<span class="bu">sum</span>())</span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Tras decir el genero:       "</span>,</span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a>      te_saca_las_pistas({<span class="st">"genero"</span>: <span class="st">"pop"</span>}))</span>
+<span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Tras decir tambien la franja:"</span>,</span>
+<span id="cb18-16"><a href="#cb18-16" aria-hidden="true" tabindex="-1"></a>      te_saca_las_pistas({<span class="st">"genero"</span>: <span class="st">"pop"</span>, <span class="st">"franja"</span>: <span class="st">"2 a 4 h"</span>}))</span>
+<span id="cb18-17"><a href="#cb18-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Tras soltar su top del anio:"</span>,</span>
+<span id="cb18-18"><a href="#cb18-18" aria-hidden="true" tabindex="-1"></a>      te_saca_las_pistas({<span class="st">"genero"</span>: <span class="st">"pop"</span>, <span class="st">"franja"</span>: <span class="st">"2 a 4 h"</span>,</span>
+<span id="cb18-19"><a href="#cb18-19" aria-hidden="true" tabindex="-1"></a>                          <span class="st">"artista"</span>: <span class="dv">11</span>, <span class="st">"tema"</span>: <span class="dv">2</span>}))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>Tras decir el genero:        109
+Tras decir tambien la franja: 36
+Tras soltar su top del anio: 1</code></pre>
+<p>Es el embudo de Alex otra vez, pero contado como una conversación: cada respuesta amable estrecha el cerco, de 109 a 36 a 1. Nadie te pidió «dime quién eres»; te preguntaron tu género, cuánto escuchas y tu artista y canción favoritos en tres momentos distintos, con una sonrisa. A juntar esas piezas se le llama, en el oficio, <em>ingeniería social</em>: sacar información a trozos, de forma que ninguno alarme. La defensa no es volverse desconfiado con todo el mundo —eso amarga la vida—, sino tener el embudo en la cabeza: cuando notes que alguien colecciona tus datos pieza a pieza, sobre todo si acabas de conocerlo, tienes todo el derecho a responder «prefiero no decirlo». No es de bordes; es de guardián.</p>
+</section>
+<section id="la-cookie-por-qué-rechazarla-no-borra-tu-huella" class="level3">
+<h3 class="anchored" data-anchor-id="la-cookie-por-qué-rechazarla-no-borra-tu-huella">La cookie: por qué rechazarla no borra tu huella</h3>
+<p>Vas a una web y salta el cartelito de siempre: «esta página usa cookies, ¿aceptas?». Casi todo el mundo pulsa «aceptar» para quitárselo de encima. Tú, a partir de hoy, vas a entender qué estás aceptando —y, más importante, qué <em>no</em> arreglas al rechazarlo—.</p>
+<p>Una <strong>cookie</strong> es una notita que una web guarda en tu aparato para reconocerte la próxima vez. Tiene cosas buenas: gracias a una cookie, una tienda recuerda tu carrito, y una web recuerda que ya iniciaste sesión para no pedirte la contraseña cada dos minutos. Pero otras cookies —las de seguimiento— sirven para ir anotando por qué páginas paseas, y así construir un perfil de tus gustos (musicales, entre otros). Lo importante para nosotros es una propiedad de la cookie: <strong>tiene estado</strong>. Es una cosa que <em>está</em> guardada en tu móvil. Y como está, se puede leer, se puede rechazar y se puede borrar. Por eso el cartelito tiene sentido: te ofrece decir «no» a algo que, efectivamente, reside en tu aparato.</p>
+<p>Aquí viene el giro. Rechazar la cookie retira esa notita —y hace bien—, pero no toca el dato que de verdad te señala, porque ese dato <em>no está guardado en ninguna parte</em>. Es la combinación de pistas que dejas al conectarte, y una combinación no se puede borrar: no es una cosa, es una coincidencia. A esa combinación se la llama la <strong>huella del navegador</strong>.</p>
+<section id="la-huella-del-navegador." class="level5">
+<h5 class="anchored" data-anchor-id="la-huella-del-navegador.">La huella del navegador.</h5>
+<p>Cuando tu móvil o tu ordenador se conecta a una web, le cuenta un montón de detallitos técnicos para que la página se vea bien: qué navegador usas y su versión, tu idioma, tu zona horaria, el tamaño de la pantalla, las tipografías instaladas, hasta pequeñas diferencias de cómo tu tarjeta gráfica dibuja los píxeles. Cada detalle, por separado, lo comparten millones de aparatos. Pero júntalos —ya sabes cómo acaba esto— y forman una combinación tan rara que identifica tu aparato entre muchísimos, sin cookies y sin que teclees nada. Un estudio clásico midió que esa huella acarrea de media unos 18 bits: recuerda la tabla de antes, con 17 ya señalas a alguien en un pueblo entero. Y lo peor: como no es una cosa guardada, no la borras con el modo incógnito ni vaciando las cookies. El modo incógnito evita que tu propio móvil recuerde por dónde anduviste; no te hace invisible para la web que visitas.</p>
+</section>
+<section id="entonces-da-igual-rechazar-la-cookie" class="level5">
+<h5 class="anchored" data-anchor-id="entonces-da-igual-rechazar-la-cookie">Entonces, ¿da igual rechazar la cookie?</h5>
+<p>No, no da igual —rechazar cuanto se pueda rechazar siempre es buena idea, y menos seguimiento es menos seguimiento—. La clave es que <strong>no basta</strong>. El cartelito vigila la notita guardada; tu huella nunca estuvo dentro de esa notita. Es como cerrar una ventana mientras la puerta sigue abierta: cierra la ventana, claro, pero no creas que ya está la casa cerrada. La defensa de verdad —la veremos en un momento— va por otro lado: dar menos pistas y usar herramientas que disimulan la huella.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Para saber más: el modo incógnito no te hace invisible">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Para saber más: el modo incógnito no te hace invisible
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Es el malentendido más común, así que quede claro. El modo incógnito (o «privado») del navegador hace una cosa muy concreta y solo una: que <em>tu propio aparato</em> no guarde por dónde has navegado, para que quien coja luego tu móvil no lo vea. Es útil —por ejemplo, en un ordenador compartido—. Pero no te esconde de las webs que visitas: ellas siguen viendo tu huella del navegador y tu IP igual que antes. Incógnito protege tu rastro <em>hacia dentro</em>, no <em>hacia fuera</em>. Confundir las dos cosas es como taparte los ojos y creer que no te ven.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Para saber más: cómo se disimula una huella">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Para saber más: cómo se disimula una huella
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Contra la huella del navegador no vale con «borrar», porque no hay nada que borrar. Las defensas de verdad son tres, y todas juegan con las pistas. La primera es <em>uniformizarse</em>: hay navegadores pensados para la privacidad (como Tor) que hacen que todos sus usuarios presenten la misma huella, de modo que la tuya no destaca —te vuelves una gota idéntica a las demás—. La segunda es <em>despistar</em>: otros navegadores (como Brave) añaden un pelín de ruido aleatorio a la huella cada vez, para que no case dos veces igual. La tercera, la que está en tu mano hoy, es <em>minimizar</em>: cuantas menos aplicaciones y menos permisos, menos detallitos regalas. No tienes que instalar nada raro para empezar; basta con entender que menos es más.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="tu-dirección-en-internet-la-ip" class="level3">
+<h3 class="anchored" data-anchor-id="tu-dirección-en-internet-la-ip">Tu dirección en internet: la IP</h3>
+<p>Falta una pista técnica que dejas siempre, quieras o no: tu <strong>dirección IP</strong>. Para que una web pueda enviarte cuanto le pides, necesita saber a dónde mandártelo, igual que una carta necesita un remite. Esa dirección es la IP: un número que identifica tu conexión en la red. No dice tu nombre, pero cuenta más de lo previsto. Revela quién es tu compañía de internet y, con bastante aproximación, desde qué zona te conectas —la ciudad, a veces el barrio—. Por eso las webs saben ponerte los anuncios de tu región o el idioma de tu país sin que se lo digas.</p>
+<p>¿Es un dato personal? En Europa, los tribunales han dicho que sí: aunque cambie de vez en cuando, la IP puede llevar hasta una persona si se cruza con la información que guarda tu compañía. No es algo que puedas «apagar» —sin dirección no hay internet—, pero sí hay quien la disimula: una <em>VPN</em> es un servicio que hace de intermediario, de modo que las webs ven la dirección del intermediario y no la tuya. No es magia ni te vuelve invisible —el intermediario sí te ve—, así que solo sirve si confías en quien lo ofrece. Para ti, la lección práctica es más humilde: la IP es una miga más de la huella pasiva, una de esas que se juntan con las demás. Tenerla presente te ayuda a entender por qué «no he dado mi dirección» no significa «nadie sabe por dónde ando».</p>
+</section>
+<section id="tu-cara-y-tu-salud-datos-especiales" class="level3">
+<h3 class="anchored" data-anchor-id="tu-cara-y-tu-salud-datos-especiales">Tu cara y tu salud: datos especiales</h3>
+<p>No todos los datos pesan igual. Hay dos que juegan en otra liga, y los dos aparecen en el móvil todos los días: tu <strong>cara</strong> y tu <strong>salud</strong>.</p>
+<p>Empecemos por la cara. Tu foto de perfil no es un dato como los demás por una razón sencilla y un poco escalofriante: <strong>tu cara no la puedes cambiar</strong>. Si te roban la contraseña, la cambias y a otra cosa. Si se filtra tu correo, te haces uno nuevo. Pero tu rostro es el mismo hoy, dentro de cinco años y dentro de veinte. Es una contraseña que no se puede resetear. Y las máquinas ya saben leerlo: el <strong>reconocimiento facial</strong> convierte una cara en una especie de huella dactilar y la busca en montañas de fotos. Hubo una empresa que rastreó miles de millones de fotos públicas de redes sociales para montar un buscador de caras —dabas una foto de alguien por la calle y te devolvía sus perfiles—; varios países europeos la multaron con millones de euros justamente por eso. La lección para ti no es «no subas fotos nunca», sino: una foto de tu cara vale mucho más de cuanto aparenta, así que decide con cabeza dónde la pones y quién puede verla.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Para saber más: cómo reconoce una cara una máquina">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Para saber más: cómo reconoce una cara una máquina
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>El reconocimiento facial hace, en el fondo, lo mismo que has hecho tú en esta misión: convierte algo en un puñado de números y busca coincidencias. A partir de una foto, una red neuronal —como las que entrenaste en la Misión 7— resume tu cara en una lista de números (la distancia entre los ojos, la forma de la mandíbula, decenas de rasgos) que funciona como una huella. Dos fotos tuyas, aunque cambies de peinado, dan listas parecidas; la de otra persona da una lista distinta. Comparar caras se vuelve entonces comparar listas de números, y una máquina hace millones de esas comparaciones por segundo. Por eso tu rostro es un identificador tan potente: no depende de que escribas nada, y no se puede cambiar. Saber cómo funciona no es para temerlo, sino para respetarlo —y para entender por qué la ley lo mete entre los datos que más protege—.</p>
+</div>
+</div>
+<p>La salud es el otro dato de categoría especial. Que tomas cierta medicación, que fuiste al psicólogo, que tienes una alergia o una enfermedad: eso es tuyo y de nadie más. Suena obvio, pero se escapa por rendijas tontas —un test de esos de «¿qué canción eres?» que de paso te pregunta por tu estado de ánimo, una aplicación de contar días que sabe más de tu cuerpo que tu médico, una foto en la que se ve la caja de una medicina—. La regla es la misma que con la cara: son datos que, una vez fuera, no vuelven a entrar.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Para saber más: la ley te protege (RGPD)">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Para saber más: la ley te protege (RGPD)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>En Europa hay una ley que te ampara, y conviene que sepas que existe: el Reglamento General de Protección de Datos, el <strong>RGPD</strong>. Dice, en resumen, que tus datos personales son tuyos y que quien los use tiene obligaciones: pedirte permiso, decirte para qué los quiere, recoger solo lo justo y dejarte borrarlos. Y hay una parte que te toca de cerca: la ley aparta un grupo de <strong>categorías especiales</strong> que protege por encima del resto —la salud, el origen, las creencias, la orientación, y los datos biométricos como el rostro—. Tratarlos está prohibido salvo con permisos muy concretos. Dos ideas para llevarte: eres menor de edad, así que para muchas cosas hace falta también el permiso de tus padres o tutores; y tienes derecho a pedir que borren lo tuyo —el llamado «derecho al olvido»—. Saber que la ley está de tu lado no te quita el trabajo de protegerte, pero te dice que no estás solo.</p>
+</div>
+</div>
+</section>
+<section id="la-foto-habla-por-detrás" class="level3">
+<h3 class="anchored" data-anchor-id="la-foto-habla-por-detrás">La foto habla por detrás</h3>
+<p>Sigamos con la cara un momento, porque la foto de perfil esconde una segunda trampa que casi nadie ve. Una foto no es solo la imagen; viene con una etiqueta invisible pegada por detrás —los <strong>metadatos</strong>— que el aparato añade solo. Ahí puede ir la fecha y la hora exactas en que la hiciste, el modelo de móvil e, incluso, las coordenadas del lugar donde estabas. Todo eso viaja con la foto sin que se vea en la imagen. Imagina cuánto lleva escrito por detrás una foto cualquiera —por ejemplo, la que te hiciste en un concierto—:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>foto <span class="op">=</span> {</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"cuando"</span>: <span class="st">"2026-07-05 18:42"</span>,</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"donde"</span>: <span class="st">"40.417, -3.703"</span>,</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"aparato"</span>: <span class="st">"movil modelo XZ"</span>,</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"quien_sale"</span>: [<span class="st">"Alex"</span>, <span class="st">"un amigo"</span>],</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> clave, valor <span class="kw">in</span> foto.items():</span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>clave<span class="sc">:12s}</span><span class="ss">-&gt; </span><span class="sc">{</span>valor<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>cuando      -&gt; 2026-07-05 18:42
+donde       -&gt; 40.417, -3.703
+aparato     -&gt; movil modelo XZ
+quien_sale  -&gt; ['Alex', 'un amigo']</code></pre>
+<p>Mira esas pistas de regalo. La hora dice cuándo estabas fuera de casa. Las coordenadas —eso es un punto en el mapa— pueden apuntar justo a tu portal, a tu instituto o al recinto del concierto. El modelo de aparato es una miga más para la huella. Y en la foto sale, además de tú, otra persona, cuya huella también estás moviendo. Una foto de las vacaciones puede, sin querer, anunciar «mi casa está vacía esta semana» y señalar en un mapa dónde vives. Por eso muchas aplicaciones te dejan <strong>quitar la ubicación</strong> de las fotos antes de compartir, y merece la pena tenerlo activado. La regla, otra vez, es la del embudo: comparte la imagen si quieres, pero no regales de propina la hora y el lugar. Y si en la foto sale alguien más, pregúntale antes: su etiqueta invisible es tan suya como tuya la tuya.</p>
+</section>
+<section id="cómo-protegerte-la-defensa" class="level3">
+<h3 class="anchored" data-anchor-id="cómo-protegerte-la-defensa">Cómo protegerte: la defensa</h3>
+<p>Hasta aquí el diagnóstico; ahora la parte que da nombre a la insignia. Ser <strong>guardián de la huella</strong> es un puñado de hábitos, no un programa que instalas. Aquí están los que de verdad mueven la aguja, ordenados de más fácil a más valioso.</p>
+<section id="da-menos-pistas-minimiza." class="level5">
+<h5 class="anchored" data-anchor-id="da-menos-pistas-minimiza.">Da menos pistas (minimiza).</h5>
+<p>Es la lección directa del embudo: cada pista que <em>no</em> das agranda la multitud en la que te escondes. No rellenes todos los huecos del perfil solo porque estén ahí. ¿Hace falta poner tu instituto, tu barrio y tu artista favorito de golpe? Ya viste qué hacen tres datos juntos. Menos casillas rellenas, menos huella.</p>
+</section>
+<section id="el-apodo-es-tu-amigo." class="level5">
+<h5 class="anchored" data-anchor-id="el-apodo-es-tu-amigo.">El apodo es tu amigo.</h5>
+<p>Tu nombre y apellidos completos son una pista gruesa —enlazan tu vida digital con tu vida civil de golpe—. En los sitios donde no hace falta tu nombre real (un foro, un juego, la comunidad de un grupo de música), usar un <strong>apodo</strong> es una defensa legítima y sencilla: sigues siendo tú para quien te conoce, sin regalar el enganche directo a tu identidad. No es esconderte ni engañar a nadie; es no gritar tu nombre completo en cada esquina de internet. Reserva tu nombre real para donde de verdad hace falta —el correo del instituto, los trámites— y deja que en el patio de recreo digital te llamen por tu mote. Menos enganches entre tus mundos, menos huella.</p>
+</section>
+<section id="revisa-tus-ajustes-de-privacidad." class="level5">
+<h5 class="anchored" data-anchor-id="revisa-tus-ajustes-de-privacidad.">Revisa tus ajustes de privacidad.</h5>
+<p>Cada aplicación tiene una pantalla de ajustes donde decides quién ve tus publicaciones: todo el mundo, solo tus contactos, o solo tú. Casi siempre viene puesta en «todo el mundo» de fábrica, porque le conviene a la aplicación, no a ti. Dedícale diez minutos: pon tus cuentas en privado, revisa quién puede escribirte, apaga la ubicación en las fotos. No es paranoia; es cerrar puertas que estaban abiertas sin que lo supieras.</p>
+</section>
+<section id="piensa-antes-de-subir." class="level5">
+<h5 class="anchored" data-anchor-id="piensa-antes-de-subir.">Piensa antes de subir.</h5>
+<p>La regla de oro de esta misión. Antes de publicar algo, hazte una pregunta sencilla: <em>¿me daría igual que esto lo viera dentro de diez años quien me haga una entrevista de trabajo, o mi familia, o alguien que quiera hacerme daño?</em>. Internet no olvida: cuanto subes puede copiarse, guardarse y reaparecer cuando menos lo esperas. Si dudas, no subes. Borrar después casi nunca funciona del todo.</p>
+</section>
+<section id="respeta-la-huella-de-los-demás." class="level5">
+<h5 class="anchored" data-anchor-id="respeta-la-huella-de-los-demás.">Respeta la huella de los demás.</h5>
+<p>Esto es tan importante como protegerte a ti, y es donde se ve si de verdad has entendido la misión. No subas fotos de otras personas sin preguntarles. No compartas capturas de conversaciones privadas. No etiquetes a nadie en un sitio que no querría que se supiera. La huella ajena no es tuya para gastarla. Trata los datos de los demás como te gustaría que trataran los tuyos —esa es la regla entera—.</p>
+</section>
+<section id="pide-ayuda-a-un-adulto-de-confianza." class="level5">
+<h5 class="anchored" data-anchor-id="pide-ayuda-a-un-adulto-de-confianza.">Pide ayuda a un adulto de confianza.</h5>
+<p>No tienes que apañártelas solo, y no es de débiles pedir ayuda: es de listos. Si algo te incomoda —un mensaje raro, una foto tuya que aparece donde no debía, alguien que insiste en saber dónde estás—, habla con una persona adulta en quien confíes: madre, padre, tutor, un profesor. Cuanto antes, mejor. Un problema digital contado a tiempo casi siempre tiene solución; guardado en silencio, crece. Que esto quede grabado por encima de todo lo demás de la misión.</p>
+</section>
+<section id="desconfía-de-los-cebos." class="level5">
+<h5 class="anchored" data-anchor-id="desconfía-de-los-cebos.">Desconfía de los cebos.</h5>
+<p>Un enlace que llega de repente —«has ganado un móvil», «tu cuenta se cerrará, entra aquí», «mira esta foto tuya»— casi siempre busca que piques: que sueltes tu contraseña o tus datos en una página falsa que imita a la de verdad. Se llama <em>phishing</em>, «pesca», porque lanzan el anzuelo a ver quién muerde. La defensa es un segundo de calma: mira quién lo manda, no entres por el enlace sino escribiendo tú la dirección, y ante la duda, no piques. Si una oferta es demasiado buena para ser verdad, no es verdad.</p>
+</section>
+<section id="cuidado-con-el-aquí-y-ahora." class="level5">
+<h5 class="anchored" data-anchor-id="cuidado-con-el-aquí-y-ahora.">Cuidado con el «aquí y ahora».</h5>
+<p>Contar en directo dónde estás —«en el concierto», «sola en casa», la ubicación en tiempo real— es de las migas más delicadas, porque habla de tu cuerpo, no solo de tus datos. No hace falta anunciar tu posición minuto a minuto. Comparte el viaje cuando ya has vuelto, no mientras tu casa está vacía. Aquello que cuentas de <em>dónde estás</em> es una pista que puede usarse en el mundo real, no solo en la pantalla.</p>
+</section>
+<section id="cuida-tus-llaves." class="level5">
+<h5 class="anchored" data-anchor-id="cuida-tus-llaves.">Cuida tus llaves.</h5>
+<p>Contraseñas largas y distintas para cada sitio (un gestor de contraseñas te las guarda), y el doble factor activado donde puedas —esa segunda confirmación en el móvil que hace que, aunque alguien adivine tu clave, no entre—. Tus llaves protegen todo lo demás.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Para saber más: por qué el doble factor te salva">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Para saber más: por qué el doble factor te salva
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Una contraseña es «algo que sabes». El problema es que algo que sabes se puede adivinar, robar en una filtración o sacarte con un engaño. El <strong>doble factor</strong> añade «algo que tienes» —tu móvil, que recibe un código o una confirmación—, de modo que quien consiga tu contraseña todavía se topa con una segunda puerta que no puede abrir sin tu aparato en la mano. Actívalo al menos en lo importante: el correo (que es la llave maestra, porque por él se recuperan todas las demás cuentas) y tus redes. Y una regla de oro que no falla: ese código de un solo uso <em>no se le da a nadie</em>, jamás, aunque quien lo pida parezca de la empresa. Nadie legítimo te lo pedirá.</p>
+</div>
+</div>
+<p>Ninguno de estos hábitos es difícil. Lo difícil es acordarse, y por eso los vamos a convertir en algo medible —una lista que puedes revisar— en la victoria. Que un hábito se pueda comprobar lo separa de un buen propósito.</p>
+</section>
+</section>
+<section id="los-permisos-quién-mira-por-tu-ventana" class="level3">
+<h3 class="anchored" data-anchor-id="los-permisos-quién-mira-por-tu-ventana">Los permisos: quién mira por tu ventana</h3>
+<p>Hay una defensa concreta que casi nadie usa y que vale muchísimo: revisar los <strong>permisos</strong> de las aplicaciones. Cuando instalas una app, te pide acceso a cosas del móvil —la cámara, el micrófono, la ubicación, tus contactos, tus fotos—. Muchas piden más de cuanto necesitan: una app de música no tiene por qué querer tu ubicación ni tu lista de contactos. Cada permiso abierto es una ventana por la que esa app puede mirar. Repasémoslos como una lista y quedémonos con los que conviene revisar.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>permisos <span class="op">=</span> {</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"camara"</span>: <span class="st">"solo cuando uso la app"</span>,</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"microfono"</span>: <span class="st">"denegado"</span>,</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"ubicacion"</span>: <span class="st">"denegado"</span>,</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"contactos"</span>: <span class="st">"denegado"</span>,</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"fotos"</span>: <span class="st">"solo las que elijo"</span>,</span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>abiertos <span class="op">=</span> [p <span class="cf">for</span> p, estado <span class="kw">in</span> permisos.items() <span class="cf">if</span> estado <span class="op">!=</span> <span class="st">"denegado"</span>]</span>
+<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Permisos abiertos:"</span>, abiertos)</span>
+<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"A revisar:"</span>, <span class="bu">len</span>(abiertos))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>Permisos abiertos: ['camara', 'fotos']
+A revisar: 2</code></pre>
+<p>La comprensión de lista recorre los permisos y se queda con los que no están en «denegado»: las ventanas abiertas. En tu móvil de verdad, entra en los ajustes de cada aplicación y hazte una pregunta por permiso: <em>¿de verdad necesita esto para el uso que le doy?</em>. Si la respuesta es no, deniégalo; casi siempre la app sigue funcionando igual. Y presta atención especial a tres: ubicación, micrófono y cámara, que son los que más cuentan de ti. Cerrar una ventana que no usabas no te quita nada y te protege bastante.</p>
+</section>
+<section id="internet-no-olvida-aunque-le-des-a-borrar" class="level3">
+<h3 class="anchored" data-anchor-id="internet-no-olvida-aunque-le-des-a-borrar">Internet no olvida (aunque le des a borrar)</h3>
+<p>Hay una idea que conviene grabar a fuego, porque cambia cómo miras el botón de «publicar»: en internet, borrar casi nunca borra del todo. Subes una foto y la quitas al rato, pero en ese rato alguien pudo hacerle una captura. Envías un mensaje y lo eliminas, pero ya llegó al móvil de quien lo recibió. Cierras una cuenta, pero copias de cuanto pusiste pueden seguir en los servidores, en buscadores, en servicios que guardan copias de páginas antiguas. Cuanto entra en la red tiende a quedarse, y a reaparecer cuando menos lo esperas.</p>
+<p>Esto no es para que no publiques nada —vivir también es compartir—, sino para que publiques <em>a propósito</em>. La regla de «piensa antes de subir» nace justo de aquí: como deshacer es casi imposible, la única defensa de verdad es decidir bien <em>antes</em>. Antes de darle a publicar, imagina que eso ya no se puede retirar nunca. Si con esa idea sigues queriendo subirlo, adelante. Si te hace dudar, acabas de ahorrarte un problema futuro gratis.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Para saber más: tienes derecho a que te borren">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Para saber más: tienes derecho a que te borren
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Que borrar sea difícil no significa que estés indefenso. La ley europea te da el <strong>derecho de supresión</strong> —el «derecho al olvido»—: puedes pedir a una empresa que borre los datos que tiene de ti, y a un buscador que deje de mostrar ciertos resultados sobre tu nombre. No es mágico ni instantáneo, y hay excepciones, pero existe y funciona. Si eres menor, además, tienes protección reforzada. Y para lo más grave —una foto tuya íntima difundida sin permiso, alguien que te acosa— hay canales de denuncia y líneas de ayuda pensadas para ti. El primer paso, siempre, es contárselo a una persona adulta de confianza: no tienes que resolverlo en soledad, y cuanto antes se actúa, mejor sale.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="la-victoria" class="level2">
+<h2 class="anchored" data-anchor-id="la-victoria">La victoria</h2>
+<p>Tienes todas las piezas: sabes qué es una huella, has visto el embudo cerrarse, has contado cuánta gente queda al descubierto y conoces la defensa. Toca juntar lo aprendido en la victoria de la misión, que tiene dos mitades. La primera: <strong>medir</strong> una huella —con nuestro grupo inventado, cuántas pistas señalan a una persona—. La segunda, y la que de verdad importa: comprobar que <strong>se puede reducir</strong>, que dando menos pistas te escondes en más gente.</p>
+<p>Volvamos a Alex. Vimos que su perfil completo —género, horas y su top del año (artista y tema)— la dejaba sola. La pregunta defensiva es: ¿y si Alex diera menos? Vamos a medirlo. Una función que reciba a una persona y le diga en cuánta gente se esconde según comparta, o no, su top del año.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> multitud(persona, dar_top):</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>    cabe <span class="op">=</span> (generos <span class="op">==</span> persona[<span class="dv">0</span>]) <span class="op">&amp;</span> (escuchas <span class="op">==</span> persona[<span class="dv">1</span>])</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> dar_top:</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>        cabe <span class="op">=</span> cabe <span class="op">&amp;</span> (artistas <span class="op">==</span> persona[<span class="dv">2</span>]) <span class="op">&amp;</span> (canciones <span class="op">==</span> persona[<span class="dv">3</span>])</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">int</span>(cabe.<span class="bu">sum</span>())</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Alex comparte genero, franja y top:"</span>, multitud(alex, <span class="va">True</span>),</span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>      <span class="st">"-&gt; senialada"</span>)</span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Alex comparte solo genero y franja:"</span>, multitud(alex, <span class="va">False</span>),</span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>      <span class="st">"-&gt; escondida"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>Alex comparte genero, franja y top: 1 -&gt; senialada
+Alex comparte solo genero y franja: 36 -&gt; escondida</code></pre>
+<p>Esta es la victoria de verdad, y es una buena noticia. Con su perfil entero, Alex queda señalada: es la única, un grupo de uno. Pero si guarda su top del año —su artista y su tema estrella— y comparte solo el género y las horas de escucha —dos datos que tampoco es que sean gran cosa—, se esconde entre <strong>36 personas</strong>. No ha desaparecido del mapa; se ha metido en una multitud. A eso, justo, se llega al minimizar: no te vuelves invisible (eso casi nunca se puede), pero te vuelves <em>uno más</em>, y ser uno más entre treinta y seis es infinitamente más seguro que ser el único. La privacidad no es un muro; es una multitud.</p>
+<section id="ponle-nombre-a-tu-multitud." class="level5">
+<h5 class="anchored" data-anchor-id="ponle-nombre-a-tu-multitud.">Ponle nombre a tu multitud.</h5>
+<p>Esa multitud en la que te escondes tiene un nombre técnico bonito: el <strong>conjunto de anonimato</strong>. Es, sencillamente, el grupo de personas con las que te confundes —36 para Alex cuando calla su top del año, una sola cuando lo suelta—. Toda la defensa de esta misión se resume en una frase con ese nombre: <em>protegerte es mantener tu conjunto de anonimato grande</em>. Cada pista que das lo encoge; cada pista que callas lo agranda. No necesitas volverte invisible —eso es casi imposible y además aísla—; necesitas no quedarte nunca en un grupo de uno. Es la misma idea que usan los profesionales cuando anonimizan datos de verdad: agrandan los grupos hasta que nadie queda solo. Tú puedes hacerlo con tus propias manos, dato a dato.</p>
+</section>
+<section id="lo-lograste" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="lo-lograste">¿Lo lograste?</h3>
+<p>Como cada misión, la victoria se <strong>comprueba</strong>, no se cree. La celda de autocomprobación verifica que has entendido lo esencial: que tres datos —el género, las horas y el top del año— señalan a Alex. Ejecútala tal cual.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>huella <span class="op">=</span> multitud(alex, <span class="va">True</span>)</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> huella <span class="op">==</span> <span class="dv">1</span>, <span class="st">"Revisa: Alex deberia quedar senialada."</span></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Lo lograste. Insignia desbloqueada: guardian de la huella."</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>Lo lograste. Insignia desbloqueada: guardian de la huella.</code></pre>
+<p>Si ves ese mensaje, enhorabuena: has medido una huella con tus propias manos y has comprobado que combinar unos pocos datos inocentes —tu perfil de escucha— señala a una persona —y, sobre todo, que dar menos la protege—. Con eso te ganas la insignia <strong>guardián de la huella</strong>. Pero la insignia de verdad no es el mensaje verde: es cuanto harás esta semana con tus propios ajustes. A eso vamos en la bitácora.</p>
+</section>
+<section id="la-bitácora-del-analista" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="la-bitácora-del-analista">La bitácora del analista</h3>
+<p>Abre la bitácora —tu diario de la campaña— y dedícale a esta misión una entrada especial, porque es la única que habla de ti. Anota al menos:</p>
+<ul>
+<li><p><strong>Tu embudo.</strong> Elige tres datos tuyos que ya estén en algún perfil público (por ejemplo tu género favorito, cuánto escuchas y tu artista del momento) y escribe honestamente: ¿crees que juntos te señalarían? No hace falta que lo calcules con nadie real; basta con que lo pienses.</p></li>
+<li><p><strong>Un ajuste que cambiaste hoy.</strong> Uno solo, pero de verdad: una cuenta que pusiste en privado, una ubicación que apagaste, un permiso que quitaste. Apunta cuál.</p></li>
+<li><p><strong>Una pista que vas a dejar de dar.</strong> Algo que rellenabas por rellenar y que a partir de ahora dejarás en blanco.</p></li>
+<li><p><strong>Tu adulto de confianza.</strong> Escribe a quién acudirías si algo en internet te incomodara. Tenerlo pensado <em>antes</em> vale oro.</p></li>
+<li><p><strong>Tu chequeo de hábitos.</strong> Copia la lista de recomendados de la misión y marca cuáles cumples ya. El número de hoy —«2 de 5»— es tu punto de partida; dentro de un mes querrás subirlo.</p></li>
+<li><p><strong>Una promesa de respeto.</strong> Anota un hábito de cuidado hacia los demás que vas a mantener: preguntar antes de subir una foto de alguien, no reenviar capturas privadas. Proteger a otros también es la misión.</p></li>
+</ul>
+<p>Esta entrada no es teoría: es tu plan de autoprotección, escrito por ti. Vuelve a ella dentro de un mes y comprueba qué cumpliste. La bitácora de esta misión es distinta de las anteriores: las otras guardaban tus hallazgos sobre la música; esta guarda tus decisiones sobre ti. Es, quizá, la página más tuya de todo el cuaderno.</p>
+</section>
+</section>
+<section id="sube-de-nivel-reduce-tu-huella-de-verdad" class="level2">
+<h2 class="anchored" data-anchor-id="sube-de-nivel-reduce-tu-huella-de-verdad">Sube de nivel: reduce tu huella de verdad</h2>
+<p>Medir está bien; <strong>reducir</strong> es la misión. Vamos a construir una herramienta que, dada una persona y las pistas que decide compartir, le diga en cuánta gente se esconde y si queda señalada. Es un <strong>medidor de huella</strong>, y lo interesante es usarlo justo al revés de lo esperado: no para señalar a nadie, sino para descubrir cuántas pistas puedes callar sin dejar de ser tú.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> informe_huella(persona, pistas_dadas):</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>    cabe <span class="op">=</span> np.ones(N, dtype<span class="op">=</span><span class="bu">bool</span>)</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="st">"genero"</span> <span class="kw">in</span> pistas_dadas:</span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>        cabe <span class="op">=</span> cabe <span class="op">&amp;</span> (generos <span class="op">==</span> persona[<span class="dv">0</span>])</span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="st">"franja"</span> <span class="kw">in</span> pistas_dadas:</span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>        cabe <span class="op">=</span> cabe <span class="op">&amp;</span> (escuchas <span class="op">==</span> persona[<span class="dv">1</span>])</span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="st">"top"</span> <span class="kw">in</span> pistas_dadas:</span>
+<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a>        cabe <span class="op">=</span> cabe <span class="op">&amp;</span> (artistas <span class="op">==</span> persona[<span class="dv">2</span>]) <span class="op">&amp;</span> (canciones <span class="op">==</span> persona[<span class="dv">3</span>])</span>
+<span id="cb28-9"><a href="#cb28-9" aria-hidden="true" tabindex="-1"></a>    escondida <span class="op">=</span> <span class="bu">int</span>(cabe.<span class="bu">sum</span>())</span>
+<span id="cb28-10"><a href="#cb28-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {</span>
+<span id="cb28-11"><a href="#cb28-11" aria-hidden="true" tabindex="-1"></a>        <span class="st">"pistas"</span>: <span class="bu">len</span>(pistas_dadas),</span>
+<span id="cb28-12"><a href="#cb28-12" aria-hidden="true" tabindex="-1"></a>        <span class="st">"te_escondes_entre"</span>: escondida,</span>
+<span id="cb28-13"><a href="#cb28-13" aria-hidden="true" tabindex="-1"></a>        <span class="st">"senialada"</span>: escondida <span class="op">==</span> <span class="dv">1</span>,</span>
+<span id="cb28-14"><a href="#cb28-14" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb28-15"><a href="#cb28-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-16"><a href="#cb28-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(informe_huella(alex, {<span class="st">"genero"</span>, <span class="st">"franja"</span>, <span class="st">"top"</span>}))</span>
+<span id="cb28-17"><a href="#cb28-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(informe_huella(alex, {<span class="st">"genero"</span>, <span class="st">"franja"</span>}))</span>
+<span id="cb28-18"><a href="#cb28-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(informe_huella(alex, {<span class="st">"genero"</span>}))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>{'pistas': 3, 'te_escondes_entre': 1, 'senialada': True}
+{'pistas': 2, 'te_escondes_entre': 36, 'senialada': False}
+{'pistas': 1, 'te_escondes_entre': 109, 'senialada': False}</code></pre>
+<p>Lee la escalera de abajo arriba, que es como se defiende uno. Con una sola pista, Alex se esconde entre 109. Con dos, entre 36. Con las tres, se queda sola: señalada. Cada pista que <em>añade</em> la expone más; cada pista que <em>calla</em> la protege más. El medidor no señala a nadie —solo cuenta el tamaño de la multitud—, y esa es toda la diferencia entre una herramienta de protección y una de acecho: esta te dice cómo esconderte mejor, no cómo encontrar a otro.</p>
+<section id="la-regla-que-te-llevas." class="level5">
+<h5 class="anchored" data-anchor-id="la-regla-que-te-llevas.">La regla que te llevas.</h5>
+<p>La has visto en números tres veces ya, así que grábatela: <strong>tu seguridad no está en un dato secreto, está en cuántos datos callas</strong>. No necesitas que tu género favorito sea un misterio; necesitas no regalarlo junto con cuánto escuchas y tu artista y tu tema estrella y tu instituto y tu equipo, porque la colección es la que te nombra. Menos pistas, más multitud, más seguro.</p>
+</section>
+<section id="revisa-tus-hábitos" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="revisa-tus-hábitos">Revisa tus hábitos</h3>
+<p>Los hábitos de defensa también se pueden medir —y cuanto se mide, se mejora—. Vamos a convertir la lista de buenas costumbres en un pequeño chequeo: le decimos al programa cuáles ya cumplimos y nos dice cuáles nos faltan. Sé honesto contigo al rellenar tu lista; nadie más la ve.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>recomendados <span class="op">=</span> [<span class="st">"cuenta privada"</span>, <span class="st">"doble factor"</span>, <span class="st">"ubicacion apagada"</span>,</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>                <span class="st">"contrasenia larga"</span>, <span class="st">"pensar antes de subir"</span>]</span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>mios <span class="op">=</span> [<span class="st">"cuenta privada"</span>, <span class="st">"contrasenia larga"</span>]   <span class="co"># cambia por los TUYOS</span></span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>faltan <span class="op">=</span> [h <span class="cf">for</span> h <span class="kw">in</span> recomendados <span class="cf">if</span> h <span class="kw">not</span> <span class="kw">in</span> mios]</span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Ya cumples:"</span>, <span class="bu">len</span>(mios), <span class="st">"de"</span>, <span class="bu">len</span>(recomendados))</span>
+<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Te faltan:"</span>, faltan)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>Ya cumples: 2 de 5
+Te faltan: ['doble factor', 'ubicacion apagada', 'pensar antes de subir']</code></pre>
+<p>La comprensión de lista <code>[h for h in recomendados if h not in mios]</code> recorre los hábitos recomendados y se queda con los que no están en tu lista: justo los deberes que te quedan. En el ejemplo faltan tres, pero cuenta tu resultado real. Cambia <code>mios</code> por tus costumbres de verdad, ejecútalo y quédate con la lista de cuanto vas a mejorar esta semana. Un hábito apuntado como pendiente es un hábito medio conseguido; uno que ni te planteas no se cumple jamás.</p>
+</section>
+</section>
+<section id="sube-otra-vez-tu-retrato-a-partir-de-migas" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="sube-otra-vez-tu-retrato-a-partir-de-migas">Sube otra vez: tu retrato a partir de migas</h2>
+<p>Queda una pieza para entender del todo por qué la huella es peligrosa, y es la más importante: las migas <strong>no viven en un solo sitio</strong>. Una app sabe tu género, otra cuánto escuchas, otra tu top del año. Por separado, cada una guarda una tontería. El problema aparece cuando esas piezas se <em>juntan</em> —y en internet se juntan solas, porque muchas empresas comparten o venden trozos de perfil—. Vamos a verlo sobre Alex, nuestra persona inventada, siguiendo cómo se va rearmando su retrato a medida que se suma cuanto suelta cada aplicación.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>apps <span class="op">=</span> {</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"app de musica"</span>: {<span class="st">"genero"</span>},</span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"app de bienestar"</span>: {<span class="st">"franja"</span>},</span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"tu Wrapped"</span>: {<span class="st">"top"</span>},</span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a>tengo <span class="op">=</span> <span class="bu">set</span>()</span>
+<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> nombre, filtra <span class="kw">in</span> apps.items():</span>
+<span id="cb32-9"><a href="#cb32-9" aria-hidden="true" tabindex="-1"></a>    tengo <span class="op">=</span> tengo <span class="op">|</span> filtra          <span class="co"># sumo el dato que aporta esta app</span></span>
+<span id="cb32-10"><a href="#cb32-10" aria-hidden="true" tabindex="-1"></a>    info <span class="op">=</span> informe_huella(alex, tengo)</span>
+<span id="cb32-11"><a href="#cb32-11" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"con </span><span class="sc">{</span>nombre<span class="sc">:16s}</span><span class="ss">: escondida entre </span><span class="sc">{</span>info[<span class="st">'te_escondes_entre'</span>]<span class="sc">:3d}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>con app de musica   : escondida entre 109
+con app de bienestar: escondida entre  36
+con tu Wrapped      : escondida entre   1</code></pre>
+<p>Ninguna de esas tres aplicaciones sabe, por sí sola, quién es Alex. La de música solo tiene su género; la de bienestar, cuánto escucha; y su Wrapped público, el resumen del año, su artista y su tema estrella. Pero mira la última línea: al juntar las tres piezas —y solo hace falta que alguien las cruce, como Sweeney cruzó sus dos listas— Alex queda señalada, escondida entre una sola persona, ella misma. Ese <code>tengo = tengo | filtra</code> («añade a mi retrato el dato que sabe esta app») es, en pequeño, cuanto pasa a lo grande cuando se combinan bases de datos. La moraleja cierra la misión: no controlas tu huella vigilando una aplicación, la controlas <strong>repartiendo menos migas por todas</strong>. Cada pieza que no sueltas es una que no se podrá juntar con las demás.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Para saber más: por qué jugamos con gente inventada">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Para saber más: por qué jugamos con gente inventada
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Te habrás fijado en que toda la campaña —la música, y ahora este grupo de 600 perfiles— usa datos <strong>sintéticos</strong>: fabricados por el ordenador, sin corresponder a nadie real. No es solo comodidad; es la primera regla de quien enseña con datos sensibles. Si el dato no es de nadie, no hay a quién reidentificar ni a quién dañar, y aun así se aprende exactamente igual. Los profesionales usan esta misma idea para proteger a las personas: en vez de repartir el dato real de la gente, fabrican uno inventado que se le parece en lo estadístico y comparten ese. Tiene truco —un dato sintético mal hecho puede filtrar sin querer casos raros del original—, pero bien usado es una de las mejores herramientas de privacidad que existen. Que este libro no haya usado ni una persona real en ocho misiones no es casualidad: es el ejemplo predicando con el ejemplo.</p>
+</div>
+</div>
+</section>
+<section id="el-jefe-de-parte-tu-escudo-de-privacidad" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="el-jefe-de-parte-tu-escudo-de-privacidad">El jefe de parte: tu escudo de privacidad</h2>
+<p>Hora del <strong>jefe de parte</strong>, el miniproyecto que cierra la misión. El encargo del jefe es fabricar un <strong>escudo</strong>: una función que compare dos maneras de comportarse —compartirlo todo frente a compartir lo justo— y demuestre, con números, que callar pistas protege. Usaremos el medidor que acabas de construir.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>peligro <span class="op">=</span> informe_huella(alex, {<span class="st">"genero"</span>, <span class="st">"franja"</span>, <span class="st">"top"</span>})</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>seguro <span class="op">=</span> informe_huella(alex, {<span class="st">"genero"</span>, <span class="st">"franja"</span>})</span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Compartiendolo todo:"</span>, peligro[<span class="st">"te_escondes_entre"</span>], <span class="st">"persona(s)"</span>)</span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Compartiendo lo justo:"</span>, seguro[<span class="st">"te_escondes_entre"</span>], <span class="st">"personas"</span>)</span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a>ganancia <span class="op">=</span> seguro[<span class="st">"te_escondes_entre"</span>] <span class="op">-</span> peligro[<span class="st">"te_escondes_entre"</span>]</span>
+<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Al callar el top, te escondes en"</span>, ganancia, <span class="st">"personas mas"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>Compartiendolo todo: 1 persona(s)
+Compartiendo lo justo: 36 personas
+Al callar el top, te escondes en 35 personas mas</code></pre>
+<p>Ahí está tu escudo, dicho en un número que se enseña: callar un solo dato —tu top del año— convierte «ser la única» en «esconderse entre treinta y seis». Treinta y cinco personas más de multitud a cambio de guardarte tu artista y tu canción favoritos. Ese es el trato que te ofrece la privacidad, y es buenísimo.</p>
+<section id="lo-lograste-nivel-jefe" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="lo-lograste-nivel-jefe">¿Lo lograste? (nivel jefe)</h3>
+<p>El jefe también se comprueba. Esta celda verifica las dos ideas del escudo: que compartirlo todo señala, y que callar lo justo esconde.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb36" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> peligro[<span class="st">"senialada"</span>] <span class="kw">is</span> <span class="va">True</span>, <span class="st">"Con 3 datos deberia quedar senialada."</span></span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> seguro[<span class="st">"senialada"</span>] <span class="kw">is</span> <span class="va">False</span>, <span class="st">"Con 2 datos deberia esconderse."</span></span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Escudo validado: cada pista que callas agranda tu escondite."</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>Escudo validado: cada pista que callas agranda tu escondite.</code></pre>
+<p>Dos guardianes, una sola frase de victoria. Si los dos callan, tu escudo es sólido: no lo crees porque suene bien, lo sabes porque lo has comprobado sobre un grupo entero. Y fíjate en lo que <em>no</em> hemos hecho en toda la misión —ni una vez—: identificar a una persona real. Todo el trabajo ha sido sobre un grupo inventado, y todo con un único fin, protegerte. Ese es el oficio del guardián.</p>
+</section>
+</section>
+<section id="retos-elige-tu-nivel" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="retos-elige-tu-nivel">Retos: elige tu nivel</h2>
+<p>Ahora te toca a ti. Los retos suben de dificultad: <span class="math inline">\(\star\)</span> es imprescindible, <span class="math inline">\(\star\star\)</span> te reta y <span class="math inline">\(\star\star\star\)</span> es de jefe. Haz al menos todos los de una estrella. Y recuerda el marco de la misión: todos los retos son <strong>defensivos</strong> —revisar lo tuyo, contar tus pistas, cuidar a los demás—; ninguno consiste en averiguar nada de nadie real.</p>
+<ul>
+<li><p>★ <strong>Cuenta tus pistas.</strong> Mira uno de tus perfiles públicos y anota cuántos de estos datos aparecen: género o artista favorito, cuánto escuchas, instituto, barrio o ciudad, equipo o grupo favorito. ¿Cuántos hay? Con el embudo de la misión en la cabeza, ¿te preocupa la suma?</p></li>
+<li><p>★ <strong>Revisa un ajuste.</strong> Abre los ajustes de privacidad de una aplicación que uses. Mira quién puede ver tus publicaciones y cámbialo a «solo contactos» si estaba abierto. Apunta qué cambiaste.</p></li>
+<li><p>★ <strong>Cambia el grupo.</strong> Vuelve al primer listado y prueba con <code>N = 1000</code> en lugar de 600. Antes de ejecutar, apuesta: ¿el porcentaje de personas señaladas con cuatro pistas subirá o bajará? Compruébalo.</p></li>
+<li><p>★ <strong>La cookie, con tus palabras.</strong> Explícale a alguien de tu casa, en dos frases, por qué rechazar la cookie no borra tu huella. Enseñar algo es la mejor prueba de haberlo entendido.</p></li>
+<li><p>★★ <strong>Guarda tu top del año.</strong> Modifica el embudo de Alex para que comparta su artista favorito pero <em>no</em> el tema estrella. ¿En cuánta gente se esconde ahora? Compara con las cinco personas de antes y con la única de después, y saca la conclusión.</p></li>
+<li><p>★★ <strong>Tu propio medidor.</strong> Amplía <code>informe_huella</code> para que acepte también la pista <code>"artista"</code> por separado (solo el artista, sin el tema). Así puedes medir qué pasa cuando das medio top —el artista, pero no la canción—.</p></li>
+<li><p>★★ <strong>Menos pistas, más multitud.</strong> Escribe un bucle que recorra estas tres opciones de Alex —<code>{"genero"}</code>, <code>{"genero", "franja"}</code>, <code>{"genero", "franja", "top"}</code>— y para cada una imprima en cuánta gente se esconde. Acabas de dibujar tu propia escalera de defensa.</p></li>
+<li><p>★★ <strong>El mensaje que pides.</strong> Redacta el mensaje que le enviarías a un amigo para pedirle permiso antes de subir una foto en la que sale. Cuidar la huella ajena también se practica con palabras.</p></li>
+<li><p>★★ <strong>Tu adulto de confianza.</strong> Escribe una lista de tres situaciones en internet en las que pedirías ayuda a una persona adulta, y a quién acudirías en cada una. Tenerlo pensado antes es media batalla ganada.</p></li>
+<li><p>★★ <strong>Revisa un permiso.</strong> Abre los permisos de una aplicación en tu móvil y encuentra uno que esté abierto y que la app no necesite de verdad (¿por qué querría tu ubicación una app de música?). Ciérralo y comprueba que la app sigue yendo. Apunta cuál cerraste.</p></li>
+<li><p>★★ <strong>Caza el cebo.</strong> Piensa en un mensaje de <em>phishing</em> que hayas visto (o invéntate uno creíble) y escribe las tres señales que lo delatan. Enseñárselas a alguien de casa es un reto de una estrella extra.</p></li>
+<li><p>★★★ <strong>El jefe: informe de tres.</strong> Elige tres fichas del grupo inventado (por ejemplo las de índice 0, 1 y 2) y pásale cada una a <code>informe_huella</code> con sus tres pistas. Imprime, para cada una, en cuánta gente se esconde. ¿Están todas señaladas? Comenta por qué.</p></li>
+<li><p>★★★ <strong>El jefe: tu escudo personal.</strong> Escribe una función <code>revisa_habitos</code> que reciba una lista de hábitos que ya cumples (por ejemplo <code>["cuenta privada", "doble factor"]</code>) y una lista de los recomendados, y devuelva cuáles te faltan. No mide huellas de nadie: mide tu propia defensa. Ejecútala con tus hábitos reales y ponte deberes.</p></li>
+<li><p>★★★ <strong>El jefe: bits y grupos.</strong> Usando <code>np.log2</code>, calcula cuántos bits hacen falta para señalar a alguien en tu grupo (600), en tu instituto (invéntate un número) y en tu ciudad. Ordénalos de menos a más y explica en una frase por qué en el grupo pequeño hacen falta menos pistas.</p></li>
+</ul>
+<p><em>¿Te has atascado?</em> En el apéndice&nbsp;C tienes, para cada reto, primero una pista y solo después la solución. Pero el pacto es este: entra ahí <em>después</em> de haberlo intentado de verdad.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Para saber más: por qué «anónimo» casi nunca lo es">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Para saber más: por qué «anónimo» casi nunca lo es
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Cuando una empresa dice «tus datos son anónimos», suele querer decir «les he quitado el nombre». Ya sabes que no es lo mismo: los datos que quedan —género, horas de escucha, gustos, artistas— siguen siendo una huella, y basta cruzarlos con otra lista para volver a poner el nombre encima, como hizo Sweeney. Anonimizar de verdad es mucho más difícil: hay que <em>engordar</em> los grupos hasta que cada persona se parezca al menos a otras cuantas (agrupar los géneros en familias, redondear las horas), y aun así se escapan casos raros. Por eso los profesionales que se lo toman en serio prefieren, muchas veces, trabajar con datos <strong>sintéticos</strong> —inventados, como el grupo de esta misión—: si el dato no corresponde a nadie, no hay a quién reidentificar. Es la razón por la que toda esta campaña usa la música y la gente de mentira: se aprende igual, sin poner a nadie en riesgo.</p>
+</div>
+</div>
+</section>
+<section id="tu-caja-de-herramientas" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="tu-caja-de-herramientas">Tu caja de herramientas</h2>
+<p>Mira cuánto sabes ahora sobre tu huella y no sabías hace unas páginas. Esta es tu chuleta; pégala en la bitácora.</p>
+<ul>
+<li><p><strong>Huella digital:</strong> el rastro de datos que dejas. <em>Activa</em> (lo que publicas) y <em>pasiva</em> (el rastro que dejas sin querer, tu historial de escucha incluido).</p></li>
+<li><p><strong>La trampa:</strong> ningún dato te señala solo; la <em>combinación</em>, sí. Tres o cuatro pistas cotidianas —género, horas, tu top— bastan.</p></li>
+<li><p><strong>Bits:</strong> la moneda de las pistas. Señalar a alguien entre <span class="math inline">\(N\)</span> pide <span class="math inline">\(\log_2 N\)</span> bits; cuanta menos gente, menos pistas hacen falta.</p></li>
+<li><p><strong>Cookie:</strong> notita guardada, se puede rechazar y borrar. La <em>huella del navegador</em> no se guarda —no se borra—.</p></li>
+<li><p><strong>Datos especiales:</strong> tu <em>cara</em> (no se cambia) y tu <em>salud</em>. Pesan más; protégelos más.</p></li>
+<li><p><strong>Defensa:</strong> da menos pistas, revisa tus ajustes, piensa antes de subir, respeta la huella ajena, cuida tus llaves.</p></li>
+<li><p><strong>La regla:</strong> tu seguridad no es un dato secreto, es cuántos datos callas. Menos pistas, más multitud.</p></li>
+<li><p><strong>Y sobre todo:</strong> si algo te incomoda, <em>pide ayuda a un adulto de confianza</em>. Cuanto antes.</p></li>
+</ul>
+<p>No memorices la lista: úsala esta semana. Un hábito solo cuenta cuando lo haces.</p>
+</section>
+<section id="el-guardián-no-vigila" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="el-guardián-no-vigila">El guardián no vigila</h2>
+<p>Antes de cerrar, volvamos a donde empezamos, porque ahí nace el nombre de la insignia. Toda esta misión te ha enseñado cómo unas pocas pistas señalan a una persona. Ese conocimiento es una herramienta, y una herramienta se puede usar para dos cosas opuestas: para <em>protegerte</em> o para <em>acechar a otro</em>. El guardián de la huella elige siempre la primera, y no por miedo al castigo, sino porque entiende algo sencillo: la privacidad solo funciona si es de todos. Si yo respeto la tuya y tú la mía, los dos estamos más seguros. En cuanto alguien empieza a usar estas ideas para hurgar en la vida de los demás —cotillear la lista de otro, seguirle el rastro—, rompe el pacto que nos protege a todos —empezando por él—.</p>
+<p>Por eso, fíjate en lo que <em>no</em> has hecho en toda la misión. No has buscado datos de ninguna persona real. No has cruzado listas de nadie. No has medido la huella de un compañero para «ver qué encontrabas». Todo ha sido sobre un grupo inventado y sobre ti mismo, con un único fin: aprender a cuidarte y a cuidar. Si alguna vez sientes la tentación de usar esto contra alguien —por curiosidad, por una broma, por despecho—, para y recuerda: eso no es de guardián, es justo lo que un guardián impide. La destreza que has ganado te obliga un poco más, no un poco menos. Quien sabe abrir cerraduras es, precisamente, quien más cuidado debe tener con las puertas ajenas.</p>
+<p><strong>Una nota para tu yo del futuro.</strong> Dentro de unos años tendrás más cuentas, más seguidores, más vida en internet —y más que proteger—. Guarda esta misión. El grupo de 600 seguirá enseñando lo mismo: que no te delata ningún dato suelto, sino la colección; que dar menos pistas te esconde en más gente; y que la mejor defensa no es un programa, sino un hábito y una persona de confianza a quien acudir. Si eso te acompaña, ya eres guardián para siempre.</p>
+</section>
+<section id="cuando-quieras-ir-en-serio" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="cuando-quieras-ir-en-serio">Cuando quieras ir en serio</h2>
+<p>Lo de hoy ha sido un juego con un grupo inventado, y para entender la idea es perfecto. Pero detrás hay un oficio entero, el de proteger los datos de las personas de verdad, y es de los que más falta harán en los próximos años. Quien trabaja con datos aprende a anonimizarlos bien, a medir cuánto revela cada respuesta con una técnica llamada <em>privacidad diferencial</em>, a fabricar datos sintéticos que sirvan sin exponer a nadie, y a montar una «cadena de custodia» para que un dato sensible no ande suelto. Todo eso te espera en el volumen adulto del que nace este libro, si algún día quieres cruzar ese puente. Por ahora te basta con quien ya eres: alguien que entiende su propia huella y sabe cuidarla —la suya y la de los demás—.</p>
+<p><strong>Misión 8 completada.</strong> Insignia <strong>guardián de la huella</strong>, desbloqueada. Has descubierto tu rastro, has medido cuántas pistas señalan a una persona en un grupo, has comprobado que dar menos te esconde en más, y sales con una lista de hábitos para protegerte y para respetar a quienes te rodean. Has aprendido lo más difícil de la ciencia de datos: que detrás de cada fila hay una persona, y que cuidarla no es un añadido, es el trabajo. En el jefe final de la campaña dejarás el catálogo de música y cogerás <em>tus</em> datos —los tuyos, tu propio historial de Spotify— para hacerlos hablar; y ahora sabes hacerlo sin ponerte, ni poner a nadie, en riesgo.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./mis07.html" class="pagination-link" aria-label="Misión 7. Enseña a predecir">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Misión 7. Enseña a predecir</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./mis09.html" class="pagination-link" aria-label="Misión 9. Tu propio análisis">
+        <span class="nav-page-text">Misión 9. Tu propio análisis</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 Manuel Muñoz Plá · Edición web bajo licencia <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es">CC BY-NC-ND 4.0</a> (uso académico con atribución; sin uso comercial ni obras derivadas) · El código va aparte bajo licencia MIT</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

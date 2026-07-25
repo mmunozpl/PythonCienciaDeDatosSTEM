@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Misión 5. Dibuja el sonido – Ciencia de Datos para futuros científicos</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./mis06.html" rel="next">
+<link href="./mis04.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-c51ee271f6426d8ddbbd81f2fce6c0c5.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./mis05.html">Misión 5. Dibuja el sonido</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Ciencia de Datos para futuros científicos</a> 
+        <div class="sidebar-tools-main">
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Alternar modo lector">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Buscar"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Inicio</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mis01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Misión 1. Enciende la máquina</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mis02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Misión 2. Trae la música</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mis03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Misión 3. Interroga el catálogo</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mis04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Misión 4. Caza lo roto</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mis05.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Misión 5. Dibuja el sonido</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mis06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Misión 6. Mide sin engañarte</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mis07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Misión 7. Enseña a predecir</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mis08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Misión 8. Protege tu huella</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mis09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Misión 9. Tu propio análisis</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">En esta misión</h2>
+   
+  <ul>
+  <li><a href="#el-encargo" id="toc-el-encargo" class="nav-link active" data-scroll-target="#el-encargo">El encargo</a></li>
+  <li><a href="#la-herramienta" id="toc-la-herramienta" class="nav-link" data-scroll-target="#la-herramienta">La herramienta</a>
+  <ul class="collapse">
+  <li><a href="#recordatorio-qué-tienes-en-las-manos" id="toc-recordatorio-qué-tienes-en-las-manos" class="nav-link" data-scroll-target="#recordatorio-qué-tienes-en-las-manos">Recordatorio: qué tienes en las manos</a></li>
+  <li><a href="#por-qué-un-gráfico-dice-más-que-una-tabla" id="toc-por-qué-un-gráfico-dice-más-que-una-tabla" class="nav-link" data-scroll-target="#por-qué-un-gráfico-dice-más-que-una-tabla">Por qué un gráfico dice más que una tabla</a></li>
+  <li><a href="#el-lápiz-de-la-máquina-matplotlib" id="toc-el-lápiz-de-la-máquina-matplotlib" class="nav-link" data-scroll-target="#el-lápiz-de-la-máquina-matplotlib">El lápiz de la máquina: matplotlib</a></li>
+  <li><a href="#elige-el-gráfico-según-la-pregunta" id="toc-elige-el-gráfico-según-la-pregunta" class="nav-link" data-scroll-target="#elige-el-gráfico-según-la-pregunta">Elige el gráfico según la pregunta</a></li>
+  <li><a href="#barras-qué-género-es-el-más-popular" id="toc-barras-qué-género-es-el-más-popular" class="nav-link" data-scroll-target="#barras-qué-género-es-el-más-popular">Barras: ¿qué género es el más popular?</a></li>
+  <li><a href="#no-engañar-el-factor-de-mentira" id="toc-no-engañar-el-factor-de-mentira" class="nav-link" data-scroll-target="#no-engañar-el-factor-de-mentira">No engañar: el factor de mentira</a></li>
+  <li><a href="#la-letra-pequeña-el-pie-de-figura" id="toc-la-letra-pequeña-el-pie-de-figura" class="nav-link" data-scroll-target="#la-letra-pequeña-el-pie-de-figura">La letra pequeña: el pie de figura</a></li>
+  <li><a href="#colores-que-todo-el-mundo-pueda-ver" id="toc-colores-que-todo-el-mundo-pueda-ver" class="nav-link" data-scroll-target="#colores-que-todo-el-mundo-pueda-ver">Colores que todo el mundo pueda ver</a></li>
+  <li><a href="#líneas-la-loma-de-la-energía" id="toc-líneas-la-loma-de-la-energía" class="nav-link" data-scroll-target="#líneas-la-loma-de-la-energía">Líneas: la loma de la energía</a></li>
+  <li><a href="#dispersión-cuanto-más-bailable-más-alegre" id="toc-dispersión-cuanto-más-bailable-más-alegre" class="nav-link" data-scroll-target="#dispersión-cuanto-más-bailable-más-alegre">Dispersión: cuanto más bailable, más alegre</a></li>
+  <li><a href="#la-forma-de-los-datos-el-histograma" id="toc-la-forma-de-los-datos-el-histograma" class="nav-link" data-scroll-target="#la-forma-de-los-datos-el-histograma">La forma de los datos: el histograma</a></li>
+  <li><a href="#los-cuatro-reflejos-del-dibujante-honrado" id="toc-los-cuatro-reflejos-del-dibujante-honrado" class="nav-link" data-scroll-target="#los-cuatro-reflejos-del-dibujante-honrado">Los cuatro reflejos del dibujante honrado</a></li>
+  </ul></li>
+  <li><a href="#la-victoria" id="toc-la-victoria" class="nav-link" data-scroll-target="#la-victoria">La victoria</a>
+  <ul class="collapse">
+  <li><a href="#lo-lograste" id="toc-lo-lograste" class="nav-link" data-scroll-target="#lo-lograste">¿Lo lograste?</a></li>
+  <li><a href="#la-bitácora-del-analista" id="toc-la-bitácora-del-analista" class="nav-link" data-scroll-target="#la-bitácora-del-analista">La bitácora del analista</a></li>
+  </ul></li>
+  <li><a href="#sube-de-nivel-dos-rasgos-dos-líneas" id="toc-sube-de-nivel-dos-rasgos-dos-líneas" class="nav-link" data-scroll-target="#sube-de-nivel-dos-rasgos-dos-líneas">Sube de nivel: dos rasgos, dos líneas</a></li>
+  <li><a href="#sube-de-nivel-gustan-más-las-explícitas" id="toc-sube-de-nivel-gustan-más-las-explícitas" class="nav-link" data-scroll-target="#sube-de-nivel-gustan-más-las-explícitas">Sube de nivel: ¿gustan más las explícitas?</a></li>
+  <li><a href="#el-mapa-cruza-dos-ejes-a-la-vez" id="toc-el-mapa-cruza-dos-ejes-a-la-vez" class="nav-link" data-scroll-target="#el-mapa-cruza-dos-ejes-a-la-vez">El mapa: cruza dos ejes a la vez</a></li>
+  <li><a href="#el-jefe-de-parte-el-mapa-del-sonido-de-los-géneros" id="toc-el-jefe-de-parte-el-mapa-del-sonido-de-los-géneros" class="nav-link" data-scroll-target="#el-jefe-de-parte-el-mapa-del-sonido-de-los-géneros">El jefe de parte: el mapa del sonido de los géneros</a>
+  <ul class="collapse">
+  <li><a href="#lo-lograste-nivel-jefe" id="toc-lo-lograste-nivel-jefe" class="nav-link" data-scroll-target="#lo-lograste-nivel-jefe">¿Lo lograste? (nivel jefe)</a></li>
+  </ul></li>
+  <li><a href="#retos-elige-tu-nivel" id="toc-retos-elige-tu-nivel" class="nav-link" data-scroll-target="#retos-elige-tu-nivel">Retos: elige tu nivel</a></li>
+  <li><a href="#tu-caja-de-herramientas" id="toc-tu-caja-de-herramientas" class="nav-link" data-scroll-target="#tu-caja-de-herramientas">Tu caja de herramientas</a></li>
+  <li><a href="#cuando-quieras-ir-en-serio" id="toc-cuando-quieras-ir-en-serio" class="nav-link" data-scroll-target="#cuando-quieras-ir-en-serio">Cuando quieras ir en serio</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Misión 5. Dibuja el sonido</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><a href="https://colab.research.google.com/github/mmunozpl/PythonCienciaDeDatosSTEM/blob/main/cuadernos/mision05.ipynb" class="btn btn-primary btn-sm" role="button">▶ Abrir en Colab</a> <a href="https://mybinder.org/v2/gh/mmunozpl/PythonCienciaDeDatosSTEM/main?labpath=cuadernos%2Fmision05.ipynb" class="btn btn-secondary btn-sm" role="button">▶ Ejecutar en Binder</a></p>
+<div class="callout callout-style-default callout-note callout-titled" title="El primer arranque de Binder tarda unos minutos">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>El primer arranque de Binder tarda unos minutos
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Colab abre en segundos. Binder, la primera vez, construye el entorno en la nube (10-20 min) y luego queda en caché.</p>
+</div>
+</div>
+</div>
+<blockquote class="blockquote">
+<p><em>Misión 5. Encargo: «pinta la popularidad y la energía».<br>
+Victoria: una figura y un mapa del sonido que puedas enseñar.<br>
+Insignia en juego: <strong>cartógrafo del sonido</strong>.</em></p>
+</blockquote>
+<section id="el-encargo" class="level2">
+<h2 class="anchored" data-anchor-id="el-encargo">El encargo</h2>
+<p>Tienes en el cuaderno un catálogo entero de música: tres mil trescientas canciones con sus rasgos de sonido —lo bailable que es cada una, cuánta energía tiene, si es alegre o triste, su tempo, su duración—, ya descargadas (Misión 2), interrogadas (Misión 3) y limpias de averías (Misión 4). Es un tesoro…&nbsp;y es ilegible. Nadie, por muy listo que sea, lee tres mil trescientas filas de números y «oye» algo. Los datos, en bruto, son mudos. Para que hablen hace falta darles una forma que el ojo entienda de un vistazo, y esa forma es un <strong>gráfico</strong>.</p>
+<p>Aquí cambia el oficio. Hasta ahora le pedías a la máquina un número —una media, un conteo, el género más popular— y ella te contestaba con una cifra. En esta misión le vas a pedir algo distinto: que <strong>dibuje</strong>. Que convierta una columna de miles de valores en una línea que sube y baja, en unas barras que se comparan solas, en un mapa de colores donde cada género aparece pintado según cómo suena. Un buen gráfico no es un adorno que se pone al final para que el informe quede bonito: es una herramienta de pensamiento, la lente con la que un analista <em>descubre</em> lo que las cifras escondían.</p>
+<p>Tu encargo es <strong>pintar la popularidad y la energía</strong> de la música, y al terminar te llevarás dos trofeos. El primero, una <strong>figura</strong> que retrata cada género por sus dos caras —cuánto gusta y cuánta energía tiene—. El segundo, un <strong>mapa</strong>: una rejilla de colores que enseña, de un solo golpe, la huella de sonido de cada género. Con los dos en la mano habrás ganado la insignia <strong>cartógrafo del sonido</strong>. Pero cuidado: dibujar datos tiene una trampa peligrosa. Es facilísimo hacer un gráfico que <em>miente</em> —que exagera una diferencia minúscula, o que esconde una enorme—, y muchas veces quien lo hace ni siquiera se da cuenta. Así que esta misión no va solo de dibujar bonito. Va de dibujar <strong>honesto</strong>. Un cartógrafo del sonido que engaña no sirve para nada.</p>
+<p>Piénsalo así. Tu cerebro tiene, desde hace cientos de miles de años, un superpoder que ninguna calculadora iguala: mirar una escena y entenderla de golpe —dónde está el camino, cuál es el árbol más alto, por dónde viene el peligro—. Ese mismo poder, el de <em>ver</em>, es el que un gráfico despierta. Una tabla obliga al cerebro a hacer un trabajo que odia: leer símbolos en fila, memorizarlos y compararlos de cabeza, uno a uno. Un gráfico, en cambio, le habla en su idioma nativo —formas, alturas, colores, distancias— y por eso una tendencia que en una tabla te costaría diez minutos descubrir salta de una figura en un segundo. Dibujar datos no es adornarlos: es traducirlos al único idioma que el ojo lee sin esfuerzo. Ese es todo el oficio, y esta misión te lo enseña entero.</p>
+<section id="el-mapa-de-la-misión." class="level5">
+<h5 class="anchored" data-anchor-id="el-mapa-de-la-misión.">El mapa de la misión.</h5>
+<p>Como siempre, no saltamos a la victoria: la construimos pieza a pieza, y cada pieza es una micro-victoria que puedes enseñar. Este es el recorrido:</p>
+<ol type="1">
+<li><p>Ver <strong>por qué un gráfico dice más que una tabla</strong> —con tus propios datos—.</p></li>
+<li><p>Coger el lápiz de la máquina: <strong>matplotlib</strong>, y su modelo de figura y ejes.</p></li>
+<li><p>Aprender a <strong>elegir el gráfico según la pregunta</strong> que quieras responder.</p></li>
+<li><p>Dibujar <strong>barras</strong> para comparar géneros —y empezar el eje en cero, sin trampa—.</p></li>
+<li><p>Descubrir el <strong>factor de mentira</strong> y por qué un eje mal puesto engaña.</p></li>
+<li><p>Elegir <strong>colores que todo el mundo pueda ver</strong> (la paleta Okabe-Ito).</p></li>
+<li><p>Dibujar <strong>líneas</strong> para un rango continuo y <strong>nubes de puntos</strong> para relacionar dos cosas.</p></li>
+<li><p>Juntarlo en la <strong>figura de la victoria</strong> y vencer al <strong>jefe de parte</strong>: el <strong>mapa</strong> del sonido de los géneros.</p></li>
+</ol>
+<p>Y una regla de oro para toda la misión, hermana de la de la Misión 1: <strong>antes de dibujar, pregúntate qué quieres que se vea</strong>. Un gráfico sin una pregunta detrás es un garabato. Vamos allá.</p>
+</section>
+</section>
+<section id="la-herramienta" class="level2">
+<h2 class="anchored" data-anchor-id="la-herramienta">La herramienta</h2>
+<section id="recordatorio-qué-tienes-en-las-manos" class="level3">
+<h3 class="anchored" data-anchor-id="recordatorio-qué-tienes-en-las-manos">Recordatorio: qué tienes en las manos</h3>
+<p>Antes de dibujar nada, recuerda con qué trabajas. En la Misión 4 dejaste la música limpia y la guardaste en un fichero. Vuelve a cargarla en una celda —en Colab, con <code>pandas</code>, tu herramienta de la Misión 3—:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>musica <span class="op">=</span> pd.read_csv(<span class="st">"musica.csv"</span>)   <span class="co"># el que limpiaste en la Mision 4</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(musica.shape)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">list</span>(musica.columns))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>(3351, 10)
+['track_name', 'artists', 'track_genre', 'popularity',
+ 'danceability', 'energy', 'valence', 'tempo', 'duration_ms',
+ 'explicit']</code></pre>
+<p>Tres mil trescientas filas y diez columnas. Cada fila es <em>una canción</em>, y las columnas te dicen todo sobre ella: su <code>track_name</code> (título) y sus <code>artists</code> (intérpretes), el <code>track_genre</code> (el género: pop, rock, jazz…) y —las estrellas de esta misión— sus rasgos de sonido: la <code>popularity</code> (popularidad, de 0 a 100), la <code>danceability</code> (lo bailable que es, de 0 a 1), la <code>energy</code> (energía, de 0 a 1), el <code>valence</code> (lo alegre o positiva que suena, de 0 a 1), el <code>tempo</code> (pulsaciones por minuto), la <code>duration_ms</code> (duración en milisegundos) y <code>explicit</code> (si lleva lenguaje explícito, verdadero o falso). El catálogo trae ciento catorce géneros distintos; para comparar cómodo, elegimos un puñado de seis muy diferentes entre sí:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>generos <span class="op">=</span> [<span class="st">"pop"</span>, <span class="st">"rock"</span>, <span class="st">"classical"</span>, <span class="st">"hip-hop"</span>,</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>           <span class="st">"jazz"</span>, <span class="st">"reggaeton"</span>]</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Seis mundos de sonido: el pop de la radio, el rock de guitarras, la música clásica, el hip-hop, el jazz y el reggaeton. Guarda esa lista: la usarás en casi todas las figuras. Y una herramienta que ya conoces y que va a ser tu mejor amiga aquí: el <code>groupby</code> de la Misión 3, que agrupa las filas y resume cada grupo con un número. Con él sacamos, por ejemplo, la popularidad media de cada género:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>hueco <span class="op">=</span> musica[musica[<span class="st">"track_genre"</span>].isin(generos)]</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(hueco.groupby(<span class="st">"track_genre"</span>)[<span class="st">"popularity"</span>].mean().<span class="bu">round</span>(<span class="dv">1</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>track_genre
+classical    67.3
+hip-hop      87.1
+jazz         72.3
+pop          91.1
+reggaeton    89.2
+rock         87.2
+Name: popularity, dtype: float64</code></pre>
+<p>Seis números, uno por género. Ya se intuye algo —el pop y el reggaeton pegan más fuerte que el jazz o la clásica—, pero seis cifras aún se leen a ojo. La gracia de un gráfico se nota cuando las cifras son muchas. Vamos a verlo.</p>
+</section>
+<section id="por-qué-un-gráfico-dice-más-que-una-tabla" class="level3">
+<h3 class="anchored" data-anchor-id="por-qué-un-gráfico-dice-más-que-una-tabla">Por qué un gráfico dice más que una tabla</h3>
+<p>Hagamos una prueba honesta, contigo de juez. Vamos a mirar cómo se relaciona la <strong>popularidad</strong> con la <strong>energía</strong>: la popularidad media de las canciones en cada nivel de energía, de las más apagadas (energía 0) a las más desatadas (energía 1), redondeando la energía a un decimal. Son solo once números —pocos—, y aun así vas a comprobar que en forma de tabla no dicen casi nada y en forma de dibujo lo cuentan todo. Y ojo, no te lo voy a contar yo: lo vas a <em>sentir</em> tú, que es muy distinto. Prepárate para notar el momento exacto en que un montón de cifras se convierte, de golpe, en una historia que entiendes. Ese chispazo —«ah, ya lo veo»— es la razón de ser de esta misión entera.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>nivel <span class="op">=</span> (musica[<span class="st">"energy"</span>] <span class="op">*</span> <span class="dv">10</span>).<span class="bu">round</span>() <span class="op">/</span> <span class="dv">10</span>   <span class="co"># energia a un decimal</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>perfil <span class="op">=</span> musica.groupby(nivel)[<span class="st">"popularity"</span>].mean().<span class="bu">round</span>(<span class="dv">1</span>)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(perfil.to_dict())</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>{0.0: 65.0, 0.1: 56.0, 0.2: 59.4, 0.3: 62.3, 0.4: 65.8, 0.5: 69.5,
+ 0.6: 70.0, 0.7: 70.5, 0.8: 71.7, 0.9: 68.6, 1.0: 59.7}</code></pre>
+<p>Léela con calma. ¿Ves el patrón? Cuesta, ¿verdad? Hay que ir número a número, recordar el anterior, comparar…&nbsp;y aun así la forma no aparece. Tu cerebro no está hecho para leer tablas: está hecho para <em>ver</em>. La figura&nbsp;5.1 pone los mismos once números de dos maneras, la tabla a la izquierda y un gráfico de línea a la derecha, y la diferencia es brutal.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figs/mis05/fig_01.svg" class="img-fluid figure-img"></p>
+<figcaption><strong>Figura&nbsp;5.1.</strong> <strong>Los mismos números, dos formas.</strong> Los mismos once números —la popularidad media en cada nivel de energía— como tabla (izquierda) y como línea (derecha). La tabla obliga a leer cifra a cifra; el gráfico enseña de un vistazo la <em>loma</em>: la popularidad sube con la energía hasta un punto dulce hacia 0,8 y luego cae. Datos: <code>musica.csv</code>. Figura <code>mis05_tabla_vs_grafico</code>.</figcaption>
+</figure>
+</div>
+<p>En cuanto los números se vuelven una línea, la historia salta a la cara: la popularidad dibuja una <strong>loma</strong>. Sube desde las canciones más apagadas, llega a su cima en las de energía media-alta —hacia 0,8, con 71,7 de popularidad media— y vuelve a caer en las más desatadas (energía 1,0, que baja a 59,7). Hay un <em>punto dulce</em>: ni demasiado sosa ni pasadísima de vueltas. No has hecho ninguna cuenta nueva —son los mismos once números de antes—, pero ahora los <em>entiendes</em>. Eso es un gráfico: la misma información, colocada de forma que el ojo la lea sin esfuerzo.</p>
+<p>Detrás de esto hay una ciencia, y merece un minuto. Hace ya cuarenta años, dos investigadores, William Cleveland y Robert McGill, midieron con qué precisión juzgan las personas las cantidades según cómo se dibujen. Su descubrimiento ordena todo lo que harás en esta misión: el ojo compara con muchísima precisión <strong>posiciones</strong> (dos puntos sobre una misma regla) y <strong>longitudes</strong> (dos barras); comparamos regular los <strong>ángulos</strong>; y comparamos fatal las <strong>áreas</strong> y los <strong>colores</strong>. De ahí sale la primera regla del oficio: <em>siempre que puedas, codifica lo que importa como una posición o una longitud, no como un ángulo o un tamaño</em>. Por eso, más adelante, unas barras ganarán casi siempre a una tarta.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Para saber más: por eso la tarta casi nunca gana">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Para saber más: por eso la tarta casi nunca gana
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>El famoso gráfico de tarta (<em>pie chart</em>) pide justo lo que peor hacemos: comparar ángulos de porciones. ¿La porción azul es mayor o menor que la naranja, si las dos rondan un cuarto del círculo? Hay que entornar los ojos. Las mismas cantidades en barras —posiciones sobre un eje— se comparan solas y, de regalo, se pueden ordenar. La tarta solo se defiende con dos o tres porciones muy dispares; en casi todo lo demás, gana la barra. No es una manía: es que el ojo mide mejor una longitud que un ángulo.</p>
+</div>
+</div>
+<p>Que quede clara una cosa, para no coger manía a las tablas: la tabla no es el enemigo. Si lo que necesitas es <em>un valor exacto</em> —«¿cuánto marca exactamente la popularidad media a energía 0,5?»—, una tabla gana a cualquier gráfico, que te obligaría a estimar a ojo. Lo que pasa es que tabla y gráfico responden a preguntas distintas: la tabla es para <strong>consultar</strong> un número concreto; el gráfico, para <strong>ver</strong> una forma, una tendencia, una comparación. La torpeza está en confundirlas —soltar una tabla de cien filas cuando lo que querías era enseñar que la energía tiene un punto dulce—. La regla es fácil: si tu mensaje es «este valor exacto», tabla; si es «mira cómo cambia» o «mira cuál es mayor», gráfico. En esta misión casi siempre querrás lo segundo.</p>
+</section>
+<section id="el-lápiz-de-la-máquina-matplotlib" class="level3">
+<h3 class="anchored" data-anchor-id="el-lápiz-de-la-máquina-matplotlib">El lápiz de la máquina: matplotlib</h3>
+<p>La herramienta con la que Python dibuja se llama <strong>matplotlib</strong>. Nació en 2003, de la mano de un científico llamado John Hunter que quería hacer figuras de calidad sin salir de Python, y desde entonces es la base sobre la que se apoya casi todo lo demás. En Colab ya viene instalada; solo hay que llamarla. Su apodo de siempre es <code>plt</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">3.5</span>))</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>ax.plot([<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>], [<span class="dv">10</span>, <span class="dv">40</span>, <span class="dv">25</span>, <span class="dv">30</span>])</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"mi primer grafico"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Fíjate en la primera línea de dibujo, porque es la más importante de toda la biblioteca: <code>fig, ax = plt.subplots()</code>. Te devuelve dos cosas con nombre. La <code>fig</code> (de <em>figure</em>, «figura») es el <strong>lienzo</strong> entero, la hoja de papel. El <code>ax</code> (de <em>axes</em>, «ejes») es la <strong>región donde de verdad se dibuja</strong>, con sus ejes y su cuadrícula. A partir de ahí, todo lo que quieras pintar se lo pides al <code>ax</code> con un punto: <code>ax.plot(...)</code> traza una línea, <code>ax.bar(...)</code> unas barras, <code>ax.scatter(...)</code> una nube de puntos. Y las etiquetas, igual: <code>ax.set_title</code>, <code>ax.set_xlabel</code> (el rótulo del eje horizontal), <code>ax.set_ylabel</code> (el del vertical). Es siempre el mismo patrón, y cuando lo interiorizas dibujas cualquier cosa: <em>crea la pareja <code>fig, ax</code>; pide dibujos al <code>ax</code>; ponle etiquetas honradas</em>.</p>
+<section id="una-figura-se-construye-por-capas." class="level5">
+<h5 class="anchored" data-anchor-id="una-figura-se-construye-por-capas.">Una figura se construye por capas.</h5>
+<p>No intentes escribir la figura perfecta de un tirón. Un buen dibujante empieza por lo esencial —los datos— y va añadiendo detalles uno a uno, ejecutando después de cada paso para ver cómo mejora. Mira cómo crece la misma figura, capa a capa. Primero, solo los datos, pelados:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">3.5</span>))</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>ax.plot(perfil.index, perfil.values)      <span class="co"># paso 1: los datos, sin mas</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Ya se ve la curva, pero nadie sabría qué mide. Añade los rótulos de los ejes —sin ellos, un gráfico es un acertijo—:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"energia (0 a 1)"</span>)          <span class="co"># paso 2: que mide cada eje</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"popularidad media"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Y, por último, un título que diga de qué va:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Popularidad segun la energia"</span>)   <span class="co"># paso 3: el titulo</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Tres pasos, tres micro-victorias. Esa costumbre —dibujar, mirar, añadir una cosa, volver a mirar— es como se trabaja de verdad, y es mil veces menos frustrante que pelearte con veinte órdenes a la vez sin saber cuál falló. Y un aviso: el rótulo de eje que falta es el error más común y más tonto de todos. No dejes nunca una figura sin decir qué mide cada eje y en qué unidades; una figura sin rótulos es un acertijo, no una respuesta.</p>
+</section>
+<section id="las-partes-de-una-figura." class="level5">
+<h5 class="anchored" data-anchor-id="las-partes-de-una-figura.">Las partes de una figura.</h5>
+<p>Conviene ponerle nombre a lo que ves, porque cada nombre es también la orden que lo dibuja. Una figura de matplotlib tiene: el <strong>título</strong> (lo pone <code>set_title</code>), los dos <strong>ejes</strong> con sus <strong>rótulos</strong> (<code>set_xlabel</code> y <code>set_ylabel</code>), las <strong>marcas</strong> numeradas de cada eje —los <em>ticks</em>, que puedes elegir con <code>set_xticks</code>—, la <strong>cuadrícula</strong> tenue de fondo que ayuda a leer los valores, y el <strong>área de dibujo</strong> donde caen los datos. No hace falta tocarlas todas cada vez —matplotlib pone marcas y cuadrícula por su cuenta—, pero saber cómo se llaman te da el mando: cuando quieras que el eje de energía marque solo 0, 0,25, 0,5, 0,75 y 1 en vez de todos los números, ya sabes que eso es un <code>set_xticks</code>. Poco a poco irás mandando tú sobre cada pieza, en vez de conformarte con lo que sale por defecto.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Para saber más: las dos caras de matplotlib">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Para saber más: las dos caras de matplotlib
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Por internet verás mucho código que dibuja con <code>plt.plot(...)</code>, <code>plt.title(...)</code>, sin crear ningún <code>ax</code>. Funciona: es la «cara rápida» de matplotlib, que dibuja sobre una figura invisible «la de ahora mismo». Es cómoda para un tanteo, pero se lía en cuanto tienes dos gráficos, porque nunca sabes sobre cuál está actuando cada orden. La forma con <code>fig, ax</code> que usamos aquí es la «cara ordenada»: cada gráfico tiene su nombre y no hay magia oculta. Aprende esta desde el principio y te ahorrarás muchos líos.</p>
+</div>
+</div>
+</section>
+<section id="guardar-la-figura-de-verdad." class="level5">
+<h5 class="anchored" data-anchor-id="guardar-la-figura-de-verdad.">Guardar la figura de verdad.</h5>
+<p>Un gráfico que solo se ve en la pantalla se pierde. Para quedártelo, guárdalo en un fichero con <code>fig.savefig</code>. Y aquí un consejo de profesional: guárdalo en <strong>PDF</strong>, no en foto.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>fig.savefig(<span class="st">"mi_grafico.pdf"</span>)   <span class="co"># vectorial: no pixela nunca</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Un PDF es un dibujo <em>vectorial</em>: guarda las instrucciones («una línea de aquí a allá»), no una cuadrícula de puntitos como una foto. ¿La ventaja? Que puedes ampliarlo todo lo que quieras —imprimirlo en un póster— y nunca se ve pixelado. Una imagen <code>.png</code> está bien para pegar en un chat; un <code>.pdf</code> es lo que llevas a un informe serio. Y otra ventaja escondida, que enlaza con la regla sagrada de la Misión 1 —la reproducibilidad—: tu figura ya no es un fichero suelto que podrías perder, sino unas líneas de código que la vuelven a fabricar idéntica siempre que las ejecutes. La figura <em>es</em> código.</p>
+</section>
+</section>
+<section id="elige-el-gráfico-según-la-pregunta" class="level3">
+<h3 class="anchored" data-anchor-id="elige-el-gráfico-según-la-pregunta">Elige el gráfico según la pregunta</h3>
+<p>Aquí está el secreto que separa a quien dibuja bien de quien dibuja al tuntún: <strong>el gráfico lo elige la pregunta, no tu gusto</strong>. Antes de tocar <code>matplotlib</code>, di en voz alta qué quieres saber, y la forma casi se elige sola. Estas son las cinco preguntas que cubren casi todo, con su gráfico:</p>
+<ul>
+<li><p><strong>«¿Cuál es mayor?»</strong> —comparar cantidades entre categorías (los géneros)—. El gráfico es de <strong>barras</strong>. El ojo compara longitudes de maravilla.</p></li>
+<li><p><strong>«¿Cómo cambia a lo largo de un rango?»</strong> —la evolución de algo según sube un rasgo continuo, como la energía o el tempo—. El gráfico es de <strong>líneas</strong>. La línea une un valor con el siguiente y dibuja la tendencia.</p></li>
+<li><p><strong>«¿Van juntas dos cosas?»</strong> —si cuando una sube la otra sube o baja (la bailabilidad y la alegría, la energía y la positividad)—. El gráfico es de <strong>dispersión</strong>, una nube de puntos.</p></li>
+<li><p><strong>«¿Qué pasa cruzando dos ejes a la vez?»</strong> —el género <em>y</em> el rasgo—. El gráfico es un <strong>mapa de calor</strong>: una rejilla de colores. Ese será tu mapa final.</p></li>
+<li><p><strong>«¿Cómo se reparte una sola cosa?»</strong> —¿son casi todas las canciones parecidas de populares o hay de todo?—. El gráfico es un <strong>histograma</strong>, que cuenta cuántas caen en cada tramo.</p></li>
+</ul>
+<p>Guárdate esta lista como una brújula. Cada vez que vayas a dibujar, vuelve a ella: primero la pregunta, después la forma. Fíjate en que ninguna de las cinco filas empieza por «quiero un gráfico de barras»: empieza por una <em>pregunta</em>, y la forma viene detrás, casi sola. Ese es el orden de un analista, y el revés —elegir la forma bonita y luego buscarle un dato que meterle dentro— es el de quien acaba engañándose. Recorramos ahora las formas, una a una, con tu catálogo de música.</p>
+</section>
+<section id="barras-qué-género-es-el-más-popular" class="level3">
+<h3 class="anchored" data-anchor-id="barras-qué-género-es-el-más-popular">Barras: ¿qué género es el más popular?</h3>
+<p>Primera pregunta, la más natural: <em>¿qué género es el más popular?</em>. Es un «¿cuál es mayor?» de manual, así que toca <strong>barras</strong>. Ya tienes la popularidad media de cada género; solo hay que dibujarla. Pero fíjate en las cuatro decisiones que convierten unas barras del montón en unas barras de analista, porque cada línea del código paga una de ellas.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>med <span class="op">=</span> hueco.groupby(<span class="st">"track_genre"</span>)[<span class="st">"popularity"</span>].mean().<span class="bu">round</span>(<span class="dv">1</span>)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>med <span class="op">=</span> med.sort_values()              <span class="co"># 1) ORDENAR por valor</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>colores <span class="op">=</span> [<span class="st">"#8a8a8a"</span>] <span class="op">*</span> <span class="bu">len</span>(med)     <span class="co"># 2) todo en gris...</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>colores[<span class="op">-</span><span class="dv">1</span>] <span class="op">=</span> <span class="st">"#D55E00"</span>              <span class="co">#    ...y el mejor, resaltado</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">5.6</span>, <span class="fl">3.2</span>))</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>ax.barh(<span class="bu">range</span>(<span class="bu">len</span>(med)), med.values, color<span class="op">=</span>colores)  <span class="co"># barras horizontales</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>ax.set_yticks(<span class="bu">range</span>(<span class="bu">len</span>(med)))</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>ax.set_yticklabels(med.index)</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>ax.set_xlim(<span class="dv">0</span>, <span class="dv">100</span>)                  <span class="co"># 3) el eje EMPIEZA EN CERO</span></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>ax.axvline(<span class="fl">67.8</span>, color<span class="op">=</span><span class="st">"#1a1a1a"</span>, ls<span class="op">=</span><span class="st">":"</span>)   <span class="co"># 4) media del catalogo</span></span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"popularidad media (0-100)"</span>)</span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>fig.savefig(<span class="st">"mis05_barras.pdf"</span>)</span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"El genero mas popular es"</span>, med.idxmax(), <span class="st">"con"</span>, med.<span class="bu">max</span>())</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>El genero mas popular es pop con 91.1</code></pre>
+<p>El resultado es la figura&nbsp;5.2. Cada una de las cuatro decisiones importa. <strong>(1) Ordenar por valor</strong>: unas barras desordenadas obligan a saltar arriba y abajo; ordenadas, el ranking se lee solo. <strong>(2) Resaltar</strong>: pintamos todo de gris apagado y solo la barra que importa —la mejor— de color; así la mirada va directa. Ese es el buen uso del color, que la ciencia de antes situó como mal medidor pero es un señalador insuperable. <strong>(3) El eje empieza en cero</strong>, y esto es sagrado con las barras —ahora verás por qué—. Y <strong>(4) una línea de referencia</strong>: la raya de puntos marca la popularidad media de todo el catálogo (67,8), y sin esa referencia las cifras flotan; con ella, se ve de golpe que el pop, el reggaeton, el rock y el hip-hop están muy por encima de la media, el jazz algo por encima, y la clásica justo en ella.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figs/mis05/fig_02.svg" class="img-fluid figure-img"></p>
+<figcaption><strong>Figura&nbsp;5.2.</strong> <strong>¿Qué género es el más popular?</strong> Popularidad media de seis géneros, con las barras ordenadas por valor, el mejor resaltado y el eje arrancando en cero. La línea de puntos marca la popularidad media del catálogo (67,8). Datos: <code>musica.csv</code>. Figura <code>mis05_barras</code>.</figcaption>
+</figure>
+</div>
+<p>Y ahora una nota de honestidad, de esas que un cartógrafo del sonido no se salta. Mira las dos barras del medio: el rock marca 87,2 y el hip-hop 87,1. <em>Están empatados</em> —una décima de diferencia es ruido, no señal—. Cantar al rock como «más popular que el hip-hop» es casi hacer trampa: son el mismo número a efectos prácticos. Lo que sí es real y grande es el salto de los géneros de arriba (pop y reggaeton, cerca de 90) a la clásica y el jazz (por debajo de 73): ahí sí hay una historia. Fíjate qué fácil sería mentir sin querer, cantando como noticia una diferencia de una décima. De eso va, justamente, lo siguiente.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Para saber más: barras tumbadas o de pie">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Para saber más: barras tumbadas o de pie
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Usamos <code>ax.barh</code> —la hache es de <em>horizontal</em>— para tumbar las barras, y no fue capricho. Con barras horizontales, los nombres de los géneros se escriben <em>en horizontal</em> a la izquierda, cómodos de leer; con barras verticales (<code>ax.bar</code>), esos nombres largos se amontonan debajo y hay que girarlos de lado, incómodos. La regla práctica: si tus categorías tienen nombres largos o son muchas, túmbalas con <code>barh</code>; si son pocas y cortas (dos, tres palabras de una sílaba), déjalas de pie con <code>bar</code>. Pequeña decisión, gran diferencia en lo legible que queda.</p>
+</div>
+</div>
+</section>
+<section id="no-engañar-el-factor-de-mentira" class="level3">
+<h3 class="anchored" data-anchor-id="no-engañar-el-factor-de-mentira">No engañar: el factor de mentira</h3>
+<p>Coge esas dos barras casi iguales —rock 87,2 y hip-hop 87,1— y voy a enseñarte a hacer que <em>parezcan</em> completamente distintas sin cambiar ni un dato. El truco más viejo y más sucio de los gráficos: mover el punto donde empieza el eje. La figura&nbsp;5.3 lo hace con las dos mismas barras.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>dos <span class="op">=</span> med.loc[[<span class="st">"hip-hop"</span>, <span class="st">"rock"</span>]]   <span class="co"># 87.1 y 87.2</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>fig, (mal, bien) <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="fl">6.4</span>, <span class="fl">3.0</span>))</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>mal.bar(dos.index, dos.values, color<span class="op">=</span>[<span class="st">"#8a8a8a"</span>, <span class="st">"#D55E00"</span>])</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>mal.set_ylim(<span class="fl">87.0</span>, <span class="fl">87.3</span>)             <span class="co"># eje TRAMPOSO: no empieza en cero</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>mal.set_title(<span class="st">"Eje tramposo"</span>)</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>bien.bar(dos.index, dos.values, color<span class="op">=</span>[<span class="st">"#8a8a8a"</span>, <span class="st">"#D55E00"</span>])</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>bien.set_ylim(<span class="dv">0</span>, <span class="dv">100</span>)                <span class="co"># eje HONRADO: empieza en cero</span></span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>bien.set_title(<span class="st">"Eje honrado"</span>)</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>fig.savefig(<span class="st">"mis05_liefactor.pdf"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figs/mis05/fig_03.svg" class="img-fluid figure-img"></p>
+<figcaption><strong>Figura&nbsp;5.3.</strong> <strong>El mismo dato, dos mensajes opuestos.</strong> Hip-hop (87,1) y rock (87,2), una diferencia real de una décima. A la izquierda, con el eje arrancado en 87,0, una barra parece el doble que la otra: pura mentira. A la derecha, con el eje en cero, la verdad: son casi idénticas. Solo cambia dónde empieza el eje. Figura <code>mis05_liefactor</code>.</figcaption>
+</figure>
+</div>
+<p>En el panel de la izquierda el eje no empieza en cero, sino en 87,0, muy cerquita de los dos valores. ¿El efecto? Que la diferencia de una décima —la parte de la barra que asoma por encima de 87,0— se estira hasta que una barra parece el <strong>doble</strong> que la otra. Un titular tramposo diría: «¡el rock duplica en popularidad al hip-hop!». Y sería una mentira redonda, aunque cada número del gráfico sea cierto. En el panel de la derecha el eje arranca en cero, como Dios manda, y aparece la verdad desnuda: las dos barras son gemelas.</p>
+<p>Un señor llamado Edward Tufte, que dedicó su vida a estudiar cómo los gráficos engañan, le puso número a esto: el <strong>factor de mentira</strong>. Es una división muy sencilla: <em>cuánto exagera el dibujo dividido entre cuánto cambia de verdad el dato</em>. Si el dibujo es honrado, vale 1. En nuestro panel tramposo el dato cambia un 0,1 % (de 87,1 a 87,2) pero el dibujo lo enseña como un 100 %: el factor de mentira se dispara por encima de ochocientos. Cuanto más lejos de 1, más gordo el embuste. La regla que te llevas es de las que valen para toda la vida: <strong>en un gráfico de barras, el eje empieza en cero. Siempre.</strong> Porque la barra dice su valor con su <em>longitud</em>, y una longitud medida desde un cero falso miente.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Para saber más: la excepción de las líneas">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Para saber más: la excepción de las líneas
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>¿Y en un gráfico de líneas, también hay que empezar en cero? Aquí hay un matiz bonito. En una línea, el valor lo lleva la <em>posición</em> del punto, no una longitud desde la base. Si una serie oscila entre 56 y 72, dibujarla sobre un eje de 0 a 100 la aplasta en una raya casi plana y no ves la loma. Ahí es <em>legítimo</em> acercar la lupa y empezar el eje cerca de los datos —con una condición: decirlo con honradez, con el eje bien etiquetado—. La regla del cero es de las barras (que miden con longitudes), no de las líneas (que miden con posiciones). Saber cuándo aplicar una regla y cuándo no es lo que distingue a un experto de quien solo repite normas.</p>
+</div>
+</div>
+</section>
+<section id="la-letra-pequeña-el-pie-de-figura" class="level3">
+<h3 class="anchored" data-anchor-id="la-letra-pequeña-el-pie-de-figura">La letra pequeña: el pie de figura</h3>
+<p>Debajo de cada figura de este libro hay un párrafo en letra pequeña —el <strong>pie de figura</strong>— que casi nadie lee del todo y que, sin embargo, es lo que separa un gráfico serio de un dibujo cualquiera de internet. El pie honrado contesta a tres preguntas mudas que cualquier lector espabilado se hace: <em>¿qué estoy viendo?</em>, <em>¿de dónde salen estos números?</em> y <em>¿en qué unidades?</em>. Un gráfico sin pie —o con un pie que solo repite el título— te pide que te lo creas por las buenas, y un analista no pide fe: ofrece pruebas.</p>
+<p>Mira los pies de tus propias figuras. Todos dicen de dónde vienen los datos («<code>musica.csv</code>»), qué mide cada eje y con qué escala (la popularidad de 0 a 100, los rasgos de 0 a 1) y qué significa cada color o cada línea. Esa costumbre tiene un nombre grande —la <strong>procedencia</strong> del dato— y una razón sencilla: quien lea tu figura dentro de un año, o quien quiera comprobar si dijiste la verdad, tiene que poder rastrear cada número hasta su origen. Es la misma honradez de la Misión 4, ahora aplicada al dibujo: no distorsionar, declarar de dónde sale todo, dejar la figura reproducible. Cuando dibujes para enseñárselo a alguien, escribe siempre el pie —la fuente, las unidades y la fecha—. Es la firma de un cartógrafo que no tiene nada que esconder.</p>
+</section>
+<section id="colores-que-todo-el-mundo-pueda-ver" class="level3">
+<h3 class="anchored" data-anchor-id="colores-que-todo-el-mundo-pueda-ver">Colores que todo el mundo pueda ver</h3>
+<p>Un gráfico honrado también tiene que poder <em>leerse</em>, y aquí hay algo que casi nadie te cuenta: no todos vemos los colores igual. Alrededor de <strong>una de cada doce personas</strong> —sobre todo chicos— tiene algún tipo de daltonismo, y la confusión más común es entre el <strong>rojo y el verde</strong>. Piénsalo: si haces un gráfico donde «lo malo» es rojo y «lo bueno» es verde, hay un compañero de clase de cada dos aulas que no distingue tu mensaje. No es un detalle: es dejar gente fuera.</p>
+<p>La solución la encontraron dos investigadores japoneses, Masataka Okabe y Kei Ito, que diseñaron una paleta de ocho colores pensada para que se distingan <em>aunque tengas daltonismo</em>. Se llama, por ellos, la paleta <strong>Okabe-Ito</strong>, y es la que usa todo este libro —sí, también las figuras que estás viendo—. Sus colores tienen nombres de código que puedes copiar tal cual:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>AZUL      <span class="op">=</span> <span class="st">"#0072B2"</span>   <span class="co"># el azul del libro</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>BERMELLON <span class="op">=</span> <span class="st">"#D55E00"</span>   <span class="co"># el naranja-rojizo para resaltar</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>VERDE     <span class="op">=</span> <span class="st">"#009E73"</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>NARANJA   <span class="op">=</span> <span class="st">"#E69F00"</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>GRIS      <span class="op">=</span> <span class="st">"#8a8a8a"</span>   <span class="co"># para lo que quieres atenuar</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Esos códigos raros que empiezan por almohadilla son colores en formato <em>hexadecimal</em>: una receta de cuánto rojo, verde y azul lleva cada uno. No hace falta que los entiendas; basta con copiarlos. Fíjate en que en la figura de las barras usamos justo el bermellón de esta paleta para resaltar y el gris para atenuar. Además de elegir bien el color, hay una segunda regla de oro: <strong>que el color nunca sea la única pista</strong>. Si distingues dos líneas solo por el color, quien no vea ese color se pierde; pero si además una es continua y la otra de puntos, o una lleva círculos y la otra cuadrados, el gráfico se lee igual. Se llama <em>doble codificación</em>, y es de puro sentido común: da la misma información por dos caminos, y así no dejas a nadie atrás.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Para saber más: el mito de los colores por defecto">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Para saber más: el mito de los colores por defecto
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Es tentador pensar «matplotlib ya elige colores bonitos, ¿para qué complicarme?». Cuidado: los colores que matplotlib pone por defecto a cada serie <em>no</em> son seguros para el daltonismo. Hay una buena noticia, eso sí: para los mapas de calor, el degradado por defecto de matplotlib —se llama <code>viridis</code>, del morado al amarillo— sí está diseñado para verse bien con daltonismo y hasta en blanco y negro. Por eso lo usarás en tu mapa final. Pero para las barras y las líneas, elige tú los colores a mano, con Okabe-Ito. Un buen dibujante no confía en lo que viene por defecto: decide.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Para saber más: el texto alternativo">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Para saber más: el texto alternativo
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Hay un canal de accesibilidad que no se ve en el papel pero es decisivo en la web: el <strong>texto alternativo</strong> (<em>alt text</em>), la descripción que un lector de pantalla lee en voz alta a una persona ciega. Para quien no ve la imagen, un gráfico sin texto alternativo sencillamente <em>no existe</em>. Y el descuido es la norma: un estudio de cien mil cuadernos halló que el 99,8 % de las figuras hechas con código no lo tenían. Cuando publiques una figura en la web, escríbele una frase que cuente lo que se ve —«la popularidad dibuja una loma: sube con la energía hasta un punto dulce y luego cae»—. No cuesta nada y no deja fuera a nadie. La honradez de un gráfico también es esto: que pueda llegarle a todo el mundo.</p>
+</div>
+</div>
+</section>
+<section id="líneas-la-loma-de-la-energía" class="level3">
+<h3 class="anchored" data-anchor-id="líneas-la-loma-de-la-energía">Líneas: la loma de la energía</h3>
+<p>Segunda pregunta: <em>¿cómo cambia la popularidad a lo largo del rango de energía?</em>. Es un «¿cómo cambia a lo largo de un rango?», así que toca una <strong>línea</strong>. Ya la viste asomar en la figura&nbsp;5.1; ahora la dibujas tú, con nombre y etiquetas. La línea es la forma natural de un rango continuo porque une cada nivel con el siguiente y te deja recorrerlo de izquierda a derecha, de menos energía a más.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>nivel <span class="op">=</span> (musica[<span class="st">"energy"</span>] <span class="op">*</span> <span class="dv">10</span>).<span class="bu">round</span>() <span class="op">/</span> <span class="dv">10</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>perfil <span class="op">=</span> musica.groupby(nivel)[<span class="st">"popularity"</span>].mean()</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">3.5</span>))</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>ax.plot(perfil.index, perfil.values, color<span class="op">=</span><span class="st">"#0072B2"</span>, marker<span class="op">=</span><span class="st">"o"</span>)</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"energia (0 a 1)"</span>)</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"popularidad media"</span>)</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"La loma de la energia"</span>)</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Cima:"</span>, perfil.idxmax(), <span class="st">"con"</span>, <span class="bu">round</span>(perfil.<span class="bu">max</span>(), <span class="dv">1</span>))</span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Valle:"</span>, perfil.idxmin(), <span class="st">"con"</span>, <span class="bu">round</span>(perfil.<span class="bu">min</span>(), <span class="dv">1</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>Cima: 0.8 con 71.7
+Valle: 0.1 con 56.0</code></pre>
+<p>Ahí está la loma: la cima está en energía 0,8, con 71,7 de popularidad media, y el valle en energía 0,1, con 56,0. Ni las canciones apagadas ni las pasadísimas de vueltas triunfan tanto como las de energía media-alta. Una <strong>regla importante</strong> de las líneas: aquí el eje horizontal tiene un orden natural —de menos energía a más— y jamás lo reordenes por valor. A las barras las ordenábamos por tamaño para leer el ranking; un rango continuo, en cambio, tiene un orden sagrado —el de menos a más— y reordenarlo por valor destruiría lo único que el eje horizontal tiene que contar. El 0,7 va antes que el 0,8 porque tiene menos energía; punto.</p>
+<p>Hay una razón más honda para usar una línea aquí, y no unas barras. La línea <em>une</em> un nivel de energía con el siguiente, y al unirlos afirma algo: que entre 0,7 y 0,8 la popularidad pasó de un valor a otro de forma continua, sin saltos. Eso es cierto con un rasgo que crece poco a poco —la energía es un continuo— y por eso la línea encaja. Pero cuidado: unir con una línea cosas que <em>no</em> son continuas es otro engaño sutil. Si en el eje horizontal tienes los seis géneros, ¡no los unas con una línea!, porque entre «pop» y «jazz» no hay nada intermedio que la línea pueda estar contando. Para categorías sueltas, como los géneros, barras; para un continuo como la energía, líneas. La forma no solo enseña el dato: también <em>afirma</em> qué clase de dato es.</p>
+</section>
+<section id="dispersión-cuanto-más-bailable-más-alegre" class="level3">
+<h3 class="anchored" data-anchor-id="dispersión-cuanto-más-bailable-más-alegre">Dispersión: cuanto más bailable, más alegre</h3>
+<p>Tercera pregunta: <em>¿van juntas dos cosas?</em>. Tienes en los datos, para cada canción, lo bailable que es (<code>danceability</code>) y lo alegre que suena (<code>valence</code>). ¿Se relacionan? Para eso está el gráfico de <strong>dispersión</strong>: cada canción es un punto, con la bailabilidad en el eje horizontal y la alegría en el vertical. No hay forma más directa de mirar una relación —posición contra posición— y el ojo lee de un vistazo si la nube sube, baja o no va a ninguna parte.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>muestra <span class="op">=</span> musica.sample(<span class="dv">1500</span>, random_state<span class="op">=</span><span class="dv">42</span>)   <span class="co"># 1500 al azar</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">5.4</span>, <span class="fl">3.5</span>))</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>ax.scatter(muestra[<span class="st">"danceability"</span>], muestra[<span class="st">"valence"</span>],</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>           color<span class="op">=</span><span class="st">"#0072B2"</span>, alpha<span class="op">=</span><span class="fl">0.25</span>)   <span class="co"># alpha: puntos translucidos</span></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"bailabilidad (0 a 1)"</span>)</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"alegria (0 a 1)"</span>)</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>fig.savefig(<span class="st">"mis05_dispersion.pdf"</span>)</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>r <span class="op">=</span> musica[<span class="st">"valence"</span>].corr(musica[<span class="st">"danceability"</span>])</span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Relacion (r):"</span>, <span class="bu">round</span>(r, <span class="dv">2</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>Relacion (r): 0.48</code></pre>
+<p>La figura&nbsp;5.4 muestra la nube, y sube de izquierda a derecha: <strong>cuanto más bailable, más alegre</strong>. Tiene todo el sentido —una canción hecha para bailar suele sonar positiva y luminosa; una lenta y sombría, ni se baila ni levanta el ánimo—. Ese <code>r = 0,48</code> que imprimimos es el <em>coeficiente de correlación</em>, un número entre <span class="math inline">\(-1\)</span> y <span class="math inline">\(+1\)</span> que resume la nube: cerca de <span class="math inline">\(0\)</span>, no hay relación; cerca de <span class="math inline">\(+1\)</span>, cuando una sube la otra sube con fuerza (nuestro caso); cerca de <span class="math inline">\(-1\)</span>, cuando una sube la otra baja. Pero —y esto es oro— el número nunca sustituye al dibujo: solo mirando la nube ves si es una banda apretada o una niebla dispersa, algo que el <span class="math inline">\(0,48\)</span> por sí solo no te cuenta.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Para saber más: el número miente, el dibujo no">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Para saber más: el número miente, el dibujo no
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Hay un ejemplo famosísimo entre los que enseñan estadística, el «cuarteto de Anscombe»: cuatro nubes de puntos completamente distintas —una casi recta, una curva, una con un solo punto disparado— que tienen <em>exactamente</em> la misma media, la misma dispersión y la misma correlación. Si solo miras los números, parecen gemelas; en cuanto las dibujas, no se parecen en nada. La moraleja es la médula de esta misión: un resumen numérico puede esconder formas radicalmente distintas, y por eso hay que <em>mirar</em> los datos, no solo calcular con ellos. El <span class="math inline">\(r = 0{,}48\)</span> te avisa de que hay relación; solo la nube te dice de qué clase.</p>
+</div>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figs/mis05/fig_04.svg" class="img-fluid figure-img"></p>
+<figcaption><strong>Figura&nbsp;5.4.</strong> <strong>Cuanto más bailable, más alegre.</strong> Cada punto es una canción: su bailabilidad y su alegría. La nube sube hacia la derecha —más bailable, más positiva—, con una correlación de <span class="math inline">\(r = 0{,}48\)</span>. Los puntos son translúcidos (<code>alpha</code>) para que se vea la densidad donde se amontonan. Datos: <code>musica.csv</code>, muestra de 1500 con semilla 42. Figura <code>mis05_dispersion</code>.</figcaption>
+</figure>
+</div>
+<p>Un detalle técnico que salva muchos gráficos: el <code>alpha=0.25</code>. Con miles de puntos, si los pintas opacos se tapan unos a otros y todo se vuelve una mancha negra —se llama <em>sobredibujado</em>—. Al hacerlos translúcidos, donde se amontonan muchos el color se satura y donde hay pocos queda pálido: la propia densidad se convierte en información. Y una última honradez: hemos cogido una <strong>muestra</strong> de 1500 canciones al azar, con <code>random_state=42</code>, para que la nube no sea una plasta ilegible. Ese <code>42</code> es la semilla —la de la Misión 1—: garantiza que tú y yo saquemos exactamente las mismas 1500 canciones y, por tanto, la misma figura. Reproducibilidad hasta en el azar.</p>
+<p>Y aquí una advertencia que un analista lleva tatuada, porque es la más importante de toda la estadística: <strong>que dos cosas vayan juntas no significa que una cause la otra</strong>. Nuestra nube dice que las canciones bailables suelen ser más alegres, y en este caso sí hay una conexión razonable —el ánimo y el ritmo van de la mano—. Pero la correlación, por sí sola, jamás lo demuestra: podría ser que un tercer factor moviera las dos a la vez, o pura coincidencia. Hay correlaciones famosas y absurdas —cuanto más helado se vende, más gente se ahoga en la playa— que no significan que el helado ahogue a nadie: es que en verano pasan las dos cosas. La nube te enseña que dos variables bailan juntas; <em>por qué</em> bailan es una pregunta distinta, que hay que responder con cabeza y no solo con el gráfico. Lo verás con lupa en la Misión 6. De momento, graba la frase: correlación no es causa.</p>
+</section>
+<section id="la-forma-de-los-datos-el-histograma" class="level3">
+<h3 class="anchored" data-anchor-id="la-forma-de-los-datos-el-histograma">La forma de los datos: el histograma</h3>
+<p>Queda una quinta pregunta, más callada pero de las que un analista se hace antes que ninguna: <em>¿cómo se reparte una sola columna?</em>. No «¿cuál es la media?» —eso es un número solo— sino algo más rico: ¿son casi todas las canciones parecidas de populares, o hay de todo?, ¿la mayoría pega fuerte con algún caso flojo de vez en cuando, o está todo repartido por igual? Un promedio esconde eso; para verlo hace falta un <strong>histograma</strong>. La idea es cortar el rango de valores en tramos —en inglés los llaman <em>bins</em>, «cajones»— y contar cuántas canciones caen en cada tramo. La altura de cada barra es ese recuento: cuántas canciones marcaron una popularidad de ese pelo.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">5.6</span>, <span class="fl">3.4</span>))</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>ax.hist(musica[<span class="st">"popularity"</span>], bins<span class="op">=</span><span class="dv">30</span>, color<span class="op">=</span><span class="st">"#0072B2"</span>,</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>        edgecolor<span class="op">=</span><span class="st">"white"</span>)</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>ax.axvline(<span class="dv">80</span>, color<span class="op">=</span><span class="st">"#1a1a1a"</span>, ls<span class="op">=</span><span class="st">":"</span>)     <span class="co"># umbral de "muy popular"</span></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"popularidad (0-100)"</span>)</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"n de canciones"</span>)</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>fig.savefig(<span class="st">"mis05_histograma.pdf"</span>)</span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>grandes <span class="op">=</span> (musica[<span class="st">"popularity"</span>] <span class="op">&gt;=</span> <span class="dv">80</span>).<span class="bu">sum</span>()</span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Canciones muy populares (&gt;=80):"</span>, grandes)</span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Porcentaje del catalogo:"</span>,</span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a>      <span class="bu">round</span>(<span class="dv">100</span> <span class="op">*</span> (musica[<span class="st">"popularity"</span>] <span class="op">&gt;=</span> <span class="dv">80</span>).mean(), <span class="dv">1</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>Canciones muy populares (&gt;=80): 732
+Porcentaje del catalogo: 21.8</code></pre>
+<p>La figura&nbsp;5.5 enseña la forma, y cuenta una historia que ninguna media contaría. El montón de canciones se apila a la derecha, en valores altos —lo normal es que ronden los 70-80 de popularidad—, y desde ahí baja una <strong>cola larga</strong> hacia la izquierda, cada vez más flaca, hasta algún caso raro que apenas llega a 12. Es lo que se llama una distribución <em>sesgada</em>: no es simétrica como una campana, sino que tiene un lado corto y otro largo. Recuerda que este catálogo son las treinta canciones más populares de cada género, así que casi todas pegan fuerte: el 21,8 % pasa de 80 —el club de los grandes éxitos—, pero esa cola de la izquierda esconde un puñado de temas que, aun siendo lo más sonado de su género, no arrancaron. Un histograma te enseña a la vez lo normal y lo excepcional, y por eso es la primera figura que un analista dibuja de cualquier columna nueva: para saber con qué clase de dato está tratando antes de calcular nada.</p>
+<p>Y hay una trampa que el histograma te ayuda a esquivar. Es tentador resumir esta columna diciendo «la popularidad media es 68», y quedarse tan ancho. Pero en una distribución sesgada como esta, la media <em>engaña un poco</em>: esas pocas canciones flojas de la cola —las de 30, 20, 12— tiran de la media hacia abajo, de modo que la media (67,8) es <em>menor</em> que la lectura más típica (la mediana, 70,0). No es un abismo aquí, pero en distribuciones muy sesgadas —los sueldos de un país, las visitas de una web— la media puede mentir a base de bien, y solo el histograma te avisa de que hay una cola tirando de ella. Moraleja: nunca resumas una columna con un solo número sin haber mirado antes su forma. El promedio es un buen criado y un mal amo.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figs/mis05/fig_05.svg" class="img-fluid figure-img"></p>
+<figcaption><strong>Figura&nbsp;5.5.</strong> <strong>¿Cómo se reparten las canciones?</strong> Cada barra cuenta cuántas canciones tienen una popularidad de ese tramo. El grueso se apila en valores altos y baja en una cola larga hacia la izquierda (distribución sesgada); la línea de puntos marca el umbral de 80, que solo el 22 % alcanza. Datos: <code>musica.csv</code>. Figura <code>mis05_histograma</code>.</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Para saber más: cuántos cajones">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Para saber más: cuántos cajones
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>El <code>bins=30</code> decide en cuántos tramos se parte el rango, y no es un detalle inocente. Con <em>pocos</em> cajones (<code>bins=5</code>) la figura sale a brochazos y esconde la forma; con <em>demasiados</em> (<code>bins=200</code>) cada barra tiene cuatro canciones y todo es ruido dentado. La buena elección enseña la forma sin inventar picos: para miles de datos, entre 20 y 50 cajones suele ir bien. Prueba a cambiar el número y mira cómo respira el histograma —es la mejor manera de cogerle el punto—.</p>
+</div>
+</div>
+</section>
+<section id="los-cuatro-reflejos-del-dibujante-honrado" class="level3">
+<h3 class="anchored" data-anchor-id="los-cuatro-reflejos-del-dibujante-honrado">Los cuatro reflejos del dibujante honrado</h3>
+<p>Antes de la victoria, para y repasa. Has aprendido cinco formas —barras, líneas, dispersión, mapa de calor e histograma— y, mezcladas entre ellas, cuatro reglas de honradez que valen para <em>todas</em> y que quiero que se te queden como reflejos, cosas que hagas sin pensar. Son estas:</p>
+<ol type="1">
+<li><p><strong>Elige la forma que el ojo lee mejor.</strong> Posición y longitud antes que ángulo o área. Ante la duda entre tarta y barras, barras. La forma la manda la pregunta, no tu gusto.</p></li>
+<li><p><strong>No mientas con la escala.</strong> En barras, el eje empieza en cero, siempre. En líneas puedes acercar la lupa, pero dilo con el eje bien etiquetado. El factor de mentira acecha en cada eje mal puesto.</p></li>
+<li><p><strong>No dejes a nadie fuera con los colores.</strong> Paleta Okabe-Ito, y el color nunca como única pista (doble codificación: forma, trazo, leyenda).</p></li>
+<li><p><strong>Declara de dónde sale todo.</strong> Rótulos con unidades, un pie honrado con la fuente, la barra de color en los mapas. Un gráfico que no se puede rastrear no se puede creer.</p></li>
+</ol>
+<p>No son adornos de teoría: son la lista de comprobación que separa un gráfico que informa de uno que solo llena hueco —o que engaña—. Cuélgala en la bitácora y pásale revista a cada figura que dibujes, hasta que te salga sola. Con esos cuatro reflejos en la mano ya puedes cobrar la victoria sin miedo a engañarte ni a engañar.</p>
+</section>
+</section>
+<section id="la-victoria" class="level2">
+<h2 class="anchored" data-anchor-id="la-victoria">La victoria</h2>
+<p>Tienes ya las cuatro formas —barras, líneas, dispersión y, en un momento, el mapa— y las cuatro reglas de honradez. Toca cobrar el primer trofeo: una <strong>figura del sonido</strong> que retrate a los géneros por sus dos caras, la que pide tu encargo: la <strong>popularidad</strong> y la <strong>energía</strong>. La haremos con dos paneles en un mismo lienzo, porque un género tiene <em>dos</em> caras y merecen verse juntas.</p>
+<p>La primera cara ya la conoces: cuánto gusta cada género —su popularidad—. La segunda es cuánta <strong>energía</strong> tiene —si es un tema que te levanta del asiento o uno para escuchar con los ojos cerrados—. Y aquí viene lo bonito: no tienen por qué coincidir. Veamos:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>porpop <span class="op">=</span> hueco.groupby(<span class="st">"track_genre"</span>)[<span class="st">"popularity"</span>].mean().sort_values()</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>porene <span class="op">=</span> hueco.groupby(<span class="st">"track_genre"</span>)[<span class="st">"energy"</span>].mean().sort_values()</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>fig, (izq, der) <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="fl">3.1</span>))</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>izq.barh(<span class="bu">range</span>(<span class="bu">len</span>(porpop)), porpop.values, color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>izq.set_yticks(<span class="bu">range</span>(<span class="bu">len</span>(porpop)))</span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>izq.set_yticklabels(porpop.index)</span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>izq.set_title(<span class="st">"Por popularidad"</span>)</span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a>izq.set_xlabel(<span class="st">"popularidad media (0-100)"</span>)</span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a>der.barh(<span class="bu">range</span>(<span class="bu">len</span>(porene)), porene.values, color<span class="op">=</span><span class="st">"#D55E00"</span>)</span>
+<span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a>der.set_yticks(<span class="bu">range</span>(<span class="bu">len</span>(porene)))</span>
+<span id="cb23-14"><a href="#cb23-14" aria-hidden="true" tabindex="-1"></a>der.set_yticklabels(porene.index)</span>
+<span id="cb23-15"><a href="#cb23-15" aria-hidden="true" tabindex="-1"></a>der.set_title(<span class="st">"Por energia"</span>)</span>
+<span id="cb23-16"><a href="#cb23-16" aria-hidden="true" tabindex="-1"></a>der.set_xlabel(<span class="st">"energia media (0 a 1)"</span>)</span>
+<span id="cb23-17"><a href="#cb23-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-18"><a href="#cb23-18" aria-hidden="true" tabindex="-1"></a>fig.tight_layout()</span>
+<span id="cb23-19"><a href="#cb23-19" aria-hidden="true" tabindex="-1"></a>fig.savefig(<span class="st">"mis05_victoria.pdf"</span>)</span>
+<span id="cb23-20"><a href="#cb23-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-21"><a href="#cb23-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Genero mas popular:"</span>, porpop.idxmax(), <span class="bu">round</span>(porpop.<span class="bu">max</span>(), <span class="dv">1</span>))</span>
+<span id="cb23-22"><a href="#cb23-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Genero mas energico:"</span>, porene.idxmax(), <span class="bu">round</span>(porene.<span class="bu">max</span>(), <span class="dv">2</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>Genero mas popular: pop 91.1
+Genero mas energico: rock 0.7</code></pre>
+<p>Ahí la tienes, la figura&nbsp;5.6: cada género por sus dos caras. A la izquierda, la popularidad: manda el <strong>pop</strong> (91,1), seguido del reggaeton y, empatados, rock y hip-hop; abajo, jazz y clásica. A la derecha, la energía, y ¡mira cómo cambia el orden!: ahora el rey es el <strong>rock</strong> (0,70), la clásica se queda en el sótano (0,14, un tema de piano no te desata) y el pop, tan popular, es solo intermedio en energía. Lo interesante es justo eso: el género más popular no es el más enérgico. Popularidad y energía cuentan historias distintas, y por eso pintamos las dos. La única constante es la clásica: la menos popular <em>y</em> la menos enérgica de las seis.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figs/mis05/fig_06.svg" class="img-fluid figure-img"></p>
+<figcaption><strong>Figura&nbsp;5.6.</strong> <strong>Las dos caras del sonido.</strong> A la izquierda, la popularidad media de cada género (manda el pop); a la derecha, la energía media (manda el rock). El orden cambia de un panel a otro: el más popular no es el más enérgico. Datos: <code>musica.csv</code>. Figura <code>mis05_victoria</code>.</figcaption>
+</figure>
+</div>
+<p>Fíjate en el <code>fig.tight_layout()</code> justo antes de guardar: es la orden «coloca bien los paneles para que no se pisen las etiquetas». Cuando tengas varios paneles, acuérdate de él o te saldrán los rótulos amontonados. Pequeño truco, gran diferencia.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Para saber más: subplots, una rejilla de ejes">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Para saber más: subplots, una rejilla de ejes
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La orden <code>plt.subplots(1, 2)</code> pide <em>una</em> fila y <em>dos</em> columnas de ejes, y por eso pudimos desempaquetar la pareja <code>izq, der</code>. Cambiando esos dos números pides la rejilla que quieras: <code>plt.subplots(2, 2)</code> da cuatro paneles (dos filas, dos columnas), y entonces te devuelve una tabla de ejes que se recorre con dos índices, <code>ax[0][1]</code>. Es como tener varias hojas de dibujo en el mismo folio. Ojo a un detalle que pilla a todo el mundo: <code>plt.subplots()</code> a secas, sin números, devuelve un <em>único</em> <code>ax</code> pelado, no una lista de uno; en cuanto pides varios, devuelve la colección. Con esa orden montarás, en los retos, el cuadro de mando de cuatro paneles del sonido.</p>
+</div>
+</div>
+<section id="lo-lograste" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="lo-lograste">¿Lo lograste?</h3>
+<p>Como en cada misión, no te fías de que «parece que salió»: lo compruebas. La orden <code>assert</code> de la Misión 1 vuelve a hacer de guardián. Esta celda recalcula las dos caras, comprueba que el más popular es el pop y el más enérgico el rock y, si todo cuadra, confirma que la figura quedó bien guardada:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>porpop <span class="op">=</span> hueco.groupby(<span class="st">"track_genre"</span>)[<span class="st">"popularity"</span>].mean()</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>porene <span class="op">=</span> hueco.groupby(<span class="st">"track_genre"</span>)[<span class="st">"energy"</span>].mean()</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> porpop.idxmax() <span class="op">==</span> <span class="st">"pop"</span>, <span class="st">"Casi: revisa el groupby de popularidad."</span></span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> porene.idxmax() <span class="op">==</span> <span class="st">"rock"</span>, <span class="st">"Casi: el mas energico deberia ser rock."</span></span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> os.path.exists(<span class="st">"mis05_victoria.pdf"</span>), <span class="st">"Falta el PDF; ejecutala arriba."</span></span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Lo lograste. Figura del sonido guardada."</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>Lo lograste. Figura del sonido guardada.</code></pre>
+<p>Si ves ese mensaje y tienes el PDF en tu carpeta, has fabricado tu primera figura de datos reales, de principio a fin: cargar, agrupar, dibujar, comprobar y guardar. La mitad de la insignia <strong>cartógrafo del sonido</strong> ya es tuya. Falta el mapa, que es el jefe.</p>
+</section>
+<section id="la-bitácora-del-analista" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="la-bitácora-del-analista">La bitácora del analista</h3>
+<p>Abre la bitácora que empezaste en la Misión 1 —esa celda de texto al final del cuaderno— y anota lo de hoy. Un cartógrafo guarda sus mapas, pero también el camino que los dibujó. Para la Misión 5, apunta al menos:</p>
+<ul>
+<li><p><strong>La pregunta</strong> de cada figura: «¿qué género es el más popular?», «¿cómo cambia la popularidad con la energía?».</p></li>
+<li><p><strong>El hecho</strong> que descubriste: «el más popular es el pop (91,1); el más enérgico, el rock (0,70)»; «más bailable <span class="math inline">\(\rightarrow\)</span> más alegre, <span class="math inline">\(r = 0{,}48\)</span>».</p></li>
+<li><p><strong>Una trampa que aprendiste a esquivar</strong>: el eje que no empieza en cero, o el color que deja fuera a los daltónicos.</p></li>
+<li><p><strong>Una duda</strong>: ¿por qué las canciones explícitas puntúan más alto? (Pista: compara <code>explicit</code> verdadero y falso con un <code>groupby</code>…).</p></li>
+</ul>
+</section>
+</section>
+<section id="sube-de-nivel-dos-rasgos-dos-líneas" class="level2">
+<h2 class="anchored" data-anchor-id="sube-de-nivel-dos-rasgos-dos-líneas">Sube de nivel: dos rasgos, dos líneas</h2>
+<p>Una línea cuenta una historia; <strong>dos líneas comparadas cuentan un argumento</strong>. Ya viste que la popularidad hace una loma con la energía. Pregunta nueva: cuando sube la energía, ¿qué le pasa a la <em>bailabilidad</em> y a la <em>alegría</em>? ¿Suben las dos igual? ¿Va una siempre por delante de la otra? Para responderlo, dibujamos las dos líneas <em>en el mismo lienzo</em>, una encima de otra, y las comparamos punto a punto —las dos contra el mismo eje de energía—:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>nivel <span class="op">=</span> (musica[<span class="st">"energy"</span>] <span class="op">*</span> <span class="dv">10</span>).<span class="bu">round</span>() <span class="op">/</span> <span class="dv">10</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>baile   <span class="op">=</span> musica.groupby(nivel)[<span class="st">"danceability"</span>].mean()</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>alegria <span class="op">=</span> musica.groupby(nivel)[<span class="st">"valence"</span>].mean()</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">6.2</span>, <span class="fl">3.5</span>))</span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>ax.plot(baile.index, baile.values, color<span class="op">=</span><span class="st">"#0072B2"</span>,</span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>        marker<span class="op">=</span><span class="st">"o"</span>, ls<span class="op">=</span><span class="st">"-"</span>,  label<span class="op">=</span><span class="st">"bailabilidad"</span>)</span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>ax.plot(alegria.index, alegria.values, color<span class="op">=</span><span class="st">"#D55E00"</span>,</span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a>        marker<span class="op">=</span><span class="st">"s"</span>, ls<span class="op">=</span><span class="st">"--"</span>, label<span class="op">=</span><span class="st">"alegria"</span>)</span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"energia (0 a 1)"</span>)</span>
+<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"valor medio (0 a 1)"</span>)</span>
+<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a>ax.legend()</span>
+<span id="cb27-13"><a href="#cb27-13" aria-hidden="true" tabindex="-1"></a>fig.savefig(<span class="st">"mis05_comparacion.pdf"</span>)</span>
+<span id="cb27-14"><a href="#cb27-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-15"><a href="#cb27-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Bailabilidad max:"</span>, <span class="bu">round</span>(baile.<span class="bu">max</span>(), <span class="dv">2</span>), <span class="st">"en energia"</span>, baile.idxmax())</span>
+<span id="cb27-16"><a href="#cb27-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Alegria max:"</span>, <span class="bu">round</span>(alegria.<span class="bu">max</span>(), <span class="dv">2</span>), <span class="st">"en energia"</span>, alegria.idxmax())</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>Bailabilidad max: 0.64 en energia 0.7
+Alegria max: 0.59 en energia 0.8</code></pre>
+<p>La figura&nbsp;5.7 pone las dos historias juntas, y ahora sí se lee el argumento entero. Las dos líneas tienen la <em>misma forma</em> —suben con la energía hasta una loma y luego caen un poco—, pero la de la bailabilidad va siempre por encima de la de la alegría: en todo el rango, la música es más bailable que alegre. La bailabilidad llega a su cima antes (energía 0,7, con 0,64) y la alegría un pelín después (energía 0,8, con 0,59). Traducido: <em>la energía empuja el cuerpo y el ánimo a la vez, pero antes las ganas de bailar que la sonrisa</em>. Eso ni un número solo ni una línea sola podían enseñarlo; hacían falta las dos líneas, comparadas.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figs/mis05/fig_07.svg" class="img-fluid figure-img"></p>
+<figcaption><strong>Figura&nbsp;5.7.</strong> <strong>Dos rasgos, contra la energía.</strong> La bailabilidad (azul, continuo, círculos) y la alegría (bermellón, discontinuo, cuadrados) según el nivel de energía. Misma forma —una loma—, pero la bailabilidad va siempre por encima. Datos: <code>musica.csv</code>. Figura <code>mis05_comparacion</code>.</figcaption>
+</figure>
+</div>
+<p>Y fíjate en cómo están dibujadas las dos líneas, porque es la <strong>doble codificación</strong> del §5.2.8 en acción. No se distinguen solo por el color (azul y bermellón): una es <em>continua</em> con círculos y la otra <em>discontinua</em> con cuadrados. ¿Por qué molestarse, si ya tienen colores distintos? Porque así el gráfico se sigue leyendo aunque lo fotocopien en blanco y negro, aunque lo proyecte un cañón descolorido, aunque lo mire alguien que no distingue el azul del naranja. Y la <code>ax.legend()</code> traduce cada trazo a su rasgo: con dos series o más, la leyenda deja de ser opcional —sin ella, los colores no significan nada—. Una línea sola no necesita leyenda; dos, sí siempre.</p>
+</section>
+<section id="sube-de-nivel-gustan-más-las-explícitas" class="level2">
+<h2 class="anchored" data-anchor-id="sube-de-nivel-gustan-más-las-explícitas">Sube de nivel: ¿gustan más las explícitas?</h2>
+<p>Ya sabes comparar rasgos; comparemos ahora <em>dos grupos de canciones</em>. Tienes en los datos una columna <code>explicit</code> que vale verdadero si la canción lleva lenguaje explícito y falso si no. La pregunta —<em>¿gustan más las explícitas?</em>— se responde con el <code>groupby</code> de siempre, porque comparar, como dijimos, es restar y mirar:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>media_grupo <span class="op">=</span> musica.groupby(<span class="st">"explicit"</span>)[<span class="st">"popularity"</span>].mean()</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(media_grupo.<span class="bu">round</span>(<span class="dv">1</span>))</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>diferencia <span class="op">=</span> media_grupo[<span class="va">True</span>] <span class="op">-</span> media_grupo[<span class="va">False</span>]</span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Diferencia explicitas - limpias:"</span>, <span class="bu">round</span>(diferencia, <span class="dv">1</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>explicit
+False    66.8
+True     74.8
+Name: popularity, dtype: float64
+Diferencia explicitas - limpias: 8.0</code></pre>
+<p>Ahí está: las canciones limpias marcan 66,8 de popularidad media y las explícitas suben a 74,8, ocho puntos más. Y si afinas por género —y de paso recuperas el truco de dibujar con caracteres de la Misión 1, que aquí, como adelanto del mapa, todavía sirve—, ves el ranking de un vistazo:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>orden <span class="op">=</span> hueco.groupby(<span class="st">"track_genre"</span>)[<span class="st">"popularity"</span>].mean().<span class="bu">round</span>(<span class="dv">1</span>)</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>orden <span class="op">=</span> orden.sort_values(ascending<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> g, v <span class="kw">in</span> orden.items():</span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(g, <span class="st">"#"</span> <span class="op">*</span> <span class="bu">int</span>(v <span class="op">/</span> <span class="dv">3</span>), v)   <span class="co"># cada # vale unos 3 puntos</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>pop ############################## 91.1
+reggaeton ############################# 89.2
+rock ############################# 87.2
+hip-hop ############################# 87.1
+jazz ######################## 72.3
+classical ###################### 67.3</code></pre>
+<p>Las barras de texto dejan clarísimo el escalón: pop, reggaeton, rock y hip-hop, casi clavados arriba; jazz y clásica, un buen trecho por debajo. Ahora bien, aquí un cartógrafo honrado se muerde la lengua antes de titular. Esa diferencia de 8 puntos entre explícitas y limpias <em>parece</em> grande…&nbsp;¿pero lo es de verdad, o es que las explícitas se concentran en géneros ya muy populares como el reggaeton y el hip-hop? Un solo número no basta para saberlo. Separar el efecto de una cosa del de otra que va pegada a ella es, justamente, el oficio de la Misión 6. Por ahora quédate con la destreza: comparar dos grupos es agruparlos, restar sus medias y <em>dibujar</em> la diferencia para verla.</p>
+</section>
+<section id="el-mapa-cruza-dos-ejes-a-la-vez" class="level2">
+<h2 class="anchored" data-anchor-id="el-mapa-cruza-dos-ejes-a-la-vez">El mapa: cruza dos ejes a la vez</h2>
+<p>Queda la cuarta pregunta, la más ambiciosa: <em>¿qué pasa cuando cruzas dos cosas a la vez?</em>. Hasta ahora mirabas la popularidad por género <em>o</em> un rasgo por su cuenta, por separado. Pero, ¿y si cada género tuviera su rasgo fuerte distinto? ¿Y si uno fuera muy bailable pero poco enérgico, y otro al revés? Una barra no puede enseñar eso: necesitas ver <strong>género y rasgo a la vez</strong>, las dos dimensiones cruzadas. Para eso está el <strong>mapa de calor</strong> (<em>heatmap</em>): una rejilla donde cada casilla —un género, un rasgo— se pinta de un color según su valor. Es, literalmente, un mapa del sonido.</p>
+<p>La idea es sencilla: una tabla de doble entrada —géneros en las filas, rasgos en las columnas— donde en vez de escribir el número en cada casilla, lo <em>pintamos</em>. Colores oscuros para poco, colores claros para mucho. El ojo, que medía fatal los colores para <em>comparar cifras exactas</em>, es en cambio buenísimo para <em>ver un patrón</em> de golpe: dónde están las manchas claras, dónde las oscuras. Y aquí el color sí es el protagonista, así que hay que elegirlo con un cuidado extremo. La regla no admite discusión: un degradado <strong>secuencial</strong> y honrado como <code>viridis</code> —el que matplotlib trae por defecto, del morado al amarillo—, que se ve bien con daltonismo y en blanco y negro. Nunca, jamás, el viejo arcoíris: inventa fronteras donde el dato es liso y se vuelve ilegible para muchos. Este es, además, el trofeo grande, así que te lo enfrenta el jefe.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Para saber más: por qué viridis y no el arcoíris">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Para saber más: por qué viridis y no el arcoíris
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>El degradado arcoíris (rojo-amarillo-verde-azul) parece la elección natural para un mapa de calor, y es una trampa. Tiene dos defectos graves. Uno: su banda amarilla es tan luminosa que el ojo ve un «borde» donde el dato no cambia nada, inventando escalones falsos. Dos: al mezclar rojos y verdes, se desmorona para quien tiene daltonismo y se vuelve papilla en blanco y negro. <code>viridis</code> se diseñó justo para arreglar esto: sube de brillo de forma pareja, así que pasos iguales de dato se ven como pasos iguales de color, y conserva su orden para todo el mundo. Cuando dudes con un mapa de calor, <code>viridis</code>.</p>
+</div>
+</div>
+</section>
+<section id="el-jefe-de-parte-el-mapa-del-sonido-de-los-géneros" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="el-jefe-de-parte-el-mapa-del-sonido-de-los-géneros">El jefe de parte: el mapa del sonido de los géneros</h2>
+<p>Hora de enfrentarte al <strong>jefe de parte</strong>, el miniproyecto que corona la misión. El encargo del jefe es el trofeo mayor: dibujar el <strong>mapa del sonido</strong>, una rejilla que cruce ocho géneros con cuatro rasgos y pinte cada casilla con su valor medio. Un solo golpe de vista tendrá que contar la <strong>huella</strong> de cada género: cómo de popular, bailable, enérgico y alegre es.</p>
+<p>La pieza clave es una tabla de doble entrada —prima del <code>groupby</code> de la Misión 3, pero resumiendo varias columnas a la vez—. Le decimos: agrupa por <code>track_genre</code> y saca la media de cada rasgo. Como los rasgos vienen en escalas distintas (la popularidad de 0 a 100, los demás de 0 a 1), dividimos la popularidad entre 100 para que todos compartan la escala 0-1 y los colores sean comparables:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>rasgos <span class="op">=</span> [<span class="st">"popularity"</span>, <span class="st">"danceability"</span>, <span class="st">"energy"</span>, <span class="st">"valence"</span>]</span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>generos8 <span class="op">=</span> [<span class="st">"classical"</span>, <span class="st">"ambient"</span>, <span class="st">"jazz"</span>, <span class="st">"pop"</span>,</span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>            <span class="st">"hip-hop"</span>, <span class="st">"reggaeton"</span>, <span class="st">"rock"</span>, <span class="st">"metal"</span>]</span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a><span class="co"># tabla de doble entrada: una fila por genero, una columna por rasgo</span></span>
+<span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a>huella <span class="op">=</span> musica[musica[<span class="st">"track_genre"</span>].isin(generos8)]</span>
+<span id="cb33-9"><a href="#cb33-9" aria-hidden="true" tabindex="-1"></a>huella <span class="op">=</span> huella.groupby(<span class="st">"track_genre"</span>)[rasgos].mean()</span>
+<span id="cb33-10"><a href="#cb33-10" aria-hidden="true" tabindex="-1"></a>huella <span class="op">=</span> huella.reindex(generos8)          <span class="co"># ordenados de menos a mas energia</span></span>
+<span id="cb33-11"><a href="#cb33-11" aria-hidden="true" tabindex="-1"></a>huella[<span class="st">"popularity"</span>] <span class="op">=</span> huella[<span class="st">"popularity"</span>] <span class="op">/</span> <span class="dv">100</span>   <span class="co"># a la escala 0-1</span></span>
+<span id="cb33-12"><a href="#cb33-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Forma de la tabla:"</span>, huella.shape)</span>
+<span id="cb33-13"><a href="#cb33-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-14"><a href="#cb33-14" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">6.4</span>, <span class="fl">3.4</span>))</span>
+<span id="cb33-15"><a href="#cb33-15" aria-hidden="true" tabindex="-1"></a>im <span class="op">=</span> ax.imshow(huella.values, aspect<span class="op">=</span><span class="st">"auto"</span>, cmap<span class="op">=</span><span class="st">"viridis"</span>)  <span class="co"># pintar</span></span>
+<span id="cb33-16"><a href="#cb33-16" aria-hidden="true" tabindex="-1"></a>ax.set_yticks(<span class="bu">range</span>(<span class="bu">len</span>(generos8)))</span>
+<span id="cb33-17"><a href="#cb33-17" aria-hidden="true" tabindex="-1"></a>ax.set_yticklabels(generos8)</span>
+<span id="cb33-18"><a href="#cb33-18" aria-hidden="true" tabindex="-1"></a>ax.set_xticks(<span class="bu">range</span>(<span class="bu">len</span>(rasgos)))</span>
+<span id="cb33-19"><a href="#cb33-19" aria-hidden="true" tabindex="-1"></a>ax.set_xticklabels([<span class="st">"popularidad"</span>, <span class="st">"baile"</span>, <span class="st">"energia"</span>, <span class="st">"alegria"</span>])</span>
+<span id="cb33-20"><a href="#cb33-20" aria-hidden="true" tabindex="-1"></a>fig.colorbar(im, ax<span class="op">=</span>ax, label<span class="op">=</span><span class="st">"valor (0 a 1)"</span>)   <span class="co"># la barra de color</span></span>
+<span id="cb33-21"><a href="#cb33-21" aria-hidden="true" tabindex="-1"></a>fig.tight_layout()</span>
+<span id="cb33-22"><a href="#cb33-22" aria-hidden="true" tabindex="-1"></a>fig.savefig(<span class="st">"mis05_mapa.pdf"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>Forma de la tabla: (8, 4)</code></pre>
+<p>Ocho filas, cuatro columnas: treinta y dos casillas, cada una un rasgo medio de un género. La orden <code>ax.imshow</code> las pinta según su valor con el degradado <code>viridis</code>, y —no lo olvides nunca— <code>fig.colorbar</code> añade la <strong>barra de color</strong>, esa leyenda a la derecha que traduce cada tono a su número. Un mapa de calor sin barra de color es una decoración, no una medición: nadie sabría si el amarillo es 0,1 o es 0,9. El resultado es la figura&nbsp;5.8, y es tu obra maestra.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figs/mis05/fig_08.svg" class="img-fluid figure-img"></p>
+<figcaption><strong>Figura&nbsp;5.8.</strong> <strong>El mapa del sonido.</strong> Cada casilla es un género (fila) y un rasgo (columna), pintada con su valor medio en el degradado <code>viridis</code> (oscuro = poco, claro = mucho); la popularidad va reescalada a 0-1. Se lee de un vistazo la huella de cada género: la energía crece de la clásica al metal, y la casilla más clara es el pop en popularidad. Datos: <code>musica.csv</code>. Figura <code>mis05_mapa</code>.</figcaption>
+</figure>
+</div>
+<p>Míralo bien, porque cuenta varias historias en una imagen. <strong>De arriba abajo</strong> (entre filas, ordenadas de menos a más energía): la columna de la energía se va aclarando, de la clásica casi morada (0,14, la casilla más oscura del mapa) al metal luminoso (0,83). <strong>De izquierda a derecha</strong> (dentro de cada fila): cada género enseña su perfil —el reggaeton y el hip-hop, muy claros en bailabilidad; la clásica y el ambient, oscuros en casi todo salvo en popularidad, porque hasta sus temas son de los más sonados de su género—. La casilla más clara de todas —el valor más alto del mapa— es el pop en popularidad (0,91). Lo increíble es que <em>ninguna</em> de las figuras anteriores enseñaba todo esto a la vez: las barras daban un rasgo pero perdían los demás. El mapa los cruza y te lo enseña todo junto. Eso es cartografiar el sonido.</p>
+<p>Detente un momento en lo que acabas de hacer, porque es grande. Has cogido tres mil trescientas canciones —una montaña de números que ni tú ni nadie podríais leer a mano— y las has resumido en treinta y dos casillas de color que cualquiera entiende en cinco segundos. Ahí está el poder del mapa de calor: comprime una barbaridad de datos en una imagen legible sin perder el patrón. Y fíjate en que este mapa no tiene calles ni relojes —sus ejes son géneros y rasgos—, pero funciona igual que un mapa de verdad: cada casilla es un «lugar» (un género, un rasgo) pintado según lo que allí ocurre. El día que quieras el otro mapa, el geográfico —dónde se escucha cada estilo en el mundo, coloreado por su popularidad—, existen herramientas para dibujarlo, y las nombramos al final. Pero la idea es la misma que ya dominas: colorear un espacio según un dato. Acabas de aprender a pensar como un cartógrafo; ponerle calles es solo cambiar de lápiz.</p>
+<section id="lo-lograste-nivel-jefe" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="lo-lograste-nivel-jefe">¿Lo lograste? (nivel jefe)</h3>
+<p>El jefe también se comprueba, y con dos guardianes: que la tabla tenga la forma correcta y que el género más popular sea el que debe ser. Si los dos callan, has vencido:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35" data-language="Python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>huella <span class="op">=</span> musica[musica[<span class="st">"track_genre"</span>].isin(generos8)]</span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>huella <span class="op">=</span> huella.groupby(<span class="st">"track_genre"</span>)[rasgos].mean()</span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> huella.shape <span class="op">==</span> (<span class="dv">8</span>, <span class="dv">4</span>), <span class="st">"La tabla deberia ser 8 generos x 4 rasgos."</span></span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a>mas_popular <span class="op">=</span> huella[<span class="st">"popularity"</span>].idxmax()</span>
+<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> mas_popular <span class="op">==</span> <span class="st">"pop"</span>, <span class="st">"El genero mas popular deberia ser pop."</span></span>
+<span id="cb35-7"><a href="#cb35-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Mapa validado. Insignia desbloqueada: cartografo del sonido."</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>Mapa validado. Insignia desbloqueada: cartografo del sonido.</code></pre>
+<p>Si ves ese mensaje, enhorabuena de verdad: tienes tu figura del sonido <em>y</em> tu mapa, los dos trofeos del encargo, y te has ganado la insignia <strong>cartógrafo del sonido</strong>. Has aprendido a convertir tres mil trescientas cifras mudas en imágenes que hablan, y —más importante— a hacerlo sin engañar a nadie ni dejar a nadie fuera. Eso es un cartógrafo del sonido de verdad.</p>
+</section>
+</section>
+<section id="retos-elige-tu-nivel" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="retos-elige-tu-nivel">Retos: elige tu nivel</h2>
+<p>Ahora te toca a ti, con el lápiz en la mano. Los retos suben de dificultad: <span class="math inline">\(\star\)</span> es imprescindible, <span class="math inline">\(\star\star\)</span> te reta y <span class="math inline">\(\star\star\star\)</span> es de jefe. Haz al menos todas las de una estrella; sube hasta donde te apetezca. Y en todas, la regla de oro: <strong>primero la pregunta, después la forma</strong>. Un consejo para atacarlos: no empieces tecleando: empieza dibujando en tu cabeza (o en un papel) cómo esperas que salga la figura —¿sube?, ¿baja?, ¿cuál barra será la más alta?—. Es la versión dibujada del «predice antes de ejecutar» de la Misión 1, y funciona igual de bien: si la figura que sale no se parece a la que imaginaste, o te equivocaste tú o te equivocaste al programar, y en ambos casos acabas de aprender algo. Un analista no se sorprende de sus propios gráficos.</p>
+<ul>
+<li><p>★ <strong>Cambia el color del mejor.</strong> En la figura de barras, cambia el bermellón <code>"#D55E00"</code> del género más popular por el verde <code>"#009E73"</code>. Ejecuta y mira: ¿sigue guiando la vista igual de bien? ¿Qué color grita más «mírame»?</p></li>
+<li><p>★ <strong>Tu propio punto dulce.</strong> Dibuja la línea de la popularidad según la energía (la del §5.2.9) y, antes de ejecutar, apuesta: ¿a qué nivel de energía estará la cima? Comprueba con <code>perfil.idxmax()</code> y con tus ojos en la figura.</p></li>
+<li><p>★ <strong>El eje tramposo, en tus manos.</strong> Coge la figura de barras y añádele <code>ax.set_xlim(86, 92)</code>. Ejecuta. ¿A que ahora el jazz y la clásica parecen no gustarle a nadie y el pop arrasar? Acabas de fabricar una mentira. Bórrala.</p></li>
+<li><p>★ <strong>Explícitas.</strong> Con un <code>groupby</code> sobre la columna <code>explicit</code> (falso = limpia, verdadero = explícita), saca la popularidad media de cada grupo y dibújala en dos barras. ¿Gustan más las explícitas?</p></li>
+<li><p>★★ <strong>Energía y alegría.</strong> Haz un gráfico de dispersión de <code>energy</code> (eje X) contra <code>valence</code> (eje Y), con una muestra de 1500 filas y <code>random_state=42</code>. Calcula la correlación con <code>musica["valence"].corr(musica["energy"])</code>. ¿Sube o baja la nube? ¿Tiene sentido que las canciones con más energía suenen más alegres?</p></li>
+<li><p>★★ <strong>Barras por bailabilidad.</strong> Dibuja seis barras con la bailabilidad media de cada género de tu lista. Ordénalas por valor y resalta la más bailable. ¿Cuál es? (Pista: el reggaeton pega fuerte aquí).</p></li>
+<li><p>★★ <strong>Dos líneas, doble codificación.</strong> En un mismo <code>ax</code>, dibuja la energía media y la alegría media por tramo de <code>danceability</code> (redondeada a un decimal). Que una línea sea continua y la otra de puntos (<code>ls=":"</code>), además de dos colores Okabe-Ito, y añade una <code>ax.legend()</code>. Así se leería aunque se imprimiera en blanco y negro.</p></li>
+<li><p>★★ <strong>El mapa, con más géneros.</strong> Rehaz el mapa de calor con diez géneros en vez de ocho, y añade una quinta columna: la duración media en minutos (<code>duration_ms / 60000</code>) reescalada de 0 a 1. ¿Qué género destaca por ser el más largo?</p></li>
+<li><p>★★★ <strong>El jefe: calcula tú el factor de mentira.</strong> Con las dos medias casi iguales (87,1 y 87,2) y un eje que empieza en 87,0, calcula a mano cuánto exagera el dibujo. Pista: la parte visible de cada barra es su valor menos 87,0; divide la diferencia <em>aparente</em> entre la diferencia <em>real</em> (0,1). Compara tu número con el «más de ochocientos» del texto.</p></li>
+<li><p>★★★ <strong>El jefe: el panel de cuatro.</strong> Junta en una sola figura de cuatro paneles (<code>plt.subplots(2, 2)</code>) tus cuatro vistas: barras de popularidad por género, línea de popularidad por energía, barras de energía por género y el mapa de calor. Pon un título a cada panel y un <code>fig.tight_layout()</code>. Es el cuadro de mando del sonido, en una imagen.</p></li>
+<li><p>★★★ <strong>El jefe: pon un titular honrado.</strong> Coge tu figura de la victoria y cámbiale el título por una <em>frase con conclusión</em>, no una etiqueta: en vez de «popularidad y energía por género», algo como «el pop manda en gusto, pero el rock es el más eléctrico». Un titular que se pueda creer o discutir. Ese es el paso de un gráfico para descubrir a un gráfico para comunicar.</p></li>
+</ul>
+<p><em>¿Te has atascado?</em> En el apéndice&nbsp;C tienes, para cada reto, primero una pista y solo después la solución. Pero el pacto es este: entra ahí <em>después</em> de haberlo intentado de verdad.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Para saber más: exploración frente a comunicación">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Para saber más: exploración frente a comunicación
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Hay dos clases de gráfico que se parecen en el código y en poco más. El <em>exploratorio</em> es para ti: rápido, feo, sin pulir, hecho para descubrir —veinte figuras amontonadas para ver cuál esconde algo raro—. El de <em>comunicación</em> es para otros: cuidado, con un solo mensaje en primer plano, un titular que enuncia la conclusión, lo importante resaltado y lo demás atenuado. Ni publiques un borrador exploratorio ni pierdas horas maquillando algo que solo ibas a mirar tú. Las figuras de esta misión, con sus títulos, sus colores elegidos y su honradez, son ya de comunicación: están hechas para enseñar.</p>
+</div>
+</div>
+</section>
+<section id="tu-caja-de-herramientas" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="tu-caja-de-herramientas">Tu caja de herramientas</h2>
+<p>Mira todo lo que sabes dibujar ahora y hace unas páginas no. Pégala en la bitácora y vuelve a ella cuando dudes.</p>
+<ul>
+<li><p><strong>El lienzo:</strong> <code>fig, ax = plt.subplots(figsize=(6, 3.5))</code>. <strong>Guardar:</strong> <code>fig.savefig("f.pdf")</code> (¡en PDF!).</p></li>
+<li><p><strong>Barras</strong> («¿cuál es mayor?»): <code>ax.bar</code> / <code>ax.barh</code>. Ordena por valor, resalta el importante, <strong>eje en cero</strong>.</p></li>
+<li><p><strong>Líneas</strong> («¿cómo cambia a lo largo de un rango?»): <code>ax.plot</code>. No reordenar jamás el eje continuo.</p></li>
+<li><p><strong>Dispersión</strong> («¿van juntas dos cosas?»): <code>ax.scatter</code>, con <code>alpha</code> si hay muchos puntos. Mira la nube, no solo la <span class="math inline">\(r\)</span>.</p></li>
+<li><p><strong>Mapa de calor</strong> («¿dos ejes a la vez?»): <code>groupby</code> de varias columnas + <code>ax.imshow(..., cmap="viridis")</code> + <code>fig.colorbar</code>.</p></li>
+<li><p><strong>Histograma</strong> («¿cómo se reparte una columna?»): <code>ax.hist(..., bins=30)</code>. Mira la forma antes de resumir con un número.</p></li>
+<li><p><strong>Etiquetas:</strong> <code>ax.set_xlabel</code>, <code>ax.set_ylabel</code>, <code>ax.set_title</code>. Y <code>fig.tight_layout()</code> con varios paneles.</p></li>
+<li><p><strong>Honradez:</strong> eje en cero (barras), color Okabe-Ito, nunca solo el color, barra de color en los mapas.</p></li>
+<li><p><strong>Colores:</strong> azul <code>#0072B2</code>, bermellón <code>#D55E00</code>, verde <code>#009E73</code>, gris <code>#8a8a8a</code>.</p></li>
+</ul>
+<p>No la memorices: úsala. La memoria viene sola de tanto dibujar.</p>
+</section>
+<section id="cuando-quieras-ir-en-serio" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="cuando-quieras-ir-en-serio">Cuando quieras ir en serio</h2>
+<p>Todo esto lo has hecho con <code>matplotlib</code>, que es el lápiz que hay debajo de casi todo. Cuando quieras dar el salto, hay herramientas «de mayores» esperando. <code>seaborn</code> se monta encima de matplotlib y hace en <em>una</em> línea muchos gráficos estadísticos que aquí nos costaron varias —entiende de tablas de <code>pandas</code> y elige buenos colores por su cuenta—. <code>plotly</code> dibuja gráficos <em>interactivos</em> para la web, con los que puedes hacer zoom y pasar el ratón por encima de un punto para ver su valor. Y hay un mundo entero de mapas geográficos —con calles y coordenadas— que se pintan con bibliotecas como <code>folium</code>, para el día que tus datos sí tengan lugar: dónde suena cada género en el mundo. No los necesitas para las próximas misiones; pero cuando tu música te pida un mapa sobre el plano real del planeta, sabrás que existe el camino.</p>
+<p>Hay una diferencia más, entre dos maneras de dibujar, que conviene que conozcas aunque todavía no la necesites: el gráfico para <em>descubrir</em> y el gráfico para <em>comunicar</em>. Cuando exploras tus datos —veinte figuras rápidas y feas para ver cuál esconde algo raro— estás dibujando para ti: da igual que no tengan título, tú ya sabes qué miras. Pero cuando enseñas una conclusión a otra persona, el gráfico cambia de oficio: hay que pulirlo, resaltar el mensaje, atenuar lo demás y ponerle un título que diga la conclusión, no la etiqueta —no «popularidad por género», sino «el pop es el rey del gusto»—. Las figuras de esta misión, con sus títulos, sus colores elegidos y sus pies honrados, ya son de comunicar: están hechas para enseñárselas a alguien y que lo entienda a la primera. Ese salto —de dibujar para pensar a dibujar para convencer sin mentir— es de los que más te van a valer, dentro y fuera de la ciencia.</p>
+<p>Por cierto, un último apunte de cartógrafo honrado. La herramienta cambia cada pocos años —matplotlib, seaborn, plotly, la que venga—, pero lo que has aprendido hoy no caduca: elegir la forma según la pregunta, no mentir con los ejes, no dejar a nadie fuera con los colores. Eso vale con cualquier lápiz, hoy y dentro de veinte años. Y es una destreza que se te va a colar en toda la vida: en cuanto sepas dibujar datos con honradez, empezarás a ver las trampas de los demás —el eje cortado del anuncio, la tarta imposible del telediario, el color que esconde lo que no interesa que veas—. Un cartógrafo del sonido que sabe mentir con un gráfico es, por eso mismo, el que mejor detecta cuándo se lo hacen a él. El gráfico que de verdad importa no es el que dibuja la biblioteca más nueva, sino el que un lector honesto entiende sin ser engañado.</p>
+<p><strong>Misión 5 completada.</strong> Insignia <strong>cartógrafo del sonido</strong>, desbloqueada. Has pintado la popularidad y la energía de la música —una figura de sus dos caras y un mapa de sus huellas— y has aprendido a hacerlo con honradez. En la Misión 6 darás el siguiente paso: dejar de fiarte de lo que «parece» en un gráfico y aprender a <em>medir</em> si una diferencia es de verdad grande o es pura casualidad. Las explícitas parecen gustar más…&nbsp;¿pero cuánto de seguro estamos, o es que van en géneros ya populares? Eso, la próxima vez.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./mis04.html" class="pagination-link" aria-label="Misión 4. Caza lo roto">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Misión 4. Caza lo roto</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./mis06.html" class="pagination-link" aria-label="Misión 6. Mide sin engañarte">
+        <span class="nav-page-text">Misión 6. Mide sin engañarte</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 Manuel Muñoz Plá · Edición web bajo licencia <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es">CC BY-NC-ND 4.0</a> (uso académico con atribución; sin uso comercial ni obras derivadas) · El código va aparte bajo licencia MIT</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

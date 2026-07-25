@@ -1,0 +1,13 @@
+# Entorno del libro juvenil «Ciencia de Datos para futuros científicos».
+# Bordes de major para no romper el código, escrito para pandas 2.x / numpy 2.x.
+# El lock EXACTO (uv pip compile, 107 paquetes) está en requirements.lock.txt.
+
+numpy>=2.0,<3
+pandas>=2.2,<3
+matplotlib>=3.9,<4
+scikit-learn>=1.5,<2
+scipy>=1.13,<2
+
+# para servir los cuadernos en la nube (Colab ya lo trae; Binder lo instala)
+jupyterlab>=4.0
+jupytext>=1.16
