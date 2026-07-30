@@ -4,6 +4,7 @@ title: "Ciencia de Datos para futuros científicos"
 authors:
   - family-names: "Muñoz Plá"
     given-names: "Manuel"
+    website: "https://manpla.net"
 repository-code: "https://github.com/mmunozpl/PythonCienciaDeDatosSTEM"
 url: "https://mmunozpl.github.io/PythonCienciaDeDatosSTEM/"
 license: CC-BY-NC-ND-4.0
