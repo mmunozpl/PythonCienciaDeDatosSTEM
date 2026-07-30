@@ -17,6 +17,8 @@ Este repositorio reúne una **vista previa web navegable** del libro, los
 genera. Las soluciones de los retos no se publican aquí: viven en la **obra
 completa** (papel, PDF y EPUB), que se distribuye por separado.
 
+> 📘 **Ficha del libro** y más obras del autor: [manpla.net/libros/ciencia-datos-futuros-cientificos](https://manpla.net/libros/ciencia-datos-futuros-cientificos/)
+
 ## Contenido
 
 ```
