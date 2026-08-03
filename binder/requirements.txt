@@ -1,6 +1,7 @@
 # Entorno del libro juvenil «Ciencia de Datos para futuros científicos».
 # Bordes de major para no romper el código, escrito para pandas 2.x / numpy 2.x.
-# El lock EXACTO (uv pip compile, 107 paquetes) está en requirements.lock.txt.
+# El lock EXACTO está en uv.lock (ver pyproject.toml — `uv sync` en tu propio
+# ordenador). Este fichero es solo lo que pide mybinder.org.
 
 numpy>=2.0,<3
 pandas>=2.2,<3

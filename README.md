@@ -1,109 +1,112 @@
-# Ciencia de Datos para futuros científicos
+# Data Science for Future Scientists
+
+🇬🇧 English · 🇪🇸 [Español](LEEME.md)
 
 **Manuel Muñoz Plá**
 
-Edición **juvenil STEM** de *Python para la Ciencia de Datos*, pensada para
-adolescentes (14–17 años) que empiezan de cero. La ciencia de datos contada
-como una **campaña de nueve misiones**: aprendes Python analizando **música
-real** (Spotify Tracks Dataset), desde encender el cuaderno hasta entrenar un
-modelo y proteger tu huella digital.
+**Youth STEM edition** of *Python for Data Science*, aimed at teenagers
+(14–17) starting from zero. Data science told as a **nine-mission campaign**:
+you learn Python by analyzing **real music** (Spotify Tracks Dataset), from
+firing up the notebook to training a model and protecting your digital
+footprint.
 
-Cada misión trae **retos por estrellas** (★ imprescindible, ★★ te reta,
-★★★ es de jefe), un jefe de parte y la bitácora del analista. La regla de oro
-en todo el libro: **predice antes de ejecutar**.
+Each mission brings **star-rated challenges** (★ essential, ★★ pushes you,
+★★★ boss-level), a mission debrief, and the analyst's logbook. The golden
+rule throughout the book: **predict before you run**.
 
-Este repositorio reúne una **vista previa web navegable** del libro, los
-**cuadernos ejecutables** de cada misión y el **código reproducible** que los
-genera. Las soluciones de los retos no se publican aquí: viven en la **obra
-completa** (papel, PDF y EPUB), que se distribuye por separado.
+This repository holds a **browsable web preview** of the book, the
+**runnable notebooks** for each mission, and the **reproducible code** that
+generates them. Challenge solutions are not published here: they live in the
+**complete work** (print, PDF and EPUB), distributed separately.
 
-> 📘 **Ficha del libro** y más obras del autor: [manpla.net/libros/ciencia-datos-futuros-cientificos](https://manpla.net/libros/ciencia-datos-futuros-cientificos/)
+> 📘 **Book page** and more of the author's work: [manpla.net/libros/ciencia-datos-futuros-cientificos](https://manpla.net/libros/ciencia-datos-futuros-cientificos/)
 
-## Contenido
+## Contents
 
 ```
 .
-├── docs/                # edición web (Quarto): una página por misión, figuras
-│                        #   SVG, buscador y matemáticas
-├── cuadernos/           # un cuaderno Jupyter por misión, listo para Colab
-├── src/                 # misionNN.py (fuente diffable de cada cuaderno,
-│                        #   jupytext:percent) + los generadores del pipeline
-├── data/                # los datos de música que las misiones usan
-├── binder/              # entorno reproducible para mybinder.org
-├── jupytext.toml        # empareja cuadernos/*.ipynb con src/misionNN.py
-├── requirements.txt        # dependencias (bordes de major)
-└── requirements.lock.txt   # lock exacto (uv pip compile) para reproducir
+├── docs/                # web edition (Quarto): one page per mission, SVG
+│                        #   figures, search and math
+├── cuadernos/           # one Jupyter notebook per mission, Colab-ready
+├── src/                 # misionNN.py (diffable source for each notebook,
+│                        #   jupytext:percent) + the pipeline's generators
+├── data/                # the music data the missions use
+├── binder/              # reproducible environment for mybinder.org
+├── jupytext.toml        # pairs cuadernos/*.ipynb with src/misionNN.py
+├── pyproject.toml       # dependencies — `uv sync` for your own machine
+├── uv.lock              # exact versions (bit-for-bit reproducibility)
+└── requirements.txt     # what Binder uses (mybinder.org needs it this way)
 ```
 
-## Leer el libro
+## Read the book
 
-La edición web (nueve misiones, con buscador y matemáticas) se publica con
-GitHub Pages desde `docs/`:
+The web edition (nine missions, with search and math) is published with
+GitHub Pages from `docs/`:
 
 > https://mmunozpl.github.io/PythonCienciaDeDatosSTEM/
 
-Cada misión trae un botón para abrir su cuaderno directamente en Colab o en
-Binder.
+Every mission has a button to open its notebook directly in Colab or Binder.
 
-## Practicar sin instalar nada
+## Practice without installing anything
 
-Cada misión tiene su cuaderno en `cuadernos/misionNN.ipynb`. Los datos se
-descargan solos en la primera celda, así que funcionan en la nube tal cual:
+Each mission has its notebook in `cuadernos/misionNN.ipynb`. The data
+downloads itself in the first cell, so these work in the cloud as-is:
 
-- **Google Colab:** abre `https://colab.research.google.com/github/mmunozpl/PythonCienciaDeDatosSTEM/blob/main/cuadernos/mision01.ipynb`
-  (cambia el número de misión).
+- **Google Colab:** open `https://colab.research.google.com/github/mmunozpl/PythonCienciaDeDatosSTEM/blob/main/cuadernos/mision01.ipynb`
+  (change the mission number).
 - **Binder:** `https://mybinder.org/v2/gh/mmunozpl/PythonCienciaDeDatosSTEM/main?labpath=cuadernos/mision01.ipynb`
 
-Las **salidas esperadas** vienen plegadas: ábrelas *después* de predecir qué
-va a salir, para comprobar si acertaste.
+**Expected outputs** are collapsed: open them *after* predicting what will
+come out, to check whether you got it right.
 
-## Ejecutar el código
+## Run the code
 
-Cada misión trae también su fuente reproducible en `src/misionNN.py`
-(formato [jupytext](https://jupytext.readthedocs.io/) `percent`: texto plano,
-diffable en git, y a la vez un cuaderno). Se puede ejecutar tal cual como un
-script normal:
+Each mission also ships a reproducible source in `src/misionNN.py`
+([jupytext](https://jupytext.readthedocs.io/) `percent` format: plain text,
+diffable in git, and a notebook at the same time). `uv.lock` pins the exact
+versions the book was verified against (chapter 1 and mission 1 cover
+[uv](https://docs.astral.sh/uv/) in depth):
+
+```bash
+uv sync                        # exact uv.lock environment, nothing to activate
+uv run python src/mision01.py  # runs the mission end to end, no Jupyter needed
+```
+
+Or open it as a notebook and keep it synced with its `.ipynb`:
+
+```bash
+uv run jupyter lab src/mision01.py         # jupytext opens it as a notebook
+jupytext --sync cuadernos/mision01.ipynb   # after editing either one
+```
+
+Without `uv`, with `pip`:
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-python3 src/mision01.py        # corre la misión de cabo a rabo, sin Jupyter
+python3 src/mision01.py
 ```
 
-O abrirlo como cuaderno y mantenerlo sincronizado con su `.ipynb`:
-
-```bash
-jupyter lab src/mision01.py    # jupytext lo abre como un cuaderno normal
-jupytext --sync cuadernos/mision01.ipynb   # tras editar cualquiera de los dos
-```
-
-Para reproducir el entorno **exacto** con el que se verificó el libro, usa el
-lock (generado con [uv](https://docs.astral.sh/uv/)):
-
-```bash
-pip install -r requirements.lock.txt
-```
-
-## Licencia
+## License
 
 © 2026 **Manuel Muñoz Plá**.
 
-| Parte | Qué es | Licencia |
+| Part | What it is | License |
 |---|---|---|
-| `src/`, `cuadernos/`, `data/`, `binder/` | Código reproducible, cuadernos, datos e infraestructura | [MIT](src/LICENSE) — uso libre |
-| `docs/` | Texto del libro (edición web) | [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es) — leer y compartir con atribución; sin uso comercial ni obras derivadas |
+| `src/`, `cuadernos/`, `data/`, `binder/` | Reproducible code, notebooks, data and infrastructure | [MIT](src/LICENSE) — free to use |
+| `docs/` | Book text (web edition) | [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/) — read and share with attribution; no commercial use or derivative works |
 
-La **obra completa** —con todas las soluciones de los retos en un apéndice—
-se publica en papel, PDF y EPUB con todos los derechos reservados.
+The **complete work** —with all challenge solutions in an appendix— is
+published in print, PDF and EPUB, all rights reserved.
 
-Los datos de música de `data/` proceden del *Spotify Tracks Dataset* de
-maharshipandya (Hugging Face), publicado bajo licencia BSD (con espejos CC0), y
-no están cubiertos por la licencia de esta obra.
+The music data in `data/` comes from the *Spotify Tracks Dataset* by
+maharshipandya (Hugging Face), published under the BSD license (with CC0
+mirrors), and is not covered by this work's license.
 
-## Cómo citar
+## How to cite
 
-Si mencionas o usas esta obra, cítala así (GitHub también ofrece el botón
-«Cite this repository», generado desde `CITATION.cff`):
+If you mention or use this work, please cite it like this (GitHub also
+offers a "Cite this repository" button, generated from `CITATION.cff`):
 
 ```bibtex
 @book{munozpla2026cienciadatosjuvenil,
@@ -117,4 +120,4 @@ Si mencionas o usas esta obra, cítala así (GitHub también ofrece el botón
 
 ---
 
-*Autor: Manuel Muñoz Plá.*
+*Author: Manuel Muñoz Plá.*
