@@ -4,6 +4,8 @@
 
 **Manuel Muñoz Plá**
 
+[![Cite](https://img.shields.io/badge/Cite-BibTeX-009e73)](#how-to-cite)
+
 **Youth STEM edition** of *Python for Data Science*, aimed at teenagers
 (14–17) starting from zero. Data science told as a **nine-mission campaign**:
 you learn Python by analyzing **real music** (Spotify Tracks Dataset), from
@@ -25,8 +27,6 @@ generates them. Challenge solutions are not published here: they live in the
 
 ```
 .
-├── docs/                # web edition (Quarto): one page per mission, SVG
-│                        #   figures, search and math
 ├── cuadernos/           # one Jupyter notebook per mission, Colab-ready
 ├── src/                 # misionNN.py (diffable source for each notebook,
 │                        #   jupytext:percent) + the pipeline's generators
@@ -38,14 +38,18 @@ generates them. Challenge solutions are not published here: they live in the
 └── requirements.txt     # what Binder uses (mybinder.org needs it this way)
 ```
 
+The web edition does not live here: it is read on manpla.net, linked below.
+
 ## Read the book
 
-The web edition (nine missions, with search and math) is published with
-GitHub Pages from `docs/`:
+The web edition —nine missions, with search and maths— is published on the
+author's site:
 
-> https://mmunozpl.github.io/PythonCienciaDeDatosSTEM/
+> https://manpla.net/libros/ciencia-datos-futuros-cientificos/
 
-Every mission has a button to open its notebook directly in Colab or Binder.
+Every mission is a page of manpla.net, with its own navigation, and has a
+button to open its notebook directly in Colab or Binder. This repository holds
+the notebooks, the code and the data behind it.
 
 ## Practice without installing anything
 
@@ -94,7 +98,7 @@ python3 src/mision01.py
 | Part | What it is | License |
 |---|---|---|
 | `src/`, `cuadernos/`, `data/`, `binder/` | Reproducible code, notebooks, data and infrastructure | [MIT](src/LICENSE) — free to use |
-| `docs/` | Book text (web edition) | [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/) — read and share with attribution; no commercial use or derivative works |
+| Book text (web edition on manpla.net) | The work itself | [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/) — read and share with attribution; no commercial use or derivative works |
 
 The **complete work** —with all challenge solutions in an appendix— is
 published in print, PDF and EPUB, all rights reserved.
@@ -114,7 +118,7 @@ offers a "Cite this repository" button, generated from `CITATION.cff`):
   title     = {Ciencia de Datos para futuros científicos},
   year      = {2026},
   publisher = {qWORD.dev},
-  url       = {https://mmunozpl.github.io/PythonCienciaDeDatosSTEM/}
+  url       = {https://manpla.net/libros/ciencia-datos-futuros-cientificos/}
 }
 ```
 

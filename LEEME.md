@@ -4,6 +4,8 @@
 
 **Manuel Muñoz Plá**
 
+[![Cite](https://img.shields.io/badge/Cite-BibTeX-009e73)](#cómo-citar)
+
 Edición **juvenil STEM** de *Python para la Ciencia de Datos*, pensada para
 adolescentes (14–17 años) que empiezan de cero. La ciencia de datos contada
 como una **campaña de nueve misiones**: aprendes Python analizando **música
@@ -25,8 +27,6 @@ completa** (papel, PDF y EPUB), que se distribuye por separado.
 
 ```
 .
-├── docs/                # edición web (Quarto): una página por misión, figuras
-│                        #   SVG, buscador y matemáticas
 ├── cuadernos/           # un cuaderno Jupyter por misión, listo para Colab
 ├── src/                 # misionNN.py (fuente diffable de cada cuaderno,
 │                        #   jupytext:percent) + los generadores del pipeline
@@ -38,15 +38,18 @@ completa** (papel, PDF y EPUB), que se distribuye por separado.
 └── requirements.txt     # el que usa Binder (mybinder.org lo pide así)
 ```
 
+La edición web no vive aquí: se lee en manpla.net, enlazada más abajo.
+
 ## Leer el libro
 
-La edición web (nueve misiones, con buscador y matemáticas) se publica con
-GitHub Pages desde `docs/`:
+La edición web —nueve misiones, con buscador y matemáticas— se publica en el
+sitio del autor:
 
-> https://mmunozpl.github.io/PythonCienciaDeDatosSTEM/
+> https://manpla.net/libros/ciencia-datos-futuros-cientificos/
 
-Cada misión trae un botón para abrir su cuaderno directamente en Colab o en
-Binder.
+Cada misión es una página de manpla.net, con su propia navegación, y trae un
+botón para abrir su cuaderno directamente en Colab o en Binder. Este
+repositorio guarda los cuadernos, el código y los datos que la respaldan.
 
 ## Practicar sin instalar nada
 
@@ -95,7 +98,7 @@ python3 src/mision01.py
 | Parte | Qué es | Licencia |
 |---|---|---|
 | `src/`, `cuadernos/`, `data/`, `binder/` | Código reproducible, cuadernos, datos e infraestructura | [MIT](src/LICENSE) — uso libre |
-| `docs/` | Texto del libro (edición web) | [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es) — leer y compartir con atribución; sin uso comercial ni obras derivadas |
+| Texto del libro (edición web en manpla.net) | La obra | [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es) — leer y compartir con atribución; sin uso comercial ni obras derivadas |
 
 La **obra completa** —con todas las soluciones de los retos en un apéndice—
 se publica en papel, PDF y EPUB con todos los derechos reservados.
@@ -115,7 +118,7 @@ Si mencionas o usas esta obra, cítala así (GitHub también ofrece el botón
   title     = {Ciencia de Datos para futuros científicos},
   year      = {2026},
   publisher = {qWORD.dev},
-  url       = {https://mmunozpl.github.io/PythonCienciaDeDatosSTEM/}
+  url       = {https://manpla.net/libros/ciencia-datos-futuros-cientificos/}
 }
 ```
 
